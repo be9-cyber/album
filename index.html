@@ -449,11 +449,11 @@ const api=(path,p)=>new Promise((ok,no)=>{
   el.onerror=()=>end(no);
   el.src=`https://itunes.apple.com/${path}?`+new URLSearchParams({...p,callback:cb});
   document.head.append(el)});
-const ask=async(term,country)=>(await api('search',{term,country,lang:country==='KR'?'ko_kr':'en_us',media:'music',entity:'album',limit:20})).filter(x=>x.collectionName&&x.artistName);
+const ask=async(term,country)=>(await api('search',{term,country,lang:'ko_kr',media:'music',entity:'album',limit:20})).filter(x=>x.collectionName&&x.artistName);
 const showHits=(html='')=>{const on=!!$('q').value.trim();$('hits').hidden=!on;$('rest').hidden=on;$('save').style.visibility=on?'hidden':'';if(html||!on)$('hits').innerHTML=html};
 const seek=async()=>{const q=$('q').value.trim(),n=++qn;if(!q)return showHits();
   showHits('<p>찾고 있어요</p>');
-  try{let l=await ask(q,'KR');if(!l.length)l=await ask(q,'US');if(n!==qn)return;
+  try{let l=await ask(q,'KR');if(!l.length)l=await ask(q,'US');await local(l);if(n!==qn)return;
     hits=l.map(A);
     showHits(hits.length?hits.map((h,i)=>`<button type="button" class="hit" data-hit="${i}">${cover({...h,art:h.art.replace('/600x600bb','/200x200bb')})}<span><strong>${esc(h.title)}</strong><span class="sub">${esc(h.artist)}${h.year?', '+esc(h.year):''}</span></span></button>`).join('')+'<div id="credit">Apple Music 검색 결과</div><button type="button" class="chip" data-self style="margin:auto">찾는 앨범이 없어요, 직접 적기</button>'
       :'<p>검색 결과가 없어요</p><button type="button" class="chip" data-self style="margin:auto">직접 적기</button>')
@@ -498,12 +498,17 @@ addEventListener('popstate',route);
 const store={notes:new Map,trails:[],alias:{}},R=new Map;
 const okPv=u=>/^https:\/\/[\w-]+(\.[\w-]+)*\.(apple\.com|mzstatic\.com)\/[^\s"'<>]+$/.test(u||'')?u:'';
 const strip=s=>String(s||'').replace(/ - (EP|Single)$/i,'');
-const nm=(aid,n)=>store.alias[aid]||n;
+const auto={},K=new Map,HAN=/[가-힣]/;
+const nm=(aid,n)=>/[,&]/.test(n)&&!HAN.test(n)?n:store.alias[aid]||auto[aid]||n;
+// 한국 스토어의 앨범 정보로 앨범과 가수 이름을 한글로 맞춘다
+const local=async l=>{const ids=[...new Set(l.map(x=>x.collectionId).filter(c=>c&&!K.has(String(c))))].slice(0,150);
+  if(ids.length)try{for(const x of await api('lookup',{id:ids.join(','),country:'KR',lang:'ko_kr'}))if(x.wrapperType==='collection'){K.set(String(x.collectionId),{title:x.collectionName,artist:x.artistName});if(HAN.test(x.artistName)&&!/[,&]/.test(x.artistName))auto[x.artistId]=String(x.artistName)}}catch{}
+  return l};
 const big=u=>okArt(String(u||'').replace(/^http:/,'https:').replace(/\/\d+x\d+bb/,'/600x600bb'));
 const dig0=n=>/^\d+$/.test(String(n??''))?String(n):null;
-const T=x=>{const t={id:String(x.trackId),title:String(x.trackName),artist:nm(x.artistId,String(x.artistName)),aid:dig0(x.artistId),cid:dig0(x.collectionId),album:strip(x.collectionName),art:big(x.artworkUrl100),no:Number(x.trackNumber)||0,disc:Number(x.discNumber)||1,pv:okPv(x.previewUrl)};R.set(t.id,t);return t};
-const A=x=>({cid:dig0(x.collectionId),title:strip(x.collectionName),artist:nm(x.artistId,String(x.artistName)),aid:dig0(x.artistId),art:big(x.artworkUrl100),year:String(x.releaseDate||'').slice(0,4),date:String(x.releaseDate||''),n:Number(x.trackCount)||0,genre:x.primaryGenreName==='K-Pop'?'K-POP':String(x.primaryGenreName||'')});
-const both=async(path,p)=>{const k=await api(path,{...p,country:'KR',lang:'ko_kr'});return k.length?k:api(path,{...p,country:'US',lang:'en_us'})};
+const T=x=>{const t={id:String(x.trackId),title:String(x.trackName),artist:nm(x.artistId,String(x.artistName)),aid:dig0(x.artistId),cid:dig0(x.collectionId),album:strip(K.get(String(x.collectionId))?.title||x.collectionName),art:big(x.artworkUrl100),no:Number(x.trackNumber)||0,disc:Number(x.discNumber)||1,pv:okPv(x.previewUrl)};R.set(t.id,t);return t};
+const A=x=>({cid:dig0(x.collectionId),title:strip(K.get(String(x.collectionId))?.title||x.collectionName),artist:nm(x.artistId,String(K.get(String(x.collectionId))?.artist||x.artistName)),aid:dig0(x.artistId),art:big(x.artworkUrl100),year:String(x.releaseDate||'').slice(0,4),date:String(x.releaseDate||''),n:Number(x.trackCount)||0,genre:x.primaryGenreName==='K-Pop'?'K-POP':String(x.primaryGenreName||'')});
+const both=async(path,p)=>{const k=await api(path,{...p,country:'KR',lang:'ko_kr'});return k.length?k:api(path,{...p,country:'US',lang:'ko_kr'})};
 const songs=l=>{const s=new Set;return l.filter(x=>x.trackId&&x.trackName&&(x.wrapperType==='track'||x.kind==='song')).filter(x=>{const k=key(x.trackName+'/'+x.artistName);return!s.has(k)&&s.add(k)}).map(T)};
 const cleanNote=v=>({id:String(v.id).slice(0,300),title:String(v.title??'').slice(0,300),artist:String(v.artist??'').slice(0,200),aid:dig0(v.aid),cid:dig0(v.cid),album:String(v.album??'').slice(0,300),art:okArt(v.art),no:Number(v.no)||0,disc:Number(v.disc)||1,pv:okPv(v.pv),rating:Math.min(5,Math.max(0,Math.round((Number(v.rating)||0)*2)/2)),review:String(v.review??'').slice(0,300),maker:String(v.maker??'').slice(0,200),todo:!!v.todo,at:Number(v.at)||0});
 const meta=(id,v)=>idb&&put('meta','readwrite',s=>s.put({id,v})).catch(()=>{});
@@ -571,6 +576,13 @@ const credits=async t=>{if(cr.has(t.id))return cr.get(t.id);
     const add=l=>(l||[]).forEach(e=>{if(e.work)add(e.work.relations);else if(e.artist&&ROLE[e.type]){const n=e.artist.name;m.has(n)||m.set(n,new Set);m.get(n).add(ROLE[e.type])}});add(x.relations)}
   const l=[...m].map(([name,s])=>({name,role:[...s].join(', ')}));cr.set(t.id,l);return l};
 
+const has=l=>l.some(x=>x.wrapperType==='track'&&x.trackName);
+const album=async v=>{let head;
+  for(const country of['KR','US','JP']){const l=await api('lookup',{id:v.cid,entity:'song',limit:200,country,lang:'ko_kr'});
+    const c=l.find(x=>x.wrapperType==='collection');if(c&&!head){head=c;K.set(v.cid,{title:c.collectionName,artist:c.artistName});if(country==='KR'&&HAN.test(c.artistName)&&!/[,&]/.test(c.artistName))auto[c.artistId]=String(c.artistName)}
+    if(has(l))return[head,...l.filter(x=>x.wrapperType==='track')].filter(Boolean)}
+  const f=(await both('search',{term:v.title+' '+v.artist,media:'music',entity:'song',limit:100})).filter(x=>String(x.collectionId)===v.cid);
+  return[head,...f].filter(Boolean)};
 const VIEW={
 home(){
   const n=[...store.notes.values()],todo=n.filter(x=>x.todo).sort((a,b)=>b.at-a.at),done=n.filter(rated).sort((a,b)=>b.at-a.at),tr=store.trails.filter(t=>t.steps.length);
@@ -580,7 +592,7 @@ home(){
   +(done.length?`<h3>남긴 곡평 ${done.length}</h3>${done.slice(0,40).map(t=>tk(t)).join('')}`:'')
   +(!n.length&&!tr.length?`<div class="how"><p><b>좋은 노래 하나를 찾으세요</b>제목으로 검색하거나 유튜브 링크를 붙여넣어요</p><p><b>그 노래에서 파고들어요</b>들어 있는 앨범, 가수의 노래 전체, 만든 사람의 다른 곡</p><p><b>곡마다 평을 남겨요</b>앨범을 쭉 들으면서 수록곡 하나하나 별점과 한 줄을 적어요</p></div>`:'')},
 async search(v){
-  const l=songs(await both('search',{term:v.q,media:'music',entity:'song',limit:40})),f=v.from?{from:v.from}:{};
+  const l=songs(await local(await both('search',{term:v.q,media:'music',entity:'song',limit:40}))),f=v.from?{from:v.from}:{};
   const who=[...new Map(l.slice(0,12).filter(t=>t.aid).map(t=>[t.aid,t])).values()].slice(0,4);
   return bk()+`<form id="df"><input id="dq" type="search" value="${esc(v.q)}" aria-label="노래 검색" autocomplete="off" enterkeyhint="search"></form><p id="derr" role="alert"></p>`+(l.length?`<div class="set" style="margin:14px -20px 8px;padding-inline:20px">${who.map(t=>`<button class="chip" ${lk(vArtist(t.aid,t.artist,t.art))}>${esc(t.artist)}</button>`).join('')}</div>${l.map(t=>tk(t,0,f)).join('')}`:'<p class="none">찾는 노래가 없어요.<br>제목만 짧게 넣어 다시 검색해 보세요.</p>')},
 paste(){return bk()+`<h2 style="font-size:24px">플리 곡 목록 붙여넣기</h2><p class="sub" style="margin-top:8px">유튜브 플리 영상의 설명이나 댓글에 있는 곡 목록을 통째로 복사해서 넣으세요. 시간 표시와 번호는 알아서 지워요.</p><textarea id="paste" aria-label="곡 목록" placeholder="00:00 가수 - 노래 제목&#10;03:41 가수 - 노래 제목"></textarea><button class="btn" id="pgo" style="width:100%">들을 곡에 담기</button><p id="derr" role="alert" style="margin-top:12px"></p>`},
@@ -590,12 +602,12 @@ song(v){const t=v.tr;R.set(t.id,t);tint(t);
   <h3>만든 사람</h3><div class="mk" id="mk"></div><p class="sub" id="mkm" style="margin:10px 0" role="status">크레딧을 찾고 있어요</p><form id="mf" style="display:flex;gap:8px"><input id="mi" maxlength="60" placeholder="프로듀서 이름 직접 적기" aria-label="프로듀서 이름" autocomplete="off" enterkeyhint="go"><button class="btn line" style="flex:none">파기</button></form>
   <h3>듣고 확인하기</h3>${outs(t.title+' '+t.artist)}`},
 async album(v){tint(v);
-  const l=await both('lookup',{id:v.cid,entity:'song',limit:200}),c=l.find(x=>x.wrapperType==='collection'),a=c?A(c):v,ts=l.filter(x=>x.wrapperType==='track'&&x.trackName).map(T).sort((x,y)=>x.disc-y.disc||x.no-y.no),rec=list.find(x=>x.cid===v.cid);
+  const l=await album(v),c=l.find(x=>x.wrapperType==='collection'),a=c?A(c):v,ts=l.filter(x=>x.wrapperType==='track'&&x.trackName).map(T).sort((x,y)=>x.disc-y.disc||x.no-y.no),rec=list.find(x=>x.cid===v.cid);
   const did=ts.map(t=>store.notes.get(t.id)).filter(n=>n&&rated(n)),r=did.filter(n=>n.rating),av=r.length?Math.round(r.reduce((s,n)=>s+n.rating,0)/r.length*2)/2:0;cur0={...a,rating:av};
   return bk(`<div class="hd">${cover(a)}<h2>${esc(a.title)}</h2>${a.aid?`<button class="to" ${lk(vArtist(a.aid,a.artist,a.art))}>${esc(a.artist)}</button>`:''}<p class="sub">${a.year?esc(a.year)+'년, ':''}${ts.length}곡 중 <span id="cnt">${did.length}</span>곡 평 남김</p><button class="btn${rec?' line':''}" style="margin:16px 0 22px" ${rec?`data-open="${esc(rec.id)}"`:'data-rec'}>${rec?'앨범 기록 보기':'앨범 기록하기'}</button></div>`)
   +(ts.length?ts.map(t=>`<div class="box">${tk(t,t.no||'·')}</div>`).join(''):'<p class="none">수록곡 정보가 없어요</p>')+`<h3>전곡 듣기</h3>${outs(a.title+' '+a.artist)}`},
 async artist(v){tint(v.art?{title:v.name,artist:'',art:v.art}:null);
-  const mode=v.m||'album',l=await both('lookup',{id:v.aid,entity:mode,limit:200}),name=nm(v.aid,v.name);
+  const mode=v.m||'album',l=await both('lookup',{id:v.aid,entity:mode,limit:200});await local(l.filter(x=>x.collectionId));const name=nm(v.aid,v.name);
   const al=mode==='album'?l.filter(x=>x.wrapperType==='collection').map(A).sort((a,b)=>b.date.localeCompare(a.date)):[],ts=mode==='song'?songs(l):[];
   const cnt=c=>[...store.notes.values()].filter(n=>n.cid===c&&rated(n)).length;
   return bk(`<h2 style="font-size:30px;margin:6px 0 14px">${esc(name)}</h2><div class="seg"><button data-m="album" aria-pressed="${mode==='album'}">앨범</button><button data-m="song" aria-pressed="${mode==='song'}">노래</button></div>`)
@@ -603,7 +615,7 @@ async artist(v){tint(v.art?{title:v.name,artist:'',art:v.art}:null);
 async maker(v){tint(null);
   const my=[...store.notes.values()].filter(n=>makers(n.maker).some(m=>key(m)===key(v.name)));let l=[],ex=true;
   try{l=songs(await api('search',{term:v.name,media:'music',entity:'song',attribute:'composerTerm',limit:100,country:'KR',lang:'ko_kr'}))}catch{}
-  if(!l.length){ex=false;l=songs(await both('search',{term:v.name,media:'music',entity:'song',limit:50}))}
+  if(!l.length){ex=false;l=songs(await local(await both('search',{term:v.name,media:'music',entity:'song',limit:50})))}
   return bk(`<h2 style="font-size:30px;margin:6px 0 4px">${esc(v.name)}</h2><p class="sub">만든 사람</p>`)
   +(my.length?`<h3>내가 이 사람 곡으로 적어 둔 노래</h3>${my.map(t=>tk(t)).join('')}`:'')
   +(l.length?`<h3>${ex?'작곡에 참여한 곡':'이름으로 찾은 곡'}</h3>${ex?'':'<p class="sub">작곡가 정보로는 못 찾아서, 이름으로 검색한 결과예요. 다른 사람 곡이 섞일 수 있어요.</p>'}${l.map(t=>tk(t)).join('')}`:'<p class="none">Apple Music에서는 찾지 못했어요</p>')

@@ -94,7 +94,19 @@ input::placeholder{color:var(--sub);opacity:1}
 .day .n{position:absolute;right:-3px;top:-5px;background:var(--ink);color:#0b0a09;border-radius:9px;min-width:18px;line-height:18px;font-weight:700}
 .day em{font-style:normal;display:inline-block;min-width:24px;line-height:22px;border-radius:11px;margin-top:3px}
 .day.has em{color:var(--ink)}.day.today em{box-shadow:inset 0 0 0 1px var(--sub);color:var(--ink)}.day.on em{background:var(--ink);color:#0b0a09;font-weight:700}
-.rows{margin-top:30px}
+.cal>span b{display:block;font-weight:650;color:var(--g);letter-spacing:-.04em}
+.day .dot{background:var(--g);opacity:.55}
+.day em{color:var(--g)}.day.past:not(.has) em,.day.past .dot{opacity:.45}
+.day.met em{background:var(--g);color:#0b0a09;font-weight:700}.day.today:not(.met) em{box-shadow:inset 0 0 0 1.5px var(--g);color:var(--g)}
+.day.on em{background:var(--ink);color:#0b0a09;box-shadow:none;opacity:1}
+.day.off{opacity:.22}
+.gb{position:absolute;inset:auto 0 0;height:6px;display:flex;border-radius:0 0 2px 2px;overflow:hidden}.gb i{flex:1;background:var(--g)}
+#gday{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--g);color:#0b0a09;border-radius:18px;padding:16px 16px 16px 20px;margin-bottom:24px}
+#gday b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.25}#gday p{font-size:14px;font-weight:550}
+#gday .btn{flex:none;background:#0b0a09;color:var(--g);min-height:44px}
+#gsum{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 0;padding:3px 20px;scrollbar-width:none}#gsum::-webkit-scrollbar{display:none}
+.gd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:8px}
+.rows{margin-top:26px}
 .row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:9px 0}
 .row strong{display:block;font-weight:600;line-height:1.35}.row .stars{font-size:13px}
 .fan{display:flex;width:112px}.fan .cv{width:60px;flex:none;margin-right:-43px;box-shadow:3px 0 8px #000a}
@@ -162,7 +174,7 @@ input::placeholder{color:var(--sub);opacity:1}
 <main class="wrap">
 <section id="v-dig" hidden><div id="dig"></div></section>
 <section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"><select id="sort" aria-label="정렬"><option value="date">최근순</option><option value="rate">별점순</option><option value="title">제목순</option></select></div><div id="covers"></div></section>
-<section id="v-calendar" hidden><div class="bar"><button class="arrow" id="mprev" aria-label="이전 달">‹</button><h2 id="mname"></h2><button class="arrow" id="mnext" aria-label="다음 달">›</button></div><div class="cal" id="cal"></div><div class="rows" id="daylist"></div></section>
+<section id="v-calendar" hidden><div class="bar"><button class="arrow" id="mprev" aria-label="이전 달">‹</button><h2 id="mname"></h2><button class="arrow" id="mnext" aria-label="다음 달">›</button></div><div id="gday" hidden></div><div class="cal" id="cal"></div><div id="gsum" role="group" aria-label="장르별로 보기"></div><div class="rows" id="daylist"></div></section>
 <section id="v-artists" hidden><div class="seg"><a href="#covers">앨범</a><a href="#artists" aria-current=page>가수</a></div><div id="artists"></div></section>
 <section id="v-stats" hidden><div class="bar"><button class="arrow" id="yprev" aria-label="이전 해">‹</button><h2 id="yname"></h2><button class="arrow" id="ynext" aria-label="다음 해">›</button></div><div id="stats"></div><div id="backup"><h3>백업</h3><p class="sub">기록은 이 폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라지니 가끔 내보내 두세요.</p><div class="foot"><button class="btn line grow" id="out">내보내기</button><button class="btn line grow" id="in">불러오기</button></div><input type="file" id="infile" accept=".json,application/json" hidden><p class="sub" id="bmsg" role="status"></p></div></section>
 </main>
@@ -216,8 +228,10 @@ label.btn{display:inline-flex;align-items:center;color:var(--ink);background:#2b
 #review.bare{font-size:17px;margin-top:18px;padding:14px 4px;border-block:1px solid var(--line)}
 #review.bare:focus{border-color:var(--sub)}
 .set{display:flex;align-items:center;gap:8px;margin:14px -22px 0;padding:3px 22px;overflow-x:auto;scrollbar-width:none}.set::-webkit-scrollbar{display:none}
+.chip[data-g][aria-pressed=true]{background:var(--g)}.chip[aria-pressed=true] .gd{background:#0b0a09}
 .chip{position:relative;flex:none;min-height:44px;padding:0 17px;border-radius:22px;background:var(--card);color:#cfc7bc;font-size:15px;font-weight:550;display:grid;place-items:center;white-space:nowrap}
 .chip[aria-pressed=true],.chip.on{background:var(--ink);color:#0b0a09}
+.chip[data-g][aria-pressed=true],.chip[data-gsel][aria-pressed=true]{background:var(--g)}
 .chip:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0!important;cursor:pointer}
 .chip input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
@@ -261,6 +275,11 @@ const pad=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`
 const today=()=>{const d=new Date;return iso(d.getFullYear(),d.getMonth(),d.getDate())};
 const nice=s=>{const[y,m,d]=(s||'').split('-');return y&&d?`${y}년 ${+m}월 ${+d}일`:'날짜 없음'};
 const key=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+/* 요일마다 듣는 장르: 일요일부터 [이름, 짧은 이름, 색] */
+const PLAN=[['클래식','클래식','#8fd68f'],['팝','팝','#ff86ba'],['록','록','#f2573f'],['힙합','힙합','#f7bd3e'],['R&B','R&B','#bd8cff'],['전자음악','전자','#36d3e4'],['재즈','재즈','#5a8dff']];
+const FAM=[[3,/힙합|랩|hip.?hop|\brap\b/i],[4,/r\s?&\s?b|알앤비|소울|soul|rnb|funk/i],[5,/전자|일렉|electro|dance|댄스|하우스|house|테크노|techno|edm|앰비언트|ambient/i],[6,/재즈|jazz/i],[2,/록|락|rock|얼터|alternative|메탈|metal|펑크|punk/i],[0,/클래식|classical|오페라|opera/i],[1,/팝|pop|발라드|ballad/i]];
+const fam=g=>FAM.find(([,x])=>x.test(g||''))?.[0]??-1,gc=i=>i<0?'#8a8279':PLAN[i][2];
+let gsel=null;
 const TABS=['rack','dig','covers','calendar','artists','stats'],NAMES=['판꽂이','디깅','모음','캘린더','모음','통계'];
 let idb,db,assets,canWrite=false,list=[],loaded=false,tab='rack',who=null,sel=null,openId=null,year=new Date().getFullYear(),cur=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let form={id:null,cover:null,art:null,cid:null,aid:null,an:'',blob:null,url:null},busy=false;
@@ -354,12 +373,17 @@ calendar(){
   const y=cur.getFullYear(),m=cur.getMonth(),pre=`${y}-${pad(m+1)}`,t=today(),by={};
   [...list].sort(byDate).forEach(a=>(by[a.date]??=[]).push(a));
   $('mname').textContent=`${y}년 ${m+1}월`;
-  let h=[...'일월화수목금토'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(cur.getDay());
-  for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const k=iso(y,m,d),l=by[k];
-    h+=`<button class="day${l?' has':''}${k===t?' today':''}${k===sel?' on':''}" data-day="${k}" aria-label="${m+1}월 ${d}일, 앨범 ${l?l.length:0}장"><span>${l?cover(l[0]):'<span class="dot"></span>'}${l&&l.length>1?`<span class="n">${l.length}</span>`:''}</span><em>${d}</em></button>`}
+  const month=list.filter(a=>a.date?.startsWith(pre)).sort(byDate),wd=new Date().getDay(),P=PLAN[wd],here=t.startsWith(pre),done=(by[t]||[]).some(a=>fam(a.genre)===wd);
+  $('gday').hidden=!here;$('gday').style.setProperty('--g',P[2]);
+  if(here)$('gday').innerHTML=`<div><p>${done?'오늘 몫을 들었어요':`${'일월화수목금토'[wd]}요일은`}</p><b>${esc(P[0])}${done?' 완료':' 듣는 날'}</b></div>${canWrite&&!done?'<button class="btn" data-gday>기록하기</button>':''}`;
+  let h=[...'일월화수목금토'].map((d,i)=>`<span style="--g:${PLAN[i][2]}">${d}<b>${esc(PLAN[i][1])}</b></span>`).join('')+'<i></i>'.repeat(cur.getDay());
+  for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const k=iso(y,m,d),l=by[k],w=(cur.getDay()+d-1)%7,f=(l||[]).map(a=>fam(a.genre)),hit=f.includes(w);
+    h+=`<button class="day${l?' has':''}${hit?' met':''}${k<t?' past':''}${k===t?' today':''}${k===sel?' on':''}${gsel!==null&&!f.includes(gsel)?' off':''}" style="--g:${PLAN[w][2]}" data-day="${k}" aria-label="${m+1}월 ${d}일, ${esc(PLAN[w][0])} 듣는 날, 앨범 ${l?l.length:0}장${hit?', 완료':''}"><span>${l?cover(l.find(a=>fam(a.genre)===(gsel??w))||l[0]):'<span class="dot"></span>'}${l?`<span class="gb">${[...new Set(f)].map(i=>`<i style="--g:${gc(i)}"></i>`).join('')}</span>`:''}${l&&l.length>1?`<span class="n">${l.length}</span>`:''}</span><em>${d}</em></button>`}
   $('cal').innerHTML=h;
-  const on=sel?.startsWith(pre),l=on?by[sel]||[]:list.filter(a=>a.date?.startsWith(pre)).sort(byDate);
-  $('daylist').innerHTML=`<div class="bar"><h3>${on?`${m+1}월 ${+sel.slice(8)}일에 들은 앨범`:`이달에 들은 앨범 ${l.length}장`}</h3>${on&&canWrite?'<button class="btn line" style="min-height:44px" data-addday>기록하기</button>':''}</div>`+(l.length?l.map(row).join(''):'<p class="sub">아직 기록이 없어요</p>')},
+  const cnt=i=>month.filter(a=>fam(a.genre)===i).length;
+  $('gsum').innerHTML=[1,2,3,4,5,6,0,-1].filter(i=>i>=0||cnt(-1)).map(i=>`<button class="chip" style="--g:${gc(i)};display:block" data-gsel="${i}" aria-pressed="${gsel===i}"><span class="gd"></span>${i<0?'그 외':esc(PLAN[i][0])} ${cnt(i)}</button>`).join('');
+  const on=sel?.startsWith(pre),l=(on?by[sel]||[]:month).filter(a=>gsel===null||fam(a.genre)===gsel);
+  $('daylist').innerHTML=`<div class="bar"><h3>${on?`${m+1}월 ${+sel.slice(8)}일에 들은 앨범`:gsel!==null?`이달의 ${gsel<0?'그 외 장르':esc(PLAN[gsel][0])} ${l.length}장`:`이달에 들은 앨범 ${l.length}장`}</h3>${on&&canWrite?'<button class="btn line" style="min-height:44px" data-addday>기록하기</button>':''}</div>`+(l.length?l.map(row).join(''):'<p class="sub">아직 기록이 없어요</p>')},
 artists(){
   const g=groups([...list].sort(byDate)),one=who!==null&&g.find(x=>x.k===who);
   $('artists').innerHTML=one?`<div class="bar" style="justify-content:flex-start"><button class="arrow" data-back aria-label="가수 목록으로">‹</button><div><h2>${esc(one.name)}</h2><span class="sub">앨범 ${one.l.length}장, 평균 별점 ${avg(one.l)}</span></div></div><div class="grid">${one.l.map(item).join('')}</div>`
@@ -369,7 +393,7 @@ stats(){
   const mo=Array.from({length:12},(_,i)=>l.filter(a=>+a.date.slice(5,7)===i+1)),ds=Array.from({length:10},(_,i)=>l.filter(a=>a.rating===(i+1)/2).length),mx=Math.max(1,...ds);
   const gs=Object.entries(ge).sort((a,b)=>b[1]-a[1]).slice(0,6);
   $('yname').textContent=year+'년';
-  $('stats').innerHTML=l.length?`<div class="big3"><div><b>${l.length}</b><span class="sub">앨범</span></div><div><b>${g.length}</b><span class="sub">가수</span></div><div><b>${avg(l)}</b><span class="sub">평균 별점</span></div></div><div class="two"><div class="wide"><h3>달마다 쌓인 앨범</h3><div class="mon">${mo.map((x,i)=>`<div>${x.length?`<b>${x.length}</b>`:''}${x.slice(0,8).map(a=>cover(a)).join('')}<span>${i+1}</span></div>`).join('')}</div></div><div><h3>많이 들은 가수</h3>${g.slice(0,5).map(x=>`<button class="row" data-who="${esc(x.k)}">${cover(x.l[0])}<strong>${esc(x.name)}</strong><span class="sub">${x.l.length}장</span></button>`).join('')}</div><div><h3>별점 분포</h3><div class="dist">${ds.map((n,i)=>`<div class="${n?'':'z'}"><span>${n||''}</span><u style="height:${n/mx*100}%"></u><span>${i%2?(i+1)/2:''}</span></div>`).join('')}</div></div>${gs.length?`<div><h3>장르</h3>${gs.map(([n,c])=>`<div class="h"><span>${esc(n)}</span><span><u style="width:${c/gs[0][1]*100}%"></u></span><span>${c}</span></div>`).join('')}</div>`:''}</div>`:'<p class="none">이 해의 기록이 아직 없어요</p>'}
+  $('stats').innerHTML=l.length?`<div class="big3"><div><b>${l.length}</b><span class="sub">앨범</span></div><div><b>${g.length}</b><span class="sub">가수</span></div><div><b>${avg(l)}</b><span class="sub">평균 별점</span></div></div><div class="two"><div class="wide"><h3>달마다 쌓인 앨범</h3><div class="mon">${mo.map((x,i)=>`<div>${x.length?`<b>${x.length}</b>`:''}${x.slice(0,8).map(a=>cover(a)).join('')}<span>${i+1}</span></div>`).join('')}</div></div><div><h3>많이 들은 가수</h3>${g.slice(0,5).map(x=>`<button class="row" data-who="${esc(x.k)}">${cover(x.l[0])}<strong>${esc(x.name)}</strong><span class="sub">${x.l.length}장</span></button>`).join('')}</div><div><h3>별점 분포</h3><div class="dist">${ds.map((n,i)=>`<div class="${n?'':'z'}"><span>${n||''}</span><u style="height:${n/mx*100}%"></u><span>${i%2?(i+1)/2:''}</span></div>`).join('')}</div></div>${gs.length?`<div><h3>장르</h3>${gs.map(([n,c])=>`<div class="h"><span>${esc(n)}</span><span><u style="width:${c/gs[0][1]*100}%;background:${gc(fam(n))}"></u></span><span>${c}</span></div>`).join('')}</div>`:''}</div>`:'<p class="none">이 해의 기록이 아직 없어요</p>'}
 };
 const render=()=>{draw[tab]();$('add').hidden=loaded&&!canWrite;
   $('alist').innerHTML=groups(list).map(g=>`<option value="${esc(g.name)}">`).join('')};
@@ -383,8 +407,8 @@ const FIELDS=['title','artist','rating','review','date','genre'];
 const ago=n=>{const d=new Date;d.setDate(d.getDate()-n);return iso(d.getFullYear(),d.getMonth(),d.getDate())};
 let own=false;
 const genres=()=>{const c={};list.forEach(a=>a.genre&&(c[a.genre]=(c[a.genre]||0)+1));
-  return[...new Set([...Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,8),'K-POP','인디','R&B','힙합','록','팝','재즈','전자음악','클래식','OST'])]};
-const chips=()=>{const g=$('genre').value;$('gchips').innerHTML=genres().map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${!own&&x===g}">${esc(x)}</button>`).join('');
+  return[...new Set([...[1,2,3,4,5,6,0].map(i=>PLAN[i][0]),...Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,8),'K-POP','인디','OST'])]};
+const chips=()=>{const g=$('genre').value;$('gchips').innerHTML=genres().map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${!own&&x===g}" style="--g:${gc(fam(x))};display:block"><span class="gd"></span>${esc(x)}</button>`).join('');
   $('gown').setAttribute('aria-pressed',own);$('genre').hidden=!own};
 const paint=()=>{const r=+$('rating').value,d=$('date').value,a={title:$('title').value||' ',artist:$('artist').value||' ',cover:form.cover,art:form.art};
   $('rstars').innerHTML=stars(r);$('rtext').textContent=r?r+'점':'별을 밀거나 눌러 주세요';
@@ -462,7 +486,7 @@ $('q').addEventListener('input',()=>{clearTimeout(qt);qn++;if(!$('q').value.trim
 $('hits').addEventListener('click',e=>{const t=e.target.closest('[data-hit],[data-self]');if(!t)return;clearTimeout(qt);qn++;
   if('self'in t.dataset){const v=$('q').value.trim();if(!$('title').value)$('title').value=v;$('q').value='';showHits();paint();$('title').focus();return}
   const h=hits[+t.dataset.hit];if(form.url)URL.revokeObjectURL(form.url);
-  form.cover=form.blob=form.url=null;form.art=h.art||null;form.cid=h.cid;form.aid=h.aid;form.an=h.artist;$('title').value=h.title;$('artist').value=h.artist;$('genre').value=h.genre;
+  form.cover=form.blob=form.url=null;form.art=h.art||null;form.cid=h.cid;form.aid=h.aid;form.an=h.artist;$('title').value=h.title;$('artist').value=h.artist;if(!(h.genre==='K-POP'&&$('genre').value))$('genre').value=h.genre;
   own=!!h.genre&&!genres().includes(h.genre);$('q').value='';showHits();$('err').textContent='';chips();paint();$('form').scrollTop=0;document.activeElement?.blur()});
 
 /* 자세히 보기 */
@@ -479,8 +503,10 @@ $('del').onclick=async()=>{if(!sure){sure=true;$('del').textContent='정말 삭�
 for(const d of['show','form'])$(d).addEventListener('click',e=>{if(d==='show'&&e.target===$(d))$(d).close()});
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-day],[data-who],[data-back],[data-addday],[data-add]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-open],[data-day],[data-who],[data-back],[data-addday],[data-add],[data-gday],[data-gsel]');if(!t)return;const d=t.dataset;
   if('open'in d)detail(d.open);
+  else if('gday'in d)openForm({genre:PLAN[new Date().getDay()][0]});
+  else if('gsel'in d){gsel=gsel===+d.gsel?null:+d.gsel;const x=$('gsum').scrollLeft;draw.calendar();$('gsum').scrollLeft=x}
   else if('day'in d){sel=sel===d.day?null:d.day;draw.calendar()}
   else if('who'in d){who=d.who;$('show').close();go('artists')}
   else if('back'in d){who=null;draw.artists()}

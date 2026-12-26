@@ -8,6 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="판꽂이">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23191715'/%3E%3Crect x='20' y='24' width='9' height='52' fill='%23c4472f'/%3E%3Crect x='33' y='24' width='9' height='52' fill='%23e6decf'/%3E%3Crect x='46' y='24' width='9' height='52' fill='%23d79a35'/%3E%3Crect x='60' y='24' width='9' height='52' transform='rotate(-12 64 76)' fill='%23b9d3dc'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -109,10 +111,59 @@ input::placeholder{color:var(--sub);opacity:1}
 .h{display:grid;grid-template-columns:minmax(0,6.5em) 1fr 2em;gap:12px;align-items:center;min-height:36px}
 .h>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.h u{display:block;height:8px;border-radius:4px;background:var(--ink)}.h>span:last-child{text-align:right}
 </style>
+<style>
+.seg{display:flex;gap:6px;margin-bottom:16px}
+.seg a{color:var(--sub);text-decoration:none;font-weight:650;font-size:15px;line-height:44px;padding:0 16px;border-radius:22px}
+.seg a[aria-current],.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.seg button{color:var(--sub);font-weight:650;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px}
+#v-dig{position:relative}
+#v-dig::before{content:"";position:absolute;inset:-90px -20px auto;height:440px;background:radial-gradient(60% 60% at 50% 40%,rgba(var(--dg,0,0,0),.42),transparent);pointer-events:none}
+#dig{position:relative}
+#dq{border-radius:26px;min-height:54px;padding:0 22px;font-size:17px}
+#dig h3{font-size:18px;margin:36px 0 10px}
+.how{display:grid;gap:0;margin-top:34px}
+.how p{padding:15px 0;border-bottom:1px solid var(--line);color:var(--sub)}.how b{color:var(--ink);display:block;font-weight:650}
+.link{color:var(--sub);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.path{display:flex;overflow-x:auto;margin:0 -20px;padding:8px 20px 12px;scrollbar-width:none}.path::-webkit-scrollbar{display:none}
+.path button{flex:none;width:84px;text-align:center;position:relative;font-size:13px;color:var(--sub);line-height:1.35}
+.path button+button::before{content:"";position:absolute;left:-14px;width:28px;top:28px;height:2px;background:var(--dim)}
+.path .cv,.who{width:56px;height:56px;margin:0 auto 7px}
+.path .rd .cv,.who{border-radius:50%}
+.who{display:grid;place-items:center;background:#35302b;color:var(--ink);font-weight:700;font-size:19px}
+.path span.l{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 5px}
+.path+.path{border-top:1px solid var(--line);padding-top:18px}
+.tk{display:grid;grid-template-columns:48px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:8px 0}
+.tk.n{grid-template-columns:22px minmax(0,1fr) auto 44px}
+.tk>button:first-of-type{text-align:left}
+.tk .no{color:var(--sub);font-size:14px;text-align:center}
+.tk strong{display:block;font-weight:600;line-height:1.35}.tk .sub{display:block;line-height:1.4}.tk .sub.rv{color:#d9d1c6}
+.tk .stars{font-size:12px;letter-spacing:0}
+.tk .main{min-height:44px;text-align:left;width:100%}
+.pl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.pl::before{content:"";width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:var(--sub);margin-left:3px}
+.pl.on::before{border:0;width:11px;height:13px;margin:0;border-inline:4px solid var(--ink);background:none}
+.pl.big{background:var(--ink);width:54px;height:54px}.pl.big::before{border-left-color:#0b0a09;border-width:9px 0 9px 14px}.pl.big.on::before{border:0;border-inline:5px solid #0b0a09;width:15px;height:17px}
+.box{border-bottom:1px solid var(--line)}
+.ed{padding:6px 0 18px;text-align:center}
+.ed .rbox{display:inline-block;font-size:36px}.ed .rbox .stars{letter-spacing:4px}
+.ed input.say{background:none;border-radius:0;text-align:center;border-bottom:1px solid var(--line);font-size:17px;outline:0;margin-top:8px}.ed input.say:focus{border-color:var(--ink)}
+.ed .acts{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ed .ok{font-size:13px;color:var(--sub);height:20px;margin-top:6px}
+.hd{text-align:center;padding-top:4px}.hd .cv{width:min(56%,220px);margin:0 auto 20px;box-shadow:0 18px 44px #000b}.hd h2{font-size:26px}
+.hd .to{color:var(--sub);min-height:44px;font-size:17px}
+.bk{display:flex;align-items:center;margin-bottom:6px}
+.way{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.way .who{margin:0}.way strong{display:block;font-weight:650;line-height:1.35}.way>span:last-child{color:var(--sub);font-size:20px}
+.mk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mk .chip b{font-weight:600;color:var(--ink)}.mk .chip{display:block;line-height:44px}
+.out{display:flex;flex-wrap:wrap;gap:8px}.out a{text-decoration:none;line-height:44px;display:block}
+#paste{width:100%;min-height:240px;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:16px;font:inherit;resize:vertical;margin:14px 0}
+.tl{text-align:left;margin-top:22px;border-top:1px solid var(--line)}.tl div{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#show .tl .stars{font-size:13px;line-height:1.6;margin:0}.tl p{grid-column:1/-1;color:var(--sub);font-size:14px}
+</style>
 <main class="wrap">
-<section id="v-covers" hidden><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"><select id="sort" aria-label="정렬"><option value="date">최근순</option><option value="rate">별점순</option><option value="title">제목순</option></select></div><div id="covers"></div></section>
+<section id="v-dig" hidden><div id="dig"></div></section>
+<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"><select id="sort" aria-label="정렬"><option value="date">최근순</option><option value="rate">별점순</option><option value="title">제목순</option></select></div><div id="covers"></div></section>
 <section id="v-calendar" hidden><div class="bar"><button class="arrow" id="mprev" aria-label="이전 달">‹</button><h2 id="mname"></h2><button class="arrow" id="mnext" aria-label="다음 달">›</button></div><div class="cal" id="cal"></div><div class="rows" id="daylist"></div></section>
-<section id="v-artists" hidden><div id="artists"></div></section>
+<section id="v-artists" hidden><div class="seg"><a href="#covers">앨범</a><a href="#artists" aria-current=page>가수</a></div><div id="artists"></div></section>
 <section id="v-stats" hidden><div class="bar"><button class="arrow" id="yprev" aria-label="이전 해">‹</button><h2 id="yname"></h2><button class="arrow" id="ynext" aria-label="다음 해">›</button></div><div id="stats"></div><div id="backup"><h3>백업</h3><p class="sub">기록은 이 폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라지니 가끔 내보내 두세요.</p><div class="foot"><button class="btn line grow" id="out">내보내기</button><button class="btn line grow" id="in">불러오기</button></div><input type="file" id="infile" accept=".json,application/json" hidden><p class="sub" id="bmsg" role="status"></p></div></section>
 </main>
 
@@ -122,7 +173,7 @@ nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:440px;margin:
 nav a{color:var(--sub);text-decoration:none;text-align:center;font-size:14px;font-weight:600;line-height:44px;border-radius:22px;white-space:nowrap}
 nav a[aria-current]{background:var(--ink);color:#0b0a09}
 </style>
-<nav aria-label="보기"><div><a href="#rack">판꽂이</a><a href="#covers">커버</a><a href="#calendar">캘린더</a><a href="#artists">가수</a><a href="#stats">통계</a></div></nav>
+<nav aria-label="보기"><div><a href="#rack">판꽂이</a><a href="#dig">디깅</a><a href="#covers">모음</a><a href="#calendar">캘린더</a><a href="#stats">통계</a></div></nav>
 
 <style>
 dialog{border:0;padding:0;width:min(480px,100%);max-width:100%;max-height:100%;background:#141210;color:var(--ink);border-radius:22px;margin:auto}
@@ -210,9 +261,9 @@ const pad=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`
 const today=()=>{const d=new Date;return iso(d.getFullYear(),d.getMonth(),d.getDate())};
 const nice=s=>{const[y,m,d]=(s||'').split('-');return y&&d?`${y}년 ${+m}월 ${+d}일`:'날짜 없음'};
 const key=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
-const TABS=['rack','covers','calendar','artists','stats'],NAMES=['판꽂이','커버','캘린더','가수','통계'];
-let db,assets,canWrite=false,list=[],loaded=false,tab='rack',who=null,sel=null,openId=null,year=new Date().getFullYear(),cur=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-let form={id:null,cover:null,art:null,blob:null,url:null},busy=false;
+const TABS=['rack','dig','covers','calendar','artists','stats'],NAMES=['판꽂이','디깅','모음','캘린더','모음','통계'];
+let idb,db,assets,canWrite=false,list=[],loaded=false,tab='rack',who=null,sel=null,openId=null,year=new Date().getFullYear(),cur=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let form={id:null,cover:null,art:null,cid:null,aid:null,an:'',blob:null,url:null},busy=false;
 
 /* 커버: 올린 이미지, 없으면 그림을 그린다 [바탕, 색1, 색2, 글자] */
 const PAL=[['#c4472f','#f1bd9f','#54160f','#fff4ea'],['#22385a','#e0b48c','#7fa3ba','#f4ead9'],['#e6decf','#25221f','#bd4a2e','#25221f'],['#5a5f3c','#ddd2a2','#1f2415','#f5efd6'],['#74456a','#f0c6c4','#2a142c','#fdeef0'],['#cfc6ea','#372a63','#ee7d5b','#241a45'],['#d79a35','#5b2212','#f7e6c0','#3a1409'],['#b9d3dc','#16424f','#e9573f','#0f313b']];
@@ -324,7 +375,7 @@ const render=()=>{draw[tab]();$('add').hidden=loaded&&!canWrite;
   $('alist').innerHTML=groups(list).map(g=>`<option value="${esc(g.name)}">`).join('')};
 const route=()=>{const h=location.hash.slice(1);tab=TABS.includes(h)?h:'rack';
   TABS.forEach(t=>{$('v-'+t).hidden=t!==tab});$('head').textContent=NAMES[TABS.indexOf(tab)];
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw[tab]();scrollTo(0,0)};
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(tab==='artists'?'covers':tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tab!=='dig')hush();scrollTo(0,0);draw[tab]()};
 const go=t=>{if(location.hash==='#'+t)route();else location.hash=t};
 
 /* 기록 창 */
@@ -351,10 +402,10 @@ $('date').onchange=()=>paint();
 $('f').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&(e.target.id==='title'||e.target.id==='artist'||e.target.id==='q')){e.preventDefault();if(e.target.id==='q'){clearTimeout(qt);seek();e.target.blur();return}$(e.target.id==='title'?'artist':'review').focus()}});
 const openForm=(a,date)=>{
   if(form.url)URL.revokeObjectURL(form.url);
-  form={id:a?.id||null,cover:a?.cover||null,art:a?.art||null,blob:null,url:null};$('q').value='';showHits();
-  $('formh').textContent=a?'기록 수정하기':'앨범 기록하기';
+  form={id:a?.id||null,cover:a?.cover||null,art:a?.art||null,cid:a?.cid||null,aid:a?.aid||null,an:a?.artist||'',blob:null,url:null};$('q').value='';showHits();
+  $('formh').textContent=a?.id?'기록 수정하기':'앨범 기록하기';
   FIELDS.forEach(k=>$(k).value=a?.[k]??(k==='rating'?0:k==='date'?date||today():''));
-  $('err').textContent='';$('file').value='';$('filelabel').hidden=$('file').disabled=!assets;own=false;chips();paint();$('form').open||$('form').showModal();$('form').scrollTop=0;document.querySelectorAll('#form .set').forEach(x=>x.scrollLeft=0)};
+  $('err').textContent='';$('file').value='';$('filelabel').hidden=$('file').disabled=!assets;own=!!$('genre').value&&!genres().includes($('genre').value);chips();paint();$('form').open||$('form').showModal();$('form').scrollTop=0;document.querySelectorAll('#form .set').forEach(x=>x.scrollLeft=0)};
 const setImage=async file=>{
   if(!file||!assets)return;$('err').textContent='';
   const u=URL.createObjectURL(file);
@@ -376,7 +427,8 @@ $('f').onsubmit=async e=>{e.preventDefault();if(busy)return;
     if(form.blob){form.cover=(await assets.upload(form.blob)).id;form.blob=null}
     const ref=form.id?db.doc('albums/'+form.id):db.collection('albums').doc();
     form.id=ref.id;
-    await ref.set({title,artist,date,rating:+$('rating').value||null,review:$('review').value.trim(),genre:$('genre').value.trim(),cover:form.cover||null,art:form.art||null,made:old?.made||Date.now()});
+    await ref.set({title,artist,date,rating:+$('rating').value||null,review:$('review').value.trim(),genre:$('genre').value.trim(),cover:form.cover||null,art:form.art||null,cid:form.cid,aid:form.aid,made:old?.made||Date.now()});
+    if(form.aid&&form.an&&artist!==form.an)await rename(form.aid,artist);
     if(old?.cover&&old.cover!==form.cover)assets?.delete(old.cover).catch(()=>{});
     $('form').close()
   }catch(x){$('err').textContent=why(x)}
@@ -389,19 +441,20 @@ $('add').onclick=()=>openForm();$('fclose').onclick=()=>$('form').close();$('scl
 
 /* 앨범 검색: iTunes Search API */
 let qt=0,qn=0,hits=[];const memo=new Map;
-const ask=(term,country)=>new Promise((ok,no)=>{
-  const k=country+term;if(memo.has(k))return ok(memo.get(k));
+const api=(path,p)=>new Promise((ok,no)=>{
+  const k=path+JSON.stringify(p);if(memo.has(k))return ok(memo.get(k));
   const cb='pk'+Date.now()+Math.floor(Math.random()*1e6),el=document.createElement('script');
-  const end=(f,v)=>{clearTimeout(t);el.remove();window[cb]=()=>{};f(v)},t=setTimeout(()=>end(no),9000);
-  window[cb]=d=>{const l=(d?.results||[]).filter(x=>x.collectionName&&x.artistName);memo.set(k,l);end(ok,l)};
+  const end=(f,v)=>{clearTimeout(t);el.remove();window[cb]=()=>{};f(v)},t=setTimeout(()=>end(no),12000);
+  window[cb]=d=>{const l=d?.results||[];memo.set(k,l);end(ok,l)};
   el.onerror=()=>end(no);
-  el.src='https://itunes.apple.com/search?'+new URLSearchParams({term,country,lang:country==='KR'?'ko_kr':'en_us',media:'music',entity:'album',limit:20,callback:cb});
+  el.src=`https://itunes.apple.com/${path}?`+new URLSearchParams({...p,callback:cb});
   document.head.append(el)});
+const ask=async(term,country)=>(await api('search',{term,country,lang:country==='KR'?'ko_kr':'en_us',media:'music',entity:'album',limit:20})).filter(x=>x.collectionName&&x.artistName);
 const showHits=(html='')=>{const on=!!$('q').value.trim();$('hits').hidden=!on;$('rest').hidden=on;$('save').style.visibility=on?'hidden':'';if(html||!on)$('hits').innerHTML=html};
 const seek=async()=>{const q=$('q').value.trim(),n=++qn;if(!q)return showHits();
   showHits('<p>찾고 있어요</p>');
   try{let l=await ask(q,'KR');if(!l.length)l=await ask(q,'US');if(n!==qn)return;
-    hits=l.map(x=>({title:String(x.collectionName).replace(/ - (EP|Single)$/i,''),artist:String(x.artistName),genre:x.primaryGenreName==='K-Pop'?'K-POP':String(x.primaryGenreName||''),year:String(x.releaseDate||'').slice(0,4),art:okArt(String(x.artworkUrl100||'').replace(/^http:/,'https:').replace(/\/\d+x\d+bb/,'/600x600bb'))}));
+    hits=l.map(A);
     showHits(hits.length?hits.map((h,i)=>`<button type="button" class="hit" data-hit="${i}">${cover({...h,art:h.art.replace('/600x600bb','/200x200bb')})}<span><strong>${esc(h.title)}</strong><span class="sub">${esc(h.artist)}${h.year?', '+esc(h.year):''}</span></span></button>`).join('')+'<div id="credit">Apple Music 검색 결과</div><button type="button" class="chip" data-self style="margin:auto">찾는 앨범이 없어요, 직접 적기</button>'
       :'<p>검색 결과가 없어요</p><button type="button" class="chip" data-self style="margin:auto">직접 적기</button>')
   }catch{if(n===qn)showHits('<p>지금은 검색이 안 돼요. 잠시 뒤 다시 해 주세요.</p><button type="button" class="chip" data-self style="margin:auto">직접 적기</button>')}};
@@ -409,13 +462,15 @@ $('q').addEventListener('input',()=>{clearTimeout(qt);qn++;if(!$('q').value.trim
 $('hits').addEventListener('click',e=>{const t=e.target.closest('[data-hit],[data-self]');if(!t)return;clearTimeout(qt);qn++;
   if('self'in t.dataset){const v=$('q').value.trim();if(!$('title').value)$('title').value=v;$('q').value='';showHits();paint();$('title').focus();return}
   const h=hits[+t.dataset.hit];if(form.url)URL.revokeObjectURL(form.url);
-  form.cover=form.blob=form.url=null;form.art=h.art||null;$('title').value=h.title;$('artist').value=h.artist;$('genre').value=h.genre;
+  form.cover=form.blob=form.url=null;form.art=h.art||null;form.cid=h.cid;form.aid=h.aid;form.an=h.artist;$('title').value=h.title;$('artist').value=h.artist;$('genre').value=h.genre;
   own=!!h.genre&&!genres().includes(h.genre);$('q').value='';showHits();$('err').textContent='';chips();paint();$('form').scrollTop=0;document.activeElement?.blur()});
 
 /* 자세히 보기 */
 let sure=false;
 const detail=id=>{const a=list.find(x=>x.id===id);if(!a)return;openId=id;sure=false;$('del').textContent='삭제';
-  $('sbody').innerHTML=cover(a)+`<h2>${esc(a.title)}</h2><button data-who="${esc(key(a.artist))}" style="min-height:44px;color:var(--sub)">${esc(a.artist)} ›</button><br>${stars(a.rating)}${a.review?`<p style="font-size:18px;margin:12px 0 8px">“${esc(a.review)}”</p>`:''}<p class="sub">${esc(nice(a.date))}${a.genre?', '+esc(a.genre):''}</p>`;
+  $('sbody').innerHTML=cover(a)+`<h2>${esc(a.title)}</h2><button data-who="${esc(key(a.artist))}" style="min-height:44px;color:var(--sub)">${esc(a.artist)} ›</button><br>${stars(a.rating)}${a.review?`<p style="font-size:18px;margin:12px 0 8px">“${esc(a.review)}”</p>`:''}<p class="sub">${esc(nice(a.date))}${a.genre?', '+esc(a.genre):''}</p>`+(()=>{const n=a.cid?[...store.notes.values()].filter(x=>x.cid===a.cid&&rated(x)).sort((x,y)=>x.disc-y.disc||x.no-y.no):[];
+    return`${n.length?`<div class="tl">${n.map(x=>`<div><span>${esc(x.title)}</span>${x.rating?stars(x.rating):''}${x.review?`<p>“${esc(x.review)}”</p>`:''}</div>`).join('')}</div>`:''}<button class="btn line" style="margin-top:18px;width:100%" id="tracks">${n.length?'수록곡 평 이어서 남기기':'수록곡마다 평 남기기'}</button>`})();
+  $('tracks').onclick=()=>tracksOf(a);
   $('sfoot').hidden=!canWrite;$('show').open||$('show').showModal()};
 $('edit').onclick=()=>{const a=list.find(x=>x.id===openId);$('show').close();if(a)openForm(a)};
 $('del').onclick=async()=>{if(!sure){sure=true;$('del').textContent='정말 삭제할까요?';return}
@@ -431,45 +486,222 @@ document.addEventListener('click',e=>{
   else if('back'in d){who=null;draw.artists()}
   else if('add'in d)openForm();
   else openForm(null,sel)});
-document.querySelector('nav a[href="#artists"]').addEventListener('click',()=>{who=null;if(tab==='artists')draw.artists()});
+document.querySelectorAll('.seg a[href="#artists"]').forEach(a=>a.addEventListener('click',()=>{who=null;if(tab==='artists')draw.artists()}));
+document.querySelector('nav a[href="#dig"]').addEventListener('click',e=>{if(tab==='dig'){e.preventDefault();if(now().t!=='home')history.pushState(null,'','#dig');route()}});
 $('find').oninput=$('sort').onchange=()=>draw.covers();
 const mon=n=>{cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);sel=null;draw.calendar()};
 $('mprev').onclick=()=>mon(-1);$('mnext').onclick=()=>mon(1);
 $('yprev').onclick=()=>{year--;draw.stats()};$('ynext').onclick=()=>{year++;draw.stats()};
-addEventListener('hashchange',route);
+addEventListener('popstate',route);
+
+/* 디깅 */
+const store={notes:new Map,trails:[],alias:{}},R=new Map;
+const okPv=u=>/^https:\/\/[\w-]+(\.[\w-]+)*\.(apple\.com|mzstatic\.com)\/[^\s"'<>]+$/.test(u||'')?u:'';
+const strip=s=>String(s||'').replace(/ - (EP|Single)$/i,'');
+const nm=(aid,n)=>store.alias[aid]||n;
+const big=u=>okArt(String(u||'').replace(/^http:/,'https:').replace(/\/\d+x\d+bb/,'/600x600bb'));
+const dig0=n=>/^\d+$/.test(String(n??''))?String(n):null;
+const T=x=>{const t={id:String(x.trackId),title:String(x.trackName),artist:nm(x.artistId,String(x.artistName)),aid:dig0(x.artistId),cid:dig0(x.collectionId),album:strip(x.collectionName),art:big(x.artworkUrl100),no:Number(x.trackNumber)||0,disc:Number(x.discNumber)||1,pv:okPv(x.previewUrl)};R.set(t.id,t);return t};
+const A=x=>({cid:dig0(x.collectionId),title:strip(x.collectionName),artist:nm(x.artistId,String(x.artistName)),aid:dig0(x.artistId),art:big(x.artworkUrl100),year:String(x.releaseDate||'').slice(0,4),date:String(x.releaseDate||''),n:Number(x.trackCount)||0,genre:x.primaryGenreName==='K-Pop'?'K-POP':String(x.primaryGenreName||'')});
+const both=async(path,p)=>{const k=await api(path,{...p,country:'KR',lang:'ko_kr'});return k.length?k:api(path,{...p,country:'US',lang:'en_us'})};
+const songs=l=>{const s=new Set;return l.filter(x=>x.trackId&&x.trackName&&(x.wrapperType==='track'||x.kind==='song')).filter(x=>{const k=key(x.trackName+'/'+x.artistName);return!s.has(k)&&s.add(k)}).map(T)};
+const cleanNote=v=>({id:String(v.id).slice(0,300),title:String(v.title??'').slice(0,300),artist:String(v.artist??'').slice(0,200),aid:dig0(v.aid),cid:dig0(v.cid),album:String(v.album??'').slice(0,300),art:okArt(v.art),no:Number(v.no)||0,disc:Number(v.disc)||1,pv:okPv(v.pv),rating:Math.min(5,Math.max(0,Math.round((Number(v.rating)||0)*2)/2)),review:String(v.review??'').slice(0,300),maker:String(v.maker??'').slice(0,200),todo:!!v.todo,at:Number(v.at)||0});
+const meta=(id,v)=>idb&&put('meta','readwrite',s=>s.put({id,v})).catch(()=>{});
+const note=async(t,ch)=>{
+  if(!idb)throw 0;
+  const n=cleanNote({...t,...store.notes.get(t.id),...ch,at:Date.now()});
+  if(ch.rating||ch.review)n.todo=false;
+  if(n.rating||n.review||n.maker||n.todo){await put('tracks','readwrite',s=>s.put(n));store.notes.set(n.id,n)}
+  else{await put('tracks','readwrite',s=>s.delete(n.id));store.notes.delete(n.id)}
+  return n};
+const drop=async id=>{await put('tracks','readwrite',s=>s.delete(id));store.notes.delete(id)};
+const rated=n=>n.rating||n.review;
+const makers=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+
+/* 화면 이동: 뒤로가기 버튼으로 온 길을 되돌아간다 */
+let V=[],vn=0;
+const lk=v=>{V.push(v);return`data-v="${V.length-1}"`};
+const now=()=>history.state?.dig||{t:'home'};
+const DEEP=['song','album','artist','maker'];
+const sk=v=>v.t[0]+(v.t==='song'?v.tr.id:v.t==='album'?v.cid:v.t==='artist'?'r'+v.aid:key(v.name));
+const openV=v=>{
+  const c=now(),deep=DEEP.includes(v.t);
+  if(deep&&!v.tid)v={...v,tid:tab==='dig'&&DEEP.includes(c.t)&&c.tid||uid()};
+  history.replaceState({...history.state,y:scrollY},'');history.pushState({dig:v},'','#dig');
+  if(deep){let t=store.trails.find(x=>x.id===v.tid);if(!t)t={id:v.tid,steps:[]};
+    const{from,tid,...s}=v;if(!t.steps.some(x=>sk(x)===sk(s)))t.steps=[...t.steps,s].slice(-20);
+    store.trails=[t,...store.trails.filter(x=>x!==t)].slice(0,8);meta('trails',store.trails)}
+  route()};
+const vSong=t=>({t:'song',tr:t}),vAlbum=a=>({t:'album',cid:a.cid,title:a.title,artist:a.artist,aid:a.aid,art:a.art}),vArtist=(aid,name,art)=>({t:'artist',aid,name,art});
+
+const au=new Audio;let pid=null;
+const hush=()=>{au.pause();pid=null;document.querySelectorAll('.pl.on').forEach(b=>b.classList.remove('on'))};
+au.onended=hush;
+const pl=(t,b='')=>t.pv?`<button class="pl ${b}${pid===t.id?' on':''}" data-play="${esc(t.id)}" aria-label="${esc(t.title)} 미리듣기"></button>`:'<span></span>';
+const mine=t=>{const n=store.notes.get(t.id);return n?(n.rating?stars(n.rating):n.todo?'<span class="sub">들을 곡</span>':''):''};
+const tk=(t,num,from)=>{R.has(t.id)||R.set(t.id,t);const n=store.notes.get(t.id);
+  return`<div class="tk${num?' n':''}" data-row="${esc(t.id)}">${num?`<span class="no">${num}</span>`:cover(t)}<button class="main" ${num?`data-ed="${esc(t.id)}" aria-expanded="false"`:lk({...vSong(t),...from})}><strong>${esc(t.title)}</strong><span class="sub">${esc(num?'':t.artist)}</span><span class="sub rv">${n?.review?'“'+esc(n.review)+'”':''}</span></button><span class="mi">${mine(t)}</span>${pl(t)}</div>`};
+const patch=t=>document.querySelectorAll('#dig [data-row]').forEach(r=>{if(r.dataset.row!==t.id)return;const n=store.notes.get(t.id);r.querySelector('.mi').innerHTML=mine(t);r.querySelector('.rv').textContent=n?.review?`“${n.review}”`:''});
+const editor=(t,deep)=>{const n=store.notes.get(t.id)||{};
+  return`<div class="ed" data-t="${esc(t.id)}"><div class="rbox"><span class="rs">${stars(n.rating)}</span><input type="range" min="0" max="5" step="0.5" value="${n.rating||0}" aria-label="${esc(t.title)} 별점"></div><input class="say" maxlength="200" value="${esc(n.review||'')}" placeholder="이 곡은 어땠어요?" aria-label="${esc(t.title)} 한줄평" autocomplete="off" enterkeyhint="done"><p class="ok" role="status"></p><div class="acts"><button class="chip" data-todo="${esc(t.id)}" aria-pressed="${!!n.todo}">들을 곡에 담기</button>${deep?`<button class="chip" ${lk(vSong(t))}>이 곡에서 파기</button>`:''}</div></div>`};
+const tint=async a=>{const v=vn;let c='0,0,0';if(a){c=rgb(pal(a)[0][0]);const u=okArt(a.art);if(u)try{const im=new Image;im.crossOrigin='anonymous';im.src=u.replace('600x600','100x100');await im.decode();const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d');x.drawImage(im,0,0,1,1);c=[...x.getImageData(0,0,1,1).data].slice(0,3).join()}catch{}}
+  if(v===vn)$('v-dig').style.setProperty('--dg',c)};
+const bk=(t='')=>`<div class="bk"><button class="arrow" data-bk aria-label="뒤로">‹</button></div>${t}`;
+const wait1='<p class="none">찾고 있어요</p>',fail='<p class="none">지금은 불러올 수 없어요.<br>Apple 검색은 1분에 20번 정도만 돼서, 잠시 뒤 다시 해 주세요.</p><p style="text-align:center"><button class="btn line" data-re>다시 불러오기</button></p>';
+
+/* 유튜브 링크, 멜론 공유 문구, 플리 곡 목록 읽기 */
+const tidy=s=>s.replace(/[\[(【][^\])】]*(official|m\/?v|video|audio|lyric|visuali[sz]er|remaster|4k|\bhd\b|가사|뮤직비디오)[^\])】]*[\])】]/gi,' ').replace(/\b(official|music video|m\/v|mv)\b/gi,' ').replace(/\s[|｜].*$/,'').replace(/["'“”‘’]/g,' ').replace(/\s[-–—]\s/g,' ').replace(/\s+/g,' ').trim();
+const read=async raw=>{
+  const u=(raw.match(/https?:\/\/\S+/)||[])[0],rest=raw.replace(/https?:\/\/\S+/g,' ').trim();
+  if(!u)return{q:raw.trim()};
+  const m=/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{11})/.exec(u);
+  if(m)try{const c=new AbortController,h=setTimeout(()=>c.abort(),8000),r=await(await fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+m[1]),{signal:c.signal})).json();clearTimeout(h);
+    if(r.title){const ti=tidy(r.title),by=String(r.author_name||'').replace(/ - Topic$/,'');return{q:/ - Topic$/.test(r.author_name)?ti+' '+by:ti,alt:ti+' '+by}}}catch{}
+  if(rest)return{q:tidy(rest)};
+  return{err:/youtu/.test(u)?(m?'이 영상 제목을 읽지 못했어요. 노래 제목으로 검색해 주세요.':'재생목록 링크는 안에 든 곡을 읽을 수 없어요. 영상 설명이나 댓글의 곡 목록을 복사해서 붙여넣어 주세요.'):'이 링크는 읽을 수 없어요. 노래 제목으로 검색해 주세요.'}};
+const lines=s=>{const TS=/\(?\[?\b\d{1,2}:\d{2}(?::\d{2})?\b\]?\)?/g,l=s.split(/\n/).map(x=>x.trim()).filter(Boolean),t=l.filter(x=>x.match(TS));
+  return[...new Set((t.length>2?t:l).filter(x=>!/^https?:/.test(x)).map(x=>x.replace(TS,' ').replace(/^[\s~\-–—|•·▶♪#]*(\d{1,3}[.)]\s+)?[\s~\-–—|•·▶♪]*/,'').replace(/[\s\-–—|~]+$/,'').trim()).filter(x=>x.length>1&&x.length<160))].slice(0,150)};
+
+/* 만든 사람: MusicBrainz 크레딧 */
+const mb=async p=>{const c=new AbortController,h=setTimeout(()=>c.abort(),9000);try{const r=await fetch('https://musicbrainz.org/ws/2/'+p,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(h)}};
+const cr=new Map,ROLE={producer:'프로듀서','co-producer':'프로듀서',composer:'작곡',lyricist:'작사',writer:'작사·작곡',arranger:'편곡'};
+const credits=async t=>{if(cr.has(t.id))return cr.get(t.id);
+  const q=s=>s.replace(/\(.*?\)|[\\"]/g,' ').trim(),d=await mb('recording?fmt=json&limit=3&query='+encodeURIComponent(`recording:"${q(t.title)}" AND artist:"${q(t.artist)}"`)),r=(d.recordings||[]).find(x=>x.score>=85);
+  const m=new Map;if(r){await new Promise(f=>setTimeout(f,1100));const x=await mb('recording/'+r.id+'?fmt=json&inc=artist-rels+work-rels+work-level-rels');
+    const add=l=>(l||[]).forEach(e=>{if(e.work)add(e.work.relations);else if(e.artist&&ROLE[e.type]){const n=e.artist.name;m.has(n)||m.set(n,new Set);m.get(n).add(ROLE[e.type])}});add(x.relations)}
+  const l=[...m].map(([name,s])=>({name,role:[...s].join(', ')}));cr.set(t.id,l);return l};
+
+const VIEW={
+home(){
+  const n=[...store.notes.values()],todo=n.filter(x=>x.todo).sort((a,b)=>b.at-a.at),done=n.filter(rated).sort((a,b)=>b.at-a.at),tr=store.trails.filter(t=>t.steps.length);
+  return`<form id="df"><input id="dq" type="search" placeholder="노래 검색, 유튜브 링크" aria-label="노래 검색이나 유튜브 링크" autocomplete="off" enterkeyhint="search"></form><button class="link" ${lk({t:'paste'})}>플리 곡 목록 붙여넣기</button><p id="derr" role="alert" style="color:#ff9c86"></p>`
+  +(tr.length?`<h3>파던 길</h3>${tr.slice(0,4).map(path).join('')}`:'')
+  +(todo.length?`<h3>들을 곡 ${todo.length}</h3>${todo.slice(0,60).map(t=>t.id.startsWith('q:')?`<div class="tk"><span class="who" style="width:48px;height:48px;margin:0">♪</span><button class="main" ${lk({t:'search',q:tidy(t.title),from:t.id})}><strong>${esc(t.title)}</strong></button><span></span><button class="arrow" style="background:none" data-rm="${esc(t.id)}" aria-label="${esc(t.title)} 빼기">×</button></div>`:tk(t)).join('')}`:'')
+  +(done.length?`<h3>남긴 곡평 ${done.length}</h3>${done.slice(0,40).map(t=>tk(t)).join('')}`:'')
+  +(!n.length&&!tr.length?`<div class="how"><p><b>좋은 노래 하나를 찾으세요</b>제목으로 검색하거나 유튜브 링크를 붙여넣어요</p><p><b>그 노래에서 파고들어요</b>들어 있는 앨범, 가수의 노래 전체, 만든 사람의 다른 곡</p><p><b>곡마다 평을 남겨요</b>앨범을 쭉 들으면서 수록곡 하나하나 별점과 한 줄을 적어요</p></div>`:'')},
+async search(v){
+  const l=songs(await both('search',{term:v.q,media:'music',entity:'song',limit:40})),f=v.from?{from:v.from}:{};
+  const who=[...new Map(l.slice(0,12).filter(t=>t.aid).map(t=>[t.aid,t])).values()].slice(0,4);
+  return bk()+`<form id="df"><input id="dq" type="search" value="${esc(v.q)}" aria-label="노래 검색" autocomplete="off" enterkeyhint="search"></form><p id="derr" role="alert"></p>`+(l.length?`<div class="set" style="margin:14px -20px 8px;padding-inline:20px">${who.map(t=>`<button class="chip" ${lk(vArtist(t.aid,t.artist,t.art))}>${esc(t.artist)}</button>`).join('')}</div>${l.map(t=>tk(t,0,f)).join('')}`:'<p class="none">찾는 노래가 없어요.<br>제목만 짧게 넣어 다시 검색해 보세요.</p>')},
+paste(){return bk()+`<h2 style="font-size:24px">플리 곡 목록 붙여넣기</h2><p class="sub" style="margin-top:8px">유튜브 플리 영상의 설명이나 댓글에 있는 곡 목록을 통째로 복사해서 넣으세요. 시간 표시와 번호는 알아서 지워요.</p><textarea id="paste" aria-label="곡 목록" placeholder="00:00 가수 - 노래 제목&#10;03:41 가수 - 노래 제목"></textarea><button class="btn" id="pgo" style="width:100%">들을 곡에 담기</button><p id="derr" role="alert" style="margin-top:12px"></p>`},
+song(v){const t=v.tr;R.set(t.id,t);tint(t);
+  return bk(`<div class="hd">${cover(t)}<h2>${esc(t.title)}</h2>${t.aid?`<button class="to" ${lk(vArtist(t.aid,t.artist,t.art))}>${esc(t.artist)}</button>`:`<p class="to">${esc(t.artist)}</p>`}${t.pv?`<div style="display:grid;place-items:center;margin:6px 0 12px">${pl(t,'big')}</div>`:''}</div>${editor(t)}`)
+  +`<h3>여기서 더 파기</h3>${t.cid?`<button class="way" ${lk({t:'album',cid:t.cid,title:t.album,artist:t.artist,aid:t.aid,art:t.art})}>${cover({...t,title:t.album})}<span><strong>${esc(t.album)}</strong><span class="sub">이 앨범 쭉 듣기</span></span><span>›</span></button>`:''}${t.aid?`<button class="way" ${lk(vArtist(t.aid,t.artist,t.art))}><span class="who">${esc([...t.artist][0]||'')}</span><span><strong>${esc(t.artist)}</strong><span class="sub">이 가수 노래 전체 듣기</span></span><span>›</span></button>`:''}
+  <h3>만든 사람</h3><div class="mk" id="mk"></div><p class="sub" id="mkm" style="margin:10px 0" role="status">크레딧을 찾고 있어요</p><form id="mf" style="display:flex;gap:8px"><input id="mi" maxlength="60" placeholder="프로듀서 이름 직접 적기" aria-label="프로듀서 이름" autocomplete="off" enterkeyhint="go"><button class="btn line" style="flex:none">파기</button></form>
+  <h3>듣고 확인하기</h3>${outs(t.title+' '+t.artist)}`},
+async album(v){tint(v);
+  const l=await both('lookup',{id:v.cid,entity:'song',limit:200}),c=l.find(x=>x.wrapperType==='collection'),a=c?A(c):v,ts=l.filter(x=>x.wrapperType==='track'&&x.trackName).map(T).sort((x,y)=>x.disc-y.disc||x.no-y.no),rec=list.find(x=>x.cid===v.cid);
+  const did=ts.map(t=>store.notes.get(t.id)).filter(n=>n&&rated(n)),r=did.filter(n=>n.rating),av=r.length?Math.round(r.reduce((s,n)=>s+n.rating,0)/r.length*2)/2:0;cur0={...a,rating:av};
+  return bk(`<div class="hd">${cover(a)}<h2>${esc(a.title)}</h2>${a.aid?`<button class="to" ${lk(vArtist(a.aid,a.artist,a.art))}>${esc(a.artist)}</button>`:''}<p class="sub">${a.year?esc(a.year)+'년, ':''}${ts.length}곡 중 <span id="cnt">${did.length}</span>곡 평 남김</p><button class="btn${rec?' line':''}" style="margin:16px 0 22px" ${rec?`data-open="${esc(rec.id)}"`:'data-rec'}>${rec?'앨범 기록 보기':'앨범 기록하기'}</button></div>`)
+  +(ts.length?ts.map(t=>`<div class="box">${tk(t,t.no||'·')}</div>`).join(''):'<p class="none">수록곡 정보가 없어요</p>')+`<h3>전곡 듣기</h3>${outs(a.title+' '+a.artist)}`},
+async artist(v){tint(v.art?{title:v.name,artist:'',art:v.art}:null);
+  const mode=v.m||'album',l=await both('lookup',{id:v.aid,entity:mode,limit:200}),name=nm(v.aid,v.name);
+  const al=mode==='album'?l.filter(x=>x.wrapperType==='collection').map(A).sort((a,b)=>b.date.localeCompare(a.date)):[],ts=mode==='song'?songs(l):[];
+  const cnt=c=>[...store.notes.values()].filter(n=>n.cid===c&&rated(n)).length;
+  return bk(`<h2 style="font-size:30px;margin:6px 0 14px">${esc(name)}</h2><div class="seg"><button data-m="album" aria-pressed="${mode==='album'}">앨범</button><button data-m="song" aria-pressed="${mode==='song'}">노래</button></div>`)
+  +(al.length?`<div class="grid">${al.map(a=>{const k=cnt(a.cid);return`<button class="item" ${lk(vAlbum(a))}>${cover(a)}<strong>${esc(a.title)}</strong><small>${k?`${k}/${a.n}곡 평 남김`:`${esc(a.year)}, ${a.n}곡`}</small></button>`}).join('')}</div>`:ts.length?ts.map(t=>tk(t)).join(''):'<p class="none">찾은 게 없어요</p>')},
+async maker(v){tint(null);
+  const my=[...store.notes.values()].filter(n=>makers(n.maker).some(m=>key(m)===key(v.name)));let l=[],ex=true;
+  try{l=songs(await api('search',{term:v.name,media:'music',entity:'song',attribute:'composerTerm',limit:100,country:'KR',lang:'ko_kr'}))}catch{}
+  if(!l.length){ex=false;l=songs(await both('search',{term:v.name,media:'music',entity:'song',limit:50}))}
+  return bk(`<h2 style="font-size:30px;margin:6px 0 4px">${esc(v.name)}</h2><p class="sub">만든 사람</p>`)
+  +(my.length?`<h3>내가 이 사람 곡으로 적어 둔 노래</h3>${my.map(t=>tk(t)).join('')}`:'')
+  +(l.length?`<h3>${ex?'작곡에 참여한 곡':'이름으로 찾은 곡'}</h3>${ex?'':'<p class="sub">작곡가 정보로는 못 찾아서, 이름으로 검색한 결과예요. 다른 사람 곡이 섞일 수 있어요.</p>'}${l.map(t=>tk(t)).join('')}`:'<p class="none">Apple Music에서는 찾지 못했어요</p>')
+  +`<h3>더 찾아보기</h3>${outs(v.name+' 프로듀싱')}`}
+};
+let cur0=null;
+const outs=q=>{const e=encodeURIComponent(q);return`<div class="out">${[['유튜브','https://www.youtube.com/results?search_query='],['유튜브 뮤직','https://music.youtube.com/search?q='],['멜론','https://www.melon.com/search/total/index.htm?q=']].map(([n,u])=>`<a class="chip" target="_blank" rel="noopener" href="${u+e}">${n}</a>`).join('')}</div>`};
+const path=t=>`<div class="path">${t.steps.map(s=>{const v={...s,tid:t.id},n=s.t==='song'?s.tr.title:s.t==='album'?s.title:s.name;
+  return`<button class="${s.t==='artist'?'rd':''}" ${lk(v)}>${s.t==='maker'?`<span class="who">${esc([...n][0]||'')}</span>`:cover(s.t==='song'?s.tr:{title:n,artist:s.artist||'',art:s.art})}<span class="l" style="color:var(--ink)">${esc(n)}</span><span class="l">${{song:'노래',album:'앨범',artist:'가수',maker:'만든 사람'}[s.t]}</span></button>`}).join('')}</div>`;
+
+const chipsMk=(t,l)=>{const box=$('mk');if(!box)return;const own=makers(store.notes.get(t.id)?.maker).filter(n=>!l.some(x=>key(x.name)===key(n))).map(name=>({name,role:'직접 적음'}));
+  box.innerHTML=[...own,...l].map(m=>`<button class="chip" ${lk({t:'maker',name:m.name,of:t.id})}><b>${esc(m.name)}</b> <span class="sub">${esc(m.role)}</span></button>`).join('')};
+draw.dig=async()=>{
+  const v=now(),n=++vn,y=history.state?.y||0;V=[];hush();
+  if(v.t==='home'||v.t==='search'||v.t==='paste')tint(null);
+  if(v.from&&v.t==='song'&&store.notes.has(v.from)){await drop(v.from);await note(v.tr,{todo:true})}
+  let h;try{h=VIEW[v.t](v);if(h.then){$('dig').innerHTML=bk(wait1);h=await h}}catch{h=bk(fail)}
+  if(n!==vn)return;
+  $('dig').innerHTML=h;if(y)scrollTo(0,y);
+  if(v.t==='song'){chipsMk(v.tr,[]);let l=[],bad=false;try{l=await credits(v.tr)}catch{bad=true}
+    if(n!==vn)return;chipsMk(v.tr,l);$('mkm').textContent=l.length?'누르면 이 사람이 만든 다른 곡을 찾아요':bad?'지금은 크레딧을 불러올 수 없어요. 이름을 알면 적어 주세요.':'크레딧을 자동으로 찾지 못했어요. 멜론 곡 정보에서 이름을 보고 적어 주세요.'}};
+
+const D=$('dig');let sv=0;
+const keep=(box,ch)=>{clearTimeout(sv);const t=R.get(box.dataset.t),ok=box.querySelector('.ok');
+  sv=setTimeout(async()=>{try{const n=await note(t,ch());ok.textContent='저장했어요';const b=box.querySelector('[data-todo]');b.setAttribute('aria-pressed',n.todo);patch(t);
+    const c=$('cnt');if(c)c.textContent=[...D.querySelectorAll('[data-row]')].filter(r=>{const x=store.notes.get(r.dataset.row);return x&&rated(x)}).length;
+    if(cur0){const r=[...store.notes.values()].filter(x=>x.cid===cur0.cid&&x.rating);cur0.rating=r.length?Math.round(r.reduce((s,x)=>s+x.rating,0)/r.length*2)/2:0}}catch{ok.textContent='저장하지 못했어요. 다시 해 주세요.'}},350)};
+D.addEventListener('input',e=>{const b=e.target.closest('.ed');if(!b)return;const r=b.querySelector('[type=range]'),s=b.querySelector('.say');
+  if(e.target===r)b.querySelector('.rs').innerHTML=stars(+r.value);b.querySelector('.ok').textContent='';
+  keep(b,()=>({rating:+r.value,review:s.value.trim()}))});
+D.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.say'))e.target.blur()});
+const find=async(raw,x={})=>{if(!raw.trim())return;const er=$('derr');if(er)er.textContent=/https?:/.test(raw)?'링크를 읽고 있어요':'';const r=await read(raw);
+  if(r.err){const er=$('derr');if(er)er.textContent=r.err;return}openV({t:'search',q:r.q.slice(0,120),...x})};
+D.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='df'){const v=now();find($('dq').value,v.from?{from:v.from}:{})}
+  if(e.target.id==='mf'){const n=$('mi').value.trim().replace(/,/g,' '),t=now().tr;if(n)openV({t:'maker',name:n,of:t.id})}});
+D.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if('v'in d){const v=V[+d.v];if(v.t==='maker'&&v.of){const s=R.get(v.of),{of,...w}=v,o=makers(store.notes.get(of)?.maker);if(s&&!o.some(m=>key(m)===key(w.name)))await note(s,{maker:[...o,w.name].join(', ')}).catch(()=>{});openV(w)}else openV(v)}
+  else if('bk'in d){if(history.length>1&&history.state?.dig)history.back();else route()}
+  else if('re'in d)draw.dig();
+  else if('m'in d){history.replaceState({dig:{...now(),m:d.m}},'');draw.dig()}
+  else if('play'in d){const s=R.get(d.play);if(pid===s.id)return hush();hush();pid=s.id;au.src=s.pv;au.play().then(()=>D.querySelectorAll('[data-play]').forEach(b=>b.classList.toggle('on',b.dataset.play===pid))).catch(hush)}
+  else if('ed'in d){const box=t.closest('.box'),on=box.querySelector('.ed');D.querySelectorAll('.box .ed').forEach(x=>{x.parentNode.querySelector('[data-ed]').setAttribute('aria-expanded','false');x.remove()});if(!on){box.insertAdjacentHTML('beforeend',editor(R.get(d.ed),true));t.setAttribute('aria-expanded','true')}}
+  else if('todo'in d){const s=R.get(d.todo),n=await note(s,{todo:!store.notes.get(s.id)?.todo});t.setAttribute('aria-pressed',n.todo);patch(s)}
+  else if('rm'in d){await drop(d.rm);t.closest('.tk').remove()}
+  else if('rec'in d)openForm({...cur0});
+  else if(t.id==='pgo'){const l=lines($('paste').value);if(!l.length){$('derr').textContent='곡 목록을 찾지 못했어요.';return}
+    const t0=Date.now();let i=l.length;for(const x of l){const id='q:'+key(x);if(!store.notes.has(id)){const n=cleanNote({id,title:x,todo:true,at:t0+i--});await put('tracks','readwrite',s=>s.put(n));store.notes.set(id,n)}}
+    history.replaceState(null,'','#dig');route()}});
+const tracksOf=async a=>{ // 기록한 앨범의 수록곡 화면 열기
+  $('show').close();if(a.cid)return openV(vAlbum(a));
+  let h;try{h=(await ask(a.title+' '+a.artist,'KR')).find(x=>key(strip(x.collectionName))===key(a.title))}catch{}
+  if(h){const b=A(h);await put('albums','readwrite',s=>s.put({...a,cid:b.cid,aid:b.aid,art:a.art||b.art}));await load();openV(vAlbum({...b,artist:a.artist}))}
+  else openV({t:'search',q:a.title+' '+a.artist})};
+
+const rename=async(aid,name)=>{store.alias[aid]=name;meta('alias',store.alias);
+  await put('albums','readwrite',s=>list.filter(a=>a.aid===aid).forEach(a=>s.put({...a,artist:name})));
+  const n=[...store.notes.values()].filter(x=>x.aid===aid).map(x=>({...x,artist:name}));await put('tracks','readwrite',s=>n.forEach(x=>s.put(x)));n.forEach(x=>store.notes.set(x.id,x));await load()};
 
 /* 저장: 이 브라우저의 IndexedDB */
-let idb;
 const wait=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const put=(store,mode,f)=>new Promise((ok,no)=>{const t=idb.transaction(store,mode);f(t.objectStore(store));t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-const clean=v=>({id:String(v.id||uid()),title:String(v.title??'').slice(0,200),artist:String(v.artist??'').slice(0,200),date:/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',rating:Math.min(5,Math.max(0,Math.round((Number(v.rating)||0)*2)/2)),review:String(v.review??'').slice(0,300),genre:String(v.genre??'').slice(0,60),cover:okId(v.cover)?v.cover:null,art:okArt(v.art)||null,made:Number(v.made)||Date.now()});
+const clean=v=>({id:String(v.id||uid()),title:String(v.title??'').slice(0,200),artist:String(v.artist??'').slice(0,200),date:/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',rating:Math.min(5,Math.max(0,Math.round((Number(v.rating)||0)*2)/2)),review:String(v.review??'').slice(0,300),genre:String(v.genre??'').slice(0,60),cover:okId(v.cover)?v.cover:null,art:okArt(v.art)||null,cid:dig0(v.cid),aid:dig0(v.aid),made:Number(v.made)||Date.now()});
 const load=async()=>{
   list=(await wait(idb.transaction('albums').objectStore('albums').getAll())).map(clean);
   for(const c of await wait(idb.transaction('covers').objectStore('covers').getAll()))urls[c.id]??=URL.createObjectURL(c.blob);
   loaded=true;render()};
+const loadNotes=async()=>{store.notes=new Map((await wait(idb.transaction('tracks').objectStore('tracks').getAll())).map(cleanNote).map(n=>[n.id,n]));
+  for(const m of await wait(idb.transaction('meta').objectStore('meta').getAll()))store[m.id]=m.v};
 const ref=id=>({id,set:async v=>{await put('albums','readwrite',s=>s.put({...v,id}));await load()},delete:async()=>{await put('albums','readwrite',s=>s.delete(id));await load()}});
 const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 $('out').onclick=async()=>{try{
   const cv=[];for(const c of await wait(idb.transaction('covers').objectStore('covers').getAll()))cv.push({id:c.id,data:await b64(c.blob)});
-  const u=URL.createObjectURL(new Blob([JSON.stringify({app:'pankkoji',v:1,albums:list,covers:cv})],{type:'application/json'})),a=document.createElement('a');
-  a.href=u;a.download=`pankkoji-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);$('bmsg').textContent=`앨범 ${list.length}장을 파일로 내보냈어요.`}catch{$('bmsg').textContent='내보내지 못했어요. 다시 눌러 주세요.'}};
+  const u=URL.createObjectURL(new Blob([JSON.stringify({app:'pankkoji',v:2,albums:list,covers:cv,tracks:[...store.notes.values()],alias:store.alias})],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download=`pankkoji-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);$('bmsg').textContent=`앨범 ${list.length}장과 곡평 ${[...store.notes.values()].filter(rated).length}개를 파일로 내보냈어요.`}catch{$('bmsg').textContent='내보내지 못했어요. 다시 눌러 주세요.'}};
 $('in').onclick=()=>$('infile').click();
 $('infile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{
   const d=JSON.parse(await f.text());if(d.app!=='pankkoji'||!Array.isArray(d.albums))throw 0;
   const cv=[];for(const c of d.covers||[]){const m=/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(c.data||'');if(m&&okId(c.id))cv.push({id:c.id,blob:new Blob([Uint8Array.from(atob(m[2]),x=>x.charCodeAt(0))],{type:m[1]})})}
   const al=d.albums.map(clean).filter(a=>a.title);
   await put('covers','readwrite',s=>cv.forEach(c=>s.put(c)));await put('albums','readwrite',s=>al.forEach(a=>s.put(a)));
-  await load();$('bmsg').textContent=`앨범 ${al.length}장을 불러왔어요.`}catch{$('bmsg').textContent='판꽂이 백업 파일이 아니에요.'}};
+  const tn=(Array.isArray(d.tracks)?d.tracks:[]).filter(x=>x&&x.id).map(cleanNote);await put('tracks','readwrite',s=>tn.forEach(x=>s.put(x)));
+  for(const[k,v]of Object.entries(d.alias||{}))if(dig0(k))store.alias[k]=String(v).slice(0,200);await meta('alias',store.alias);await loadNotes();
+  await load();$('bmsg').textContent=`앨범 ${al.length}장과 곡평 ${tn.filter(rated).length}개를 불러왔어요.`}catch{$('bmsg').textContent='판꽂이 백업 파일이 아니에요.'}};
 
 route();render();
 (async()=>{try{
-  const q=indexedDB.open('pankkoji',1);q.onupgradeneeded=()=>{q.result.createObjectStore('albums',{keyPath:'id'});q.result.createObjectStore('covers',{keyPath:'id'})};
-  idb=await wait(q);
+  const q=indexedDB.open('pankkoji',2);q.onupgradeneeded=()=>{for(const n of['albums','covers','tracks','meta'])if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:'id'})};
+  q.onblocked=()=>say('다른 탭에 열려 있는 판꽂이를 닫아 주세요. 닫으면 바로 열려요.');
+  idb=await wait(q);say('');idb.onversionchange=()=>idb.close();await loadNotes();
   db={doc:p=>ref(p.slice(7)),collection:()=>({doc:()=>ref(uid())})};
   assets={upload:async blob=>{const id=uid();await put('covers','readwrite',s=>s.put({id,blob}));urls[id]=URL.createObjectURL(blob);return{id}},
     delete:async id=>{await put('covers','readwrite',s=>s.delete(id));if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}}};
-  canWrite=true;$('filelabel').hidden=$('file').disabled=false;await load();navigator.storage?.persist?.().catch(()=>{})
+  canWrite=true;$('filelabel').hidden=$('file').disabled=false;await load();
+  const sp=new URLSearchParams(location.search),sh=['title','text','url'].map(k=>sp.get(k)||'').join(' ').trim();if(sh){history.replaceState(null,'',location.pathname+'#dig');route();find(sh)}
+  navigator.storage?.persist?.().catch(()=>{})
 }catch{loaded=true;render();say('이 브라우저에는 저장할 수 없어요. 시크릿 모드를 끄고 다시 열어 주세요.')}})();
 }
 </script>

@@ -60,18 +60,18 @@ header h1{font-size:22px}
 #stage{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
 #stage::before{content:"";position:absolute;inset:58% -10% 0;background:radial-gradient(60% 70% at 50% 40%,rgba(var(--glow),.5),transparent 75%);pointer-events:none}
 .sl{position:absolute;transform-style:preserve-3d;will-change:transform;--t:11px}
-.sl.nr .cv{-webkit-box-reflect:below 1px linear-gradient(transparent 62%,#ffffff40)}
-.sl s{position:absolute;left:0;right:0;top:0;height:var(--t);transform-origin:50% 0;transform:rotateX(-90deg);background:color-mix(in srgb,var(--g,#d8d0c4) 78%,#fff);text-decoration:none}
+.sl.nr .cv{-webkit-box-reflect:below 1px linear-gradient(transparent 66%,#ffffff2b)}
+.sl s{position:absolute;left:0;right:0;top:0;height:var(--t);transform-origin:50% 0;transform:rotateX(-90deg);background:color-mix(in srgb,var(--g,#8a8177) 38%,#24201d);text-decoration:none}
 .sl .cv{border-radius:1px;pointer-events:none}
-.sl::before,.sl::after{content:"";position:absolute;top:0;bottom:0;width:var(--t);background:linear-gradient(90deg,#0006,#0000 25% 70%,#0005),var(--g,#cfc7bb)}
-.fr{position:absolute;inset:0;box-shadow:inset 0 0 0 max(2px,2.2cqw) var(--g);border-radius:inherit;pointer-events:none}
-.cv.bl{background:#141210;color:var(--g);display:grid;align-content:center;justify-items:center;text-align:center;gap:1cqw;box-shadow:inset 0 0 0 max(2px,1.2cqw) var(--g)}
-.cv.bl i{font:300 26cqw/1 sans-serif;font-style:normal}.cv.bl b{font-size:9.5cqw;letter-spacing:-.03em}.cv.bl span{font-size:7cqw;color:var(--sub)}
+.sl::before,.sl::after{content:"";position:absolute;top:0;bottom:0;width:var(--t);background:linear-gradient(90deg,var(--g,#8a8177) 0 1px,#0000 1px calc(100% - 1px),var(--g,#8a8177) 0),linear-gradient(90deg,#0007,#0000 30% 70%,#0006),color-mix(in srgb,var(--g,#8a8177) 24%,#1a1715)}
+.fr{position:absolute;inset:0;box-shadow:inset 0 0 0 max(1.5px,1.1cqw) var(--g);border-radius:inherit;pointer-events:none}
+.cv.bl{background:linear-gradient(150deg,color-mix(in srgb,var(--g) 13%,#151210),#0e0c0b 70%);color:var(--g);display:grid;align-content:center;justify-items:center;text-align:center;gap:1cqw;box-shadow:inset 0 0 0 max(1px,.6cqw) color-mix(in srgb,var(--g) 70%,#151210)}
+.cv.bl i{font:200 22cqw/1 sans-serif;font-style:normal}.cv.bl b{font-size:9.5cqw;letter-spacing:-.03em}.cv.bl span{font-size:7cqw;color:var(--sub)}
 .wd{color:var(--sub);font-size:13px}
 .sl::before{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
 .sl::after{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
 .sl u{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0a09 var(--a,0%),#0b0a0900)}.sl.lf u{background:linear-gradient(270deg,#0b0a09,#0b0a0926)}.sl.rt u{background:linear-gradient(90deg,#0b0a09,#0b0a0926)}.sl.md u{background:linear-gradient(115deg,#ffffff24,#fff0 38%)}
-.sl.gh{--g:#6a6057}.sl.gh s{background:#8a7f74}
+.sl.gh{--g:#4a443e}
 .sl.gh .cv{background:linear-gradient(#3a342f,#26221f);box-shadow:inset 0 0 0 1px #4d453e}
 #now{position:relative;display:block;width:100%;max-width:520px;margin:4px auto 0;padding:0 20px;text-align:center}
 #now h2{font-size:26px}#now .a{color:var(--sub);margin-top:3px}#now .stars{font-size:19px;margin:12px 0 8px}
@@ -108,10 +108,10 @@ input::placeholder{color:var(--sub);opacity:1}
 .day.met em{background:var(--g);color:#0b0a09;font-weight:700}.day.today:not(.met) em{box-shadow:inset 0 0 0 1.5px var(--g);color:var(--g)}
 .day.on em{background:var(--ink);color:#0b0a09;box-shadow:none;opacity:1}
 .day.off{opacity:.22}
-.gb{position:absolute;inset:auto 0 0;height:6px;display:flex;border-radius:0 0 2px 2px;overflow:hidden}.gb i{flex:1;background:var(--g)}
-#gday{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--g);color:#0b0a09;border-radius:18px;padding:16px 16px 16px 20px;margin-bottom:24px}
+.gb{position:absolute;inset:auto 0 0;height:4px;display:flex;border-radius:0 0 2px 2px;overflow:hidden}.gb i{flex:1;background:var(--g)}
+#gday{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--g) 26%,#171412),#171412 75%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 38%,#171412);border-radius:18px;padding:16px 16px 16px 20px;margin-bottom:24px}#gday>div p{color:var(--g)}
 #gday b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.25}#gday p{font-size:14px;font-weight:550}
-#gday .btn{flex:none;background:#0b0a09;color:var(--g);min-height:44px}
+#gday .btn{flex:none;min-height:44px}
 #gsum{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 0;padding:3px 20px;scrollbar-width:none}#gsum::-webkit-scrollbar{display:none}
 .gd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:8px}
 .rows{margin-top:26px}
@@ -201,12 +201,11 @@ input::placeholder{color:var(--sub);opacity:1}
 .pk .cv{border-radius:3px}.pk .w{color:var(--g);font-weight:700;font-size:14px}.pk strong{display:block;font-size:18px;line-height:1.3;letter-spacing:-.02em;margin:2px 0 1px}
 .pk .sub{display:block}.pk .why{display:block;font-size:15px;line-height:1.45;margin-top:6px;color:#d9d1c6}
 .pk .bd{display:block;font-size:13px;color:var(--sub);margin-top:5px}
-.pk.now{background:var(--g);color:#0b0a09;border:0;border-radius:20px;padding:16px;margin:12px 0;grid-template-columns:112px minmax(0,1fr)}
-.pk.now .w,.pk.now .sub,.pk.now .why,.pk.now .bd{color:#0b0a09}
-.ck{display:inline-block;background:var(--g);color:#0b0a09;border-radius:9px;font-size:13px;font-weight:700;line-height:20px;padding:0 8px;margin-left:8px}.pk.now .ck{background:#0b0a09;color:var(--g)}
+.pk.now{background:linear-gradient(135deg,color-mix(in srgb,var(--g) 26%,#171412),#171412 75%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 38%,#171412);border:0;border-radius:20px;padding:16px;margin:12px 0;grid-template-columns:112px minmax(0,1fr)}
+.ck{display:inline-block;background:var(--g);color:#0b0a09;border-radius:9px;font-size:13px;font-weight:700;line-height:20px;padding:0 8px;margin-left:8px}
 .wk{font-size:17px;font-weight:700;margin:34px 0 2px}
 #pcal .day.done .cv{opacity:.35}#pcal .day.done em{background:var(--g);color:#0b0a09;font-weight:700}#pcal .day.past em{opacity:1}
-#gday{flex-wrap:wrap}#gday .gp{flex:1 0 100%;display:grid;grid-template-columns:68px minmax(0,1fr) 16px;gap:14px;align-items:center;text-align:left;border-top:1.5px solid #0b0a0933;padding-top:14px;color:#0b0a09}
+#gday{flex-wrap:wrap}#gday .gp{flex:1 0 100%;display:grid;grid-template-columns:68px minmax(0,1fr) 16px;gap:14px;align-items:center;text-align:left;border-top:1px solid #ffffff1a;padding-top:14px}#gday .gp p{color:var(--sub)}
 #gday .gp b{font-size:17px}#gday .gp .cv{border-radius:3px}
 </style>
 <section id="v-picks" hidden><div class="seg"><a href="#calendar">내 기록</a><a href="#picks" aria-current=page>명반 추천</a></div><div id="pmode" role="group" aria-label="추천 기간"><button data-pm="w" aria-pressed="true">주별</button><button data-pm="m" aria-pressed="false">월별</button></div><div class="bar"><button class="arrow" id="pprev" aria-label="이전">‹</button><h2 id="pname"></h2><button class="arrow" id="pnext" aria-label="다음">›</button></div><div id="picks"></div><p class="sub" style="margin-top:26px">롤링 스톤 500대 명반, 애플 뮤직 100대 명반, 멜론 한국 대중음악 명반 100을 참고하고, 그 목록에 거의 없는 재즈, 클래식, 전자음악은 장르의 대표작으로 채웠어요. 장르마다 26장이라 반년 동안 겹치지 않아요.</p></section>
@@ -324,7 +323,7 @@ const today=()=>{const d=new Date;return iso(d.getFullYear(),d.getMonth(),d.getD
 const nice=s=>{const[y,m,d]=(s||'').split('-');return y&&d?`${y}년 ${+m}월 ${+d}일`:'날짜 없음'};
 const key=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 /* 요일마다 듣는 장르: 일요일부터 [이름, 짧은 이름, 색] */
-const PLAN=[['클래식','클래식','#8fd68f'],['팝','팝','#ff86ba'],['록','록','#f2573f'],['힙합','힙합','#f7bd3e'],['R&B','R&B','#bd8cff'],['전자음악','전자','#36d3e4'],['재즈','재즈','#5a8dff']];
+const PLAN=[['클래식','클래식','#8f9f7c'],['팝','팝','#bd8492'],['록','록','#b8655a'],['힙합','힙합','#bd9a5c'],['R&B','R&B','#9786ae'],['전자음악','전자','#6d9aa0'],['재즈','재즈','#7389b3']];
 const FAM=[[3,/힙합|랩|hip.?hop|\brap\b/i],[4,/r\s?&\s?b|알앤비|소울|soul|rnb|funk/i],[5,/전자|일렉|electro|dance|댄스|하우스|house|테크노|techno|edm|앰비언트|ambient/i],[6,/재즈|jazz/i],[2,/록|락|rock|얼터|alternative|메탈|metal|펑크|punk/i],[0,/클래식|classical|오페라|opera/i],[1,/팝|pop|발라드|ballad/i]];
 const fam=g=>FAM.find(([,x])=>x.test(g||''))?.[0]??-1,gc=i=>i<0?'#8a8279':PLAN[i][2];
 let gsel=null;
@@ -346,7 +345,7 @@ let idb,db,assets,canWrite=false,list=[],loaded=false,tab='rack',who=null,sel=nu
 let form={id:null,cover:null,art:null,cid:null,aid:null,an:'',ra:'',raw:'',n:0,blob:null,url:null},busy=false;
 
 /* 커버: 올린 이미지, 없으면 그림을 그린다 [바탕, 색1, 색2, 글자] */
-const PAL=[['#c4472f','#f1bd9f','#54160f','#fff4ea'],['#22385a','#e0b48c','#7fa3ba','#f4ead9'],['#e6decf','#25221f','#bd4a2e','#25221f'],['#5a5f3c','#ddd2a2','#1f2415','#f5efd6'],['#74456a','#f0c6c4','#2a142c','#fdeef0'],['#cfc6ea','#372a63','#ee7d5b','#241a45'],['#d79a35','#5b2212','#f7e6c0','#3a1409'],['#b9d3dc','#16424f','#e9573f','#0f313b']];
+const PAL=[['#7a3d33','#c9a590','#2b120e','#efe3d8'],['#1f2b3d','#a88f76','#566b7c','#e6dccd'],['#b9b0a2','#22201e','#7d4234','#22201e'],['#3d4030','#a8a07f','#191c13','#e4dfcd'],['#4a3246','#b39a9c','#1c1020','#ebdfe1'],['#8f8a9c','#26203a','#a0685a','#17132a'],['#8c6a3a','#33180e','#d3c4a4','#1f0f07'],['#7f9297','#17303a','#a55a4a','#0d2029'],['#1b1a19','#a59d93','#5d554d','#e8e1d8']];
 const ART=[
 (a,b)=>`<circle cx="50" cy="44" r="25" fill="${a}"/><path d="M0 50h100v25H0z" fill="${b}"/><path d="M28 56h44M34 62h32M41 68h18" stroke="${a}" stroke-width="2"/>`,
 (a,b)=>[0,9,17,24,30,35,39,42].map((x,i)=>`<path d="M${x*2.3} 0h${10-i}v75h-${10-i}z" fill="${i%3?a:b}"/>`).join(''),
@@ -366,7 +365,7 @@ const tints={},rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join();
 const glow=async a=>{
   if(!a)return document.documentElement.style.setProperty('--glow','60,50,44');
   const k=a.cover||a.art||a.id,src=urls[a.cover]||okArt(a.art);
-  if(!tints[k]){tints[k]=a.blank?rgb(PLAN[a.w][2]).split(',').map(x=>x*.55|0).join():rgb(pal(a)[0][0]);
+  if(!tints[k]){tints[k]=a.blank?rgb(PLAN[a.w][2]).split(',').map(x=>x*.34|0).join():rgb(pal(a)[0][0]);
     if(src)try{const im=new Image;im.crossOrigin='anonymous';im.src=src;await im.decode();const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);tints[k]=[...x.getImageData(0,0,1,1).data].slice(0,3).join()}catch{}}
   if(nowA===a)document.documentElement.style.setProperty('--glow',tints[k])};
 
@@ -406,7 +405,7 @@ const place=()=>{
 const when=d=>{const n=Math.round((noon(today())-noon(d))/DAY);return n===0?'오늘':n===1?'어제':`${+d.slice(5,7)}월 ${+d.slice(8)}일`};
 const fill=b=>openForm({genre:PLAN[b.w][0],date:b.date});
 const info=()=>{const a=nowA;
-  if(a?.blank){const p=pick(a.date);PVB=vPick(p);$('now').innerHTML=`<h2>${esc(when(a.date))} 자리가 비어 있어요</h2><p class="a">${'일월화수목금토'[a.w]}요일, ${esc(PLAN[a.w][0])} 듣는 날</p><button class="btn" data-fill="${esc(a.date)}" style="background:${PLAN[a.w][2]}">여기에 앨범 꽂기</button><br><button class="link" data-rackpick style="margin-top:8px">추천: ${esc(p.title)}, ${esc(p.artist)}</button>`;return}
+  if(a?.blank){const p=pick(a.date);PVB=vPick(p);$('now').innerHTML=`<h2>${esc(when(a.date))} 자리가 비어 있어요</h2><p class="a">${'일월화수목금토'[a.w]}요일, ${esc(PLAN[a.w][0])} 듣는 날</p><button class="btn" data-fill="${esc(a.date)}">여기에 앨범 꽂기</button><br><button class="link" data-rackpick style="margin-top:8px">추천: ${esc(p.title)}, ${esc(p.artist)}</button>`;return}
   $('now').innerHTML=a?`<button data-open="${esc(a.id)}"><h2>${esc(a.title)}</h2><p class="a">${esc(a.artist)}</p><div class="rv2">${stars(a.rating)}${a.review?`<p>“${esc(a.review)}”</p>`:''}</div><p class="sub">${esc(nice(a.date))}${a.review&&wrote(a)?', 평은 '+esc(wrote(a))+'에 씀':''}</p></button>`
   :loaded?`<h2>아직 꽂힌 음반이 없어요</h2><p class="a">오늘 들은 앨범부터 한 장 꽂아보세요</p>${canWrite?'<button class="btn" data-add>앨범 기록하기</button>':''}`:'<p class="sub">불러오는 중이에요</p>'};
 const step=()=>{raf=0;const d=goal-pos;if(Math.abs(d)<.002||calm)pos=goal;else pos+=d*.14;place();if(pos!==goal||tilt)raf=requestAnimationFrame(step)};
@@ -635,6 +634,8 @@ $('mprev').onclick=()=>mon(-1);$('mnext').onclick=()=>mon(1);
 $('pprev').onclick=()=>{poff--;draw.picks()};$('pnext').onclick=()=>{poff++;draw.picks()};
 $('yprev').onclick=()=>{year--;draw.stats()};$('ynext').onclick=()=>{year++;draw.stats()};
 addEventListener('popstate',route);
+try{history.scrollRestoration='manual'}catch{}
+addEventListener('hashchange',()=>scrollTo(0,history.state?.y||0));
 
 /* 디깅 */
 const store={notes:new Map,trails:[],alias:{},pick:{},han:{}},R=new Map;

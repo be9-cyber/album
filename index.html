@@ -194,6 +194,17 @@ input::placeholder{color:var(--sub);opacity:1}
 .info{background:var(--card);border-radius:16px;padding:16px 18px;margin:18px 0;font-size:15px;line-height:1.6;text-align:left}.info .chip{background:#2b2724}
 .mk .chip,.crew .chip{display:block;line-height:44px}.crew{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 #fcrew{text-align:left;margin-top:26px}#fcrew h3{font-size:16px;margin-bottom:10px}#fcrew .mk{margin:0}
+#player{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 28px));background:#211e1b;border-radius:18px;padding:10px 10px 6px;box-shadow:0 8px 28px #000c}
+#player .r1{display:grid;grid-template-columns:42px minmax(0,1fr) 44px 44px 44px 36px;align-items:center}
+#player .cv{width:42px;border-radius:3px}
+#player .pn{padding-left:12px;text-align:left}#player .pn strong,#player .pn span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}#player .pn strong{font-size:15px;font-weight:600}#player .pn span{font-size:13px;color:var(--sub)}
+#player .sk{height:44px;font-size:14px;font-weight:650;color:var(--sub)}#pclose{height:44px;font-size:20px;color:var(--sub)}
+#player .r2{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}#player .r2 span:last-child{text-align:right}
+#pseek{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;touch-action:none}
+#pseek::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p,0%),#4a4540 var(--p,0%))}
+#pseek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:var(--ink)}
+#pseek::-moz-range-track{height:5px;border-radius:3px;background:#4a4540}#pseek::-moz-range-progress{height:5px;border-radius:3px;background:var(--ink)}#pseek::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+body.playing{padding-bottom:210px}body.playing #resume{bottom:calc(192px + env(safe-area-inset-bottom,0px))}
 #resume{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);min-height:46px;padding:0 20px;border-radius:23px;background:var(--ink);color:#0b0a09;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px #000a}
 #dig,#covers,#artists,#stats,#picks{scroll-margin-top:9999px}
 #pmode{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:24px;padding:4px;margin-bottom:18px}
@@ -281,6 +292,7 @@ label.btn{display:inline-flex;align-items:center;color:var(--ink);background:#2b
 #genre{flex:none;width:132px!important;min-height:44px!important;border-radius:22px!important;font-size:16px}
 #err{margin:14px 0 0}
 </style>
+<div id="player" role="region" aria-label="미리듣기" hidden><div class="r1"><span id="pcv"></span><span class="pn"><strong id="ptitle"></strong><span id="partist"></span></span><button class="sk" id="pback" aria-label="5초 뒤로">−5</button><button class="pl" id="ptog" aria-label="재생하거나 멈추기"></button><button class="sk" id="pfwd" aria-label="5초 앞으로">+5</button><button id="pclose" aria-label="미리듣기 닫기">×</button></div><div class="r2"><span id="pcur">0:00</span><input type="range" id="pseek" min="0" max="30" step="0.1" value="0" aria-label="재생 위치"><span id="pdur">0:30</span></div></div>
 <button id="resume" hidden></button>
 <dialog id="form" aria-labelledby="formh" autofocus><form id="f" novalidate>
 <div class="top"><button type="button" class="arrow" id="fclose" aria-label="닫기">×</button><h2 id="formh" style="font-size:16px">앨범 기록하기</h2><button class="btn" id="save">저장</button></div>
@@ -706,9 +718,24 @@ const openV=v=>{
 const vSong=t=>({t:'song',tr:t}),vAlbum=a=>({t:'album',cid:a.cid,title:a.title,artist:a.artist,aid:a.aid,art:a.art,ra:a.ra||''}),vArtist=(aid,name,art)=>({t:'artist',aid,name,art});
 
 const au=new Audio;let pid=null;
-const hush=()=>{au.pause();pid=null;document.querySelectorAll('.pl.on').forEach(b=>b.classList.remove('on'))};
-au.onended=hush;
-const pl=(t,b='')=>t.pv?`<button class="pl ${b}${pid===t.id?' on':''}" data-play="${esc(t.id)}" aria-label="${esc(t.title)} 미리듣기"></button>`:'<span></span>';
+let sliding=false;
+const mm=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+pad(t%60)};
+const lamp=()=>{const on=!!pid&&!au.paused;document.querySelectorAll('#dig [data-play]').forEach(b=>b.classList.toggle('on',on&&b.dataset.play===pid));$('ptog').classList.toggle('on',on)};
+const line=()=>{const d=au.duration;if(!(d>0&&d<1e5))return;const v=sliding?+$('pseek').value:au.currentTime;$('pseek').max=d;if(!sliding)$('pseek').value=v;$('pseek').style.setProperty('--p',v/d*100+'%');$('pseek').setAttribute('aria-valuetext',mm(v)+' / '+mm(d));$('pcur').textContent=mm(v);$('pdur').textContent=mm(d)};
+const hush=()=>{au.pause();pid=null;sliding=false;$('player').hidden=true;document.body.classList.remove('playing');lamp()};
+const jump=t=>{if(au.duration>0){au.currentTime=Math.max(0,Math.min(au.duration-.1,t));line()}};
+const start=()=>au.play().catch(e=>{if(e?.name!=='AbortError'){$('partist').textContent='미리듣기를 재생할 수 없어요';lamp()}});
+const listen=t=>{if(pid===t.id)return au.paused?start():au.pause();
+  au.pause();pid=t.id;sliding=false;au.src=t.pv;$('pcv').innerHTML=cover({title:t.title,artist:t.artist,art:t.art});$('ptitle').textContent=t.title;$('partist').textContent=t.artist;
+  $('pseek').value=0;$('pseek').style.setProperty('--p','0%');$('pcur').textContent='0:00';$('player').hidden=false;document.body.classList.add('playing');start()};
+for(const e of['play','pause'])au.addEventListener(e,lamp);
+for(const e of['timeupdate','loadedmetadata','durationchange','seeked'])au.addEventListener(e,line);
+au.onended=()=>{au.currentTime=0;lamp();line()};
+$('ptog').onclick=()=>au.paused?start():au.pause();
+$('pback').onclick=()=>jump(au.currentTime-5);$('pfwd').onclick=()=>jump(au.currentTime+5);$('pclose').onclick=()=>hush();
+$('pseek').addEventListener('input',()=>{sliding=true;line()});
+$('pseek').addEventListener('change',()=>{const v=+$('pseek').value;sliding=false;jump(v)});
+const pl=(t,b='')=>t.pv?`<button class="pl ${b}${pid===t.id&&!au.paused?' on':''}" data-play="${esc(t.id)}" aria-label="${esc(t.title)} 미리듣기"></button>`:'<span></span>';
 const mine=t=>{const n=gn(t.id);return n?(n.rating?stars(n.rating):n.todo?'<span class="sub">들을 곡</span>':''):''};
 const tk=(t,num,from)=>{R.has(t.id)||R.set(t.id,t);const n=gn(t.id);
   return`<div class="tk${num?' n':''}" data-row="${esc(t.id)}">${num?`<span class="no">${num}</span>`:cover(t)}<button class="main" ${num?`data-ed="${esc(t.id)}" aria-expanded="false"`:lk({...vSong(t),...from})}><strong>${esc(t.title)}</strong><span class="sub">${esc(num?'':t.artist)}</span><span class="sub rv">${n?.review?'“'+esc(n.review)+'” '+esc(wrote(n)):''}</span></button><span class="mi">${mine(t)}</span>${pl(t)}</div>`};
@@ -880,7 +907,7 @@ const path=t=>`<div class="path">${t.steps.map(s=>{const v={...s,tid:t.id},n=s.t
 const chipsMk=(t,l)=>{const box=$('mk');if(!box)return;const own=makers(gn(t.id)?.maker).filter(n=>!l.some(x=>key(x[0])===key(n))).map(name=>({name,role:'직접 적음'}));
   box.innerHTML=crewChips([...own.map(m=>[m.name,'',m.role]),...l],t.id)};
 draw.dig=async()=>{
-  const v=now(),n=++vn,y=history.state?.y||0;V=[];hush();
+  const v=now(),n=++vn,y=history.state?.y||0;V=[];
   if(v.t==='home'||v.t==='search'||v.t==='paste')tint(null);
   if(v.from&&v.t==='song'&&store.notes.has(v.from)){await drop(v.from);await note(v.tr,{todo:true})}
   let h;try{h=VIEW[v.t](v);if(h.then){$('dig').innerHTML=bk(wait1);h=await h}}catch{h=bk(fail)}
@@ -925,7 +952,7 @@ D.addEventListener('click',async e=>{
   else if('mw'in d){t.disabled=true;let by=d.by;try{if(!by){const o=d.mw==='work'?(await mb(`recording?fmt=json&work=${d.id}&inc=artist-credits&limit=1`)).recordings?.[0]:await mb(`${d.mw}/${d.id}?fmt=json&inc=artist-credits`);by=(o?.['artist-credit']||[])[0]?.name||''}
       const l=await findSongs(bare(d.tt)+' '+by),z=nz(bare(d.tt)),b=nz(by),h=l.find(x=>nz(bare(x.title))===z&&(!b||nz(x.artist).includes(b)||store.han[key(by)]===x.artist));h?openV(vSong(h)):openV({t:'search',q:bare(d.tt)+' '+by})}catch{t.disabled=false}}
   else if('m'in d){history.replaceState({dig:{...now(),m:d.m}},'');draw.dig()}
-  else if('play'in d){const s=R.get(d.play);if(pid===s.id)return hush();hush();pid=s.id;au.src=s.pv;au.play().then(()=>D.querySelectorAll('[data-play]').forEach(b=>b.classList.toggle('on',b.dataset.play===pid))).catch(hush)}
+  else if('play'in d)listen(R.get(d.play))
   else if('ed'in d){const box=t.closest('.box'),on=box.querySelector('.ed');D.querySelectorAll('.box .ed').forEach(x=>{x.parentNode.querySelector('[data-ed]').setAttribute('aria-expanded','false');x.remove()});if(!on){box.insertAdjacentHTML('beforeend',editor(R.get(d.ed),true));t.setAttribute('aria-expanded','true');if(now().t==='album')fillCrew()}}
   else if('todo'in d){const s=R.get(d.todo),n=await note(s,{todo:!gn(s.id)?.todo});t.setAttribute('aria-pressed',n.todo);patch(s)}
   else if('rm'in d){await drop(d.rm);t.closest('.tk').remove()}

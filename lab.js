@@ -51,12 +51,12 @@ const nrm=c=>{const n=Math.sqrt(c.reduce((a,v)=>a+v*v,0))||1;return Array.from(c
 const MAJ=[5,2,3.5,2,4.5,4,2,4.5,2,3.5,1.5,4],MIN=[5,2,3.5,4.5,2,4,2,4.5,3.5,2,1.5,4]; // Temperley 계열
 function keyOf(c){const mc=mean(c),out=[];for(let r=0;r<12;r++)for(const[md,P]of[[0,MAJ],[1,MIN]]){const mp=mean(P);let a=0,b=0,d=0;for(let i=0;i<12;i++){const x=c[(i+r)%12]-mc,y=P[i]-mp;a+=x*y;b+=x*x;d+=y*y}out.push({r,md,s:a/Math.sqrt(b*d||1)})}return out.sort((a,b)=>b.s-a.s)}
 /* 4. 코드 */
-const Q=[['',[0,4,7],0],['m',[0,3,7],0],['7',[0,4,7,10],.045],['maj7',[0,4,7,11],.04],['m7',[0,3,7,10],.035],['sus4',[0,5,7],.05],['dim',[0,3,6],.06],['m7b5',[0,3,6,10],.07]];
+const Q=[['',[0,4,7],0],['m',[0,3,7],0],['7',[0,4,7,10],.045],['maj7',[0,4,7,11],.04],['m7',[0,3,7,10],.035],['sus4',[0,5,7],.085],['dim',[0,3,6],.06],['m7b5',[0,3,6,10],.07]];
 const TPL=[];for(let r=0;r<12;r++)for(let q=0;q<Q.length;q++){const v=new Float32Array(12);Q[q][1].forEach((i,j)=>v[(r+i)%12]=j===0?1:j===1?.95:j===2?.85:.75);TPL.push({r,q,v:nrm(v)})}
 const DIA=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10]];
 function chords(bc,bb,key){const n=bc.length,S=TPL.length,sc=[];for(let t=0;t<n;t++){const m=mean(bc[t]),c=nrm(bc[t].map(v=>Math.max(0,v-m*.45))),b=nrm(bb[t]),e=new Float32Array(S);
     for(let s=0;s<S;s++){const p=TPL[s];let v=0,out=0;for(let i=0;i<12;i++)v+=c[i]*p.v[i];const deg=Q[p.q][1].map(i=>((p.r+i-key.r)%12+12)%12);out=deg.filter(d=>!DIA[key.md].includes(d)&&!(key.md&&d===11)).length;e[s]=v+.22*b[p.r]+.05*(b[(p.r+7)%12]+b[(p.r+4)%12])-Q[p.q][2]-out*.035}sc.push(e)}
-  const D=new Float32Array(S),BP=[];for(let t=0;t<n;t++){let b=0;for(let s=1;s<S;s++)if(D[s]>D[b])b=s;const m=D[b],bp=new Int16Array(S),nd=new Float32Array(S);for(let s=0;s<S;s++){const sw=TPL[s].r===TPL[b].r?.12:.2;if(D[s]>=m-sw){bp[s]=s;nd[s]=D[s]+sc[t][s]}else{bp[s]=b;nd[s]=m-sw+sc[t][s]}}BP.push(bp);D.set(nd)}
+  const D=new Float32Array(S),BP=[];for(let t=0;t<n;t++){let b=0;for(let s=1;s<S;s++)if(D[s]>D[b])b=s;const m=D[b],bp=new Int16Array(S),nd=new Float32Array(S);for(let s=0;s<S;s++){const sw=TPL[s].r===TPL[b].r?.17:.27;if(D[s]>=m-sw){bp[s]=s;nd[s]=D[s]+sc[t][s]}else{bp[s]=b;nd[s]=m-sw+sc[t][s]}}BP.push(bp);D.set(nd)}
   let s=0;for(let i=1;i<S;i++)if(D[i]>D[s])s=i;const P=new Array(n);for(let t=n-1;t>=0;t--){P[t]=s;s=BP[t][s]}return P.map((k,t)=>{const o=sc[t],v=o[k];let nx=-9;for(let i=0;i<S;i++)if(TPL[i].r!==TPL[k].r&&o[i]>nx)nx=o[i];return{r:TPL[k].r,q:TPL[k].q,c:clamp((v-nx)*4+.35,0,1)}})}
 /* 5. 구간 */
 function cutUp(F,phase,m,n){const L=n>=96?16:n>=36?8:4;if(n<L*2)return[0,n];const nov=new Float32Array(n+1),dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
@@ -64,7 +64,7 @@ function cutUp(F,phase,m,n){const L=n>=96?16:n>=36?8:4;if(n<L*2)return[0,n];cons
   const th=mean(nov.slice(L,n-L+1))+.35*Math.sqrt(mean(nov.slice(L,n-L+1).map(v=>(v-mean(nov.slice(L,n-L+1)))**2))),mn=Math.max(m*2,n>=60?16:8),c=[];
   for(let i=phase;i<=n;i+=m){if(i<mn/2||i>n-mn/2)continue;let v=0;for(let d=-1;d<=1;d++)v=Math.max(v,(nov[i+d]||0)-.02*Math.abs(d));const four=((i-phase)/m)%4===0?1.15:((i-phase)/m)%2===0?1.05:1;c.push([i,v*four])}
   const pick=[];for(const[i,v]of c.sort((a,b)=>b[1]-a[1]))if(v>Math.max(th,.1)&&pick.every(p=>Math.abs(p-i)>=mn))pick.push(i);return[0,...pick.sort((a,b)=>a-b),n]}
-function analyze(L,R,say=()=>{},want=0,sh=0){
+function analyze(L,R,say=()=>{},want=0,sh=0,wk=null){
   const n=L.length,x=new Float32Array(n);let mx=0;for(let i=0;i<n;i++){x[i]=(L[i]+R[i])/2;mx=Math.max(mx,Math.abs(x[i]))}if(mx<1e-4||n<SR*4)throw Error('short');const g=.9/mx;for(let i=0;i<n;i++)x[i]*=g;
   say('소리를 잘게 나누고 있어요');const f=frames(x,L,R),dur=n/SR;say('박을 찾고 있어요');
   const on=flat(f.on),cand=tempo(on);if(want){cand.sort((a,b)=>Math.abs(a[0]-want)-Math.abs(b[0]-want));if(Math.abs(cand[0][0]-want)>want*.03)cand.unshift([want,1,.3])}let bpm=cand[0][0],B=beats(on,bpm),q=fit(B);if(q){const lim=.04*bpm;const b2=60*FPS/q.p;if(Math.abs(b2-bpm)<lim)bpm=b2}
@@ -78,8 +78,8 @@ function analyze(L,R,say=()=>{},want=0,sh=0){
   const sum=(a,s,e)=>{const c=new Array(12).fill(0);for(let i=s;i<e;i++){const v=nrm(a[i]);for(let j=0;j<12;j++)c[j]+=v[j]}return c};
   const mixK=(s,e)=>{const a=nrm(sum(bc,s,e)),b=nrm(sum(bb,s,e));return a.map((v,i)=>v+.25*b[i])};let ks=keyOf(mixK(0,nb)),key=ks[0];
   say('코드를 듣고 있어요');let ch=chords(bc,bb,key);
-  // 코드가 말해 주는 으뜸음으로 나란한조를 가른다
-  {const w=(r,md)=>{let s=0;ch.forEach((c,i)=>{const mn=[1,4].includes(c.q)?1:0;if(c.r===r&&mn===md)s+=1+(i===0)+(i>=nb-4)*.5});return s/nb};const a=ks[0],b=ks.find(k=>k.md!==a.md&&k.r===(a.md?(a.r+3)%12:(a.r+9)%12));if(b&&a.s-b.s<.14&&b.s+.45*w(b.r,b.md)>a.s+.45*w(a.r,a.md)){key=b;ch=chords(bc,bb,key)}}
+  // 음 구성이 비슷한 조끼리는, 어느 코드와 베이스에 오래 머무는지로 가른다
+  if(wk){key=ks.find(k=>k.r===wk.r&&k.md===wk.md)||key;ch=chords(bc,bb,key)}else{const bh=nrm(sum(bb,0,nb)),w=k=>{let s=0;ch.forEach((c,i)=>{const mn=[1,4].includes(c.q)?1:[5].includes(c.q)?k.md:0;if(c.r===k.r&&mn===k.md)s+=1+(i<2)*3+(i>=nb-4)*.5});return s/nb},v=k=>k.s+.42*w(k)+.12*bh[k.r];let b=key;for(const k of ks.slice(0,7))if(ks[0].s-k.s<.3&&v(k)>v(b)+1e-6)b=k;if(b!==key){key=b;ch=chords(bc,bb,key)}ks.sort((a,b)=>v(b)-v(a))}
   // 마디: 킥과 코드 바뀜이 모이는 자리
   const pk=(a,t,w=2)=>{let v=0;for(let i=Math.max(0,Math.round(t)-w);i<=Math.min(a.length-1,Math.round(t)+w);i++)if(a[i]>v)v=a[i];return v},kk=flat(f.kick),sn=flat(f.snare),hh=flat(f.hat);
   const bk=B.map(t=>pk(kk,t)),bs=B.map(t=>pk(sn,t)),cg=ch.map((c,i)=>i&&(c.r!==ch[i-1].r)?1:0),score=m=>{let best=[-1e9,0];for(let p=0;p<m;p++){let s=0,k=0;for(let i=p;i<nb;i+=m){s+=cg[i]*2.2+Math.min(3,bk[i])*.5-Math.min(3,bs[i])*.35;k++}s/=k||1;if(s>best[0]+1e-6)best=[s,p]}const av=mean(cg)*2.2+mean(bk.map(v=>Math.min(3,v)))*.5-mean(bs.map(v=>Math.min(3,v)))*.35;return[best[0]-av,best[1]]};
@@ -106,4 +106,4 @@ function analyze(L,R,say=()=>{},want=0,sh=0){
   const all=f.rms,cr=20*Math.log10(1/ (Math.sqrt(mean(all.map(v=>v*v)))/.9+1e-9));let el=0,er=0;for(let i=0;i<n;i+=3){el+=L[i]*L[i];er+=R[i]*R[i]}
   return{v:1,dur:Math.round(dur*100)/100,bpm:Math.abs(bpm-Math.round(bpm))<.13?Math.round(bpm):Math.round(bpm*10)/10,alt,steady:!!steady,bs:clamp(cand[0][2],0,1),meter,ph,beats:B.map((_,i)=>T(i)),key:{r:key.r,md:key.md,s:Math.round(key.s*100)/100},key2:ks.filter(k=>k!==key).slice(0,2).map(k=>({r:k.r,md:k.md,s:Math.round(k.s*100)/100})),tun:P.tun,ch:seg(0,nb),bass:B.map((_,i)=>nz(i)),sec,sw:swing(),crest:Math.round(cr*10)/10,wid:Math.round(mean(f.wid)*1000)/10,tl,wv,grid:grid(0,nb)}}
 if(typeof module!=='undefined')module.exports={analyze,SR,Q};
-else onmessage=e=>{try{const r=analyze(e.data.L,e.data.R,m=>postMessage({say:m}),e.data.bpm||0,e.data.sh||0);postMessage({ok:r})}catch(x){postMessage({err:String(x.message||x)})}};
+else onmessage=e=>{try{const r=analyze(e.data.L,e.data.R,m=>postMessage({say:m}),e.data.bpm||0,e.data.sh||0,e.data.key||null);postMessage({ok:r})}catch(x){postMessage({err:String(x.message||x)})}};

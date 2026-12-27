@@ -1248,7 +1248,7 @@ let LAB={},lraf=0,lpl=new Audio;lpl.preservesPitch=true;
 const labOff=v=>{cancelAnimationFrame(lraf);if(v.t==='lyr'&&LAB.id===v.tr.id)return;if(v.t!=='lab'||LAB.id!==v.tr?.id){lpl.pause();LAB.w?.terminate();if(LAB.url)URL.revokeObjectURL(LAB.url);LAB={}}lyOff()};
 const labMsg=t=>{const e=$('lbm');if(e)e.textContent=t};
 const toBuf=async ab=>{const C=window.AudioContext||window.webkitAudioContext,c=new C;try{const b=await c.decodeAudioData(ab);const d=Math.min(b.duration,600),o=new OfflineAudioContext(2,Math.ceil(d*22050),22050),s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();return await o.startRendering()}finally{c.close()}};
-const labRun=(o={})=>new Promise((ok,no)=>{const L=LAB.pcm[0].slice(),R=LAB.pcm[1].slice(),w=LAB.w=new Worker('lab.js?v=1');w.onmessage=e=>{const d=e.data;if(d.say)labMsg(d.say);else{w.terminate();d.ok?ok(d.ok):no(d.err)}};w.onerror=()=>{w.terminate();no('worker')};w.postMessage({L,R,bpm:o.bpm||0,sh:o.sh||0},[L.buffer,R.buffer])});
+const labRun=(o={})=>new Promise((ok,no)=>{const L=LAB.pcm[0].slice(),R=LAB.pcm[1].slice(),w=LAB.w=new Worker('lab.js?v=2');w.onmessage=e=>{const d=e.data;if(d.say)labMsg(d.say);else{w.terminate();d.ok?ok(d.ok):no(d.err)}};w.onerror=()=>{w.terminate();no('worker')};w.postMessage({L,R,bpm:o.bpm||0,sh:o.sh||0,key:o.key||null},[L.buffer,R.buffer])});
 const labLoad=async(ab,t,file)=>{const id=t.id;labMsg('소리를 여는 중이에요');const bl=new Blob([ab]);let b;try{b=await toBuf(ab.slice(0))}catch{throw'이 파일은 열 수 없어요. mp3, m4a, wav로 해 보세요.'}if(LAB.id!==id)return;
   LAB.pcm=[b.getChannelData(0),b.numberOfChannels>1?b.getChannelData(1):b.getChannelData(0)];LAB.url&&URL.revokeObjectURL(LAB.url);LAB.url=URL.createObjectURL(bl);LAB.file=file;lpl.src=LAB.url};
 const labSave=(t,a)=>{a.t=cleanTr(t);a.at=Date.now();store['an:'+t.id]=a;meta('an:'+t.id,a);const l=Object.keys(store).filter(k=>k.startsWith('an:')&&store[k]).sort((x,y)=>store[y].at-store[x].at);for(const k of l.slice(40)){delete store[k];put('meta','readwrite',s=>s.delete(k)).catch(()=>{})}};
@@ -1328,7 +1328,7 @@ let lT='wy';const labDraw=t=>{const a=AN(t.id),e=$('lbv');if(!a||!e)return;const
   <div class="cst" id="cst">${a.ch.map((c,i)=>`<span data-c="${i}"><b>${esc(chN(c,k))}</b><small>${esc(romN(c,k))}, ${c.n}박</small></span>`).join('')}</div>
   <button class="btn" data-lk style="width:100%;margin-top:12px">여기 좋아</button><p class="sub" style="margin-top:8px">듣다가 좋은 순간에 누르거나, 위 그림에서 좋은 부분을 끌어 고르세요.</p><div id="lwy"></div>
   <div class="ptab">${[['wy','구간'],['ha','화성'],['rh','리듬'],['so','소리'],['mk','만들기']].map(([q,l])=>`<button role="tab" data-lt="${q}" aria-selected="${lT===q}">${l}</button>`).join('')}</div><div id="ltb"></div>
-  <h3>분석 바로잡기</h3><div class="src">${a.alt.map(b=>`<button class="chip" data-lb="${b}">${b} BPM으로 다시</button>`).join('')}<button class="chip" data-ls>첫 박을 한 박 뒤로</button><label class="chip" style="cursor:pointer">음원 파일로 분석<input type="file" id="lfi" accept="audio/*,video/mp4"></label></div><p class="sub" id="lbm" role="status" style="margin-top:10px"></p>`;
+  <h3>분석 바로잡기</h3><div class="src">${a.alt.map(b=>`<button class="chip" data-lb="${b}">${b} BPM으로 다시</button>`).join('')}${a.key2.map(q=>`<button class="chip" data-lz="${q.r},${q.md}">조를 ${esc(keyN(q))}로</button>`).join('')}<button class="chip" data-ls>첫 박을 한 박 뒤로</button><label class="chip" style="cursor:pointer">음원 파일로 분석<input type="file" id="lfi" accept="audio/*,video/mp4"></label></div><p class="sub" id="lbm" role="status" style="margin-top:10px"></p>`;
   labTab(t);wave();labMarks(t);if(LAB.sel)showWhy(t)};
 const labTab=t=>{const a=AN(t.id),k=a.key,e=$('ltb');if(!e)return;D0G().querySelectorAll('[data-lt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.lt===lT));
   const bar=(l,v)=>`<div><span>${l}</span><u style="--v:${Math.round(v)}%"></u></div>`,bands=b=>{const m=Math.max(...b);return`<div class="bd6">${b.map((v,i)=>bar(BN[i],clampN(100+(v-m)*2.2,3,100))).join('')}</div>`};
@@ -1518,7 +1518,7 @@ D.addEventListener('click',e=>{const b=e.target.closest('button,[data-y]'),v=now
   else if('lw'in d){LAB.more=1;showWhy(t)}
   else if('ll'in d){LAB.loop=true;$('llp').setAttribute('aria-pressed',true);lpl.currentTime=LAB.sel.a;if(lpl.paused)labPlay()}
   else if('lq'in d){LAB.mk=store.marks[t.id].l[+d.lq];LAB.sel={a:LAB.mk.a,b:LAB.mk.b};lpl.currentTime=LAB.sel.a;showWhy(t);wave()}
-  else if('lb'in d||'ls'in d){if(!LAB.pcm){labMsg('소리가 있어야 다시 분석할 수 있어요. 음원 파일을 골라 주세요.');return}LAB.sel=LAB.mk=null;LAB.o={...LAB.o,...('lb'in d?{bpm:+d.lb,sh:0}:{bpm:LAB.o?.bpm||a.bpm,sh:((LAB.o?.sh||0)+1)%a.meter}),keep:null};labGo(t,null,a.file,LAB.o)}
+  else if('lb'in d||'ls'in d||'lz'in d){if(!LAB.pcm){labMsg('소리가 있어야 다시 분석할 수 있어요. 음원 파일을 골라 주세요.');return}LAB.sel=LAB.mk=null;LAB.o={...LAB.o,...('lb'in d?{bpm:+d.lb,sh:0}:'lz'in d?{bpm:LAB.o?.bpm||a.bpm,key:{r:+d.lz.split(',')[0],md:+d.lz.split(',')[1]}}:{bpm:LAB.o?.bpm||a.bpm,sh:((LAB.o?.sh||0)+1)%a.meter}),keep:null};labGo(t,null,a.file,LAB.o)}
   else if('syn'in d){if(syn)return synOff();const s=a.sec.reduce((m,x)=>x.db>m.db?x:m);synPlay(a,s.s,Math.min(s.e,s.s+a.meter*8));b.textContent='멈추기'}
   else if('lm'in d)midi(a,t);
   else if('lc'in d)(navigator.clipboard?.writeText(labTxt(a,t))||Promise.reject()).then(()=>$('lmm').textContent='복사했어요',()=>$('lmm').textContent='복사하지 못했어요');

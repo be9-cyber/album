@@ -246,7 +246,7 @@ body.roomon{overflow:hidden;padding-bottom:0}body.roomon header{background:none}
 #world{position:absolute;left:50%;width:0;height:0}#world .wl{position:absolute;left:0;top:0;transform-style:preserve-3d;width:0;height:0;will-change:transform}
 #world .bg{position:absolute}
 #world .gp{position:absolute}
-.ga{position:absolute;width:130px;height:130px;cursor:pointer;box-shadow:0 1px 0 #fff2 inset,0 14px 20px -4px #000c,0 3px 5px #000a}.ga .cv{border-radius:1px}.ga .fr{display:none}
+.ga{position:absolute;width:var(--T,130px);height:var(--T,130px);cursor:pointer;box-shadow:0 1px 0 #fff2 inset,0 14px 20px -4px #000c,0 3px 5px #000a}.ga .cv{border-radius:1px}.ga .fr{display:none}
 .gt{position:absolute;left:0;top:-38px;white-space:nowrap;font-size:17px;font-weight:650;color:#cfc6ba;display:flex;gap:8px;align-items:center}.gt i{width:8px;height:8px;border-radius:50%;background:var(--g,#8a8279)}.gt small{font-size:15px;font-weight:500;color:#8f867b}
 .gm{position:absolute;width:200px;height:300px;cursor:pointer;background:#1d1916;border:6px solid #0b0a09;outline:1px solid #3a332d;box-shadow:0 22px 30px -6px #000d,0 4px 8px #000a}.gm img{width:100%;height:100%;object-fit:cover;display:block}
 .gm.nw{display:grid;place-items:center;align-content:center;gap:6px;background:#0000;border:2px dashed #5a5048;outline:0;box-shadow:none;color:#a89e92;font-size:17px;font-weight:600;text-align:center}.gm.nw b{font-size:36px;font-weight:300;line-height:1}
@@ -608,34 +608,34 @@ const walk=o=>{const k=((o.a-cam.a)%360+540)%360-180;Object.assign(aim,o,{a:cam.
 const look=bob=>{const{p}=ROOM;const c=`perspective(${p}px) translateZ(${p}px) rotateX(${cam.t}deg) rotateY(${cam.a}deg) translate3d(${-cam.x}px,${-cam.y-(bob||0)}px,${-cam.z}px) `;for(const e of $('world').children)e.style.transform=c+e.dataset.m};
 const tread=now=>{rraf=0;if(tab!=='room')return;const k=rlast?Math.min(3,(now-rlast)/16.7):1;rlast=now;if(calm){Object.assign(cam,aim);return look()}
   const dx=aim.x-cam.x,dy=aim.y-cam.y,dz=aim.z-cam.z,L=Math.hypot(dx,dy,dz),da=aim.a-cam.a,dt=aim.t-cam.t;
-  rv=Math.min(L*.085,rv+1.3*k,24);const m=L>.4?Math.min(1,rv*k/L):1;cam.x+=dx*m;cam.y+=dy*m;cam.z+=dz*m;const e=1-Math.pow(.9,k);
+  rv=Math.min(L*.085,rv+1.8*k,36);const m=L>.4?Math.min(1,rv*k/L):1;cam.x+=dx*m;cam.y+=dy*m;cam.z+=dz*m;const e=1-Math.pow(.9,k);
   cam.a+=clampN(da*e,-3.4*k,3.4*k);cam.t+=dt*e;rph+=rv*k*.016;look(Math.sin(rph)*Math.min(4,rv*.28));
   if(L>.4||Math.abs(da)>.05||Math.abs(dt)>.05)rraf=requestAnimationFrame(tread);else{Object.assign(cam,aim);rv=0;look()}};
 const wall=i=>{i=((i%4)+4)%4;forget();const g=ROOM.see[i];walk(spot(i,g?.u||0,-24,Math.min(g?.d||ROOM.ov,1e4)))};
 const forget=()=>{near=null;$('rcap').hidden=true;$('world').querySelectorAll('.pick2').forEach(e=>e.classList.remove('pick2'))};
 const reach=h=>{const o=hung.get(h);if(!o)return;if(o.nw)return openP();$('rhint').hidden=true;
   if(near===h&&o.a)return detail(o.a.id);forget();near=h;$('world').querySelector(`[data-h="${CSS.escape(h)}"]`)?.classList.add('pick2');
-  const w=innerWidth,H=innerHeight,{p}=ROOM;walk(spot(o.w,o.u,o.v,p*(o.a?130/Math.min(w*.56,H*.4):Math.max(200/(w*.62),300/(H*.44)))));
+  const w=innerWidth,H=innerHeight,{p}=ROOM;walk(spot(o.w,o.u,o.v,p*(o.a?ROOM.T/Math.min(w*.56,H*.4):Math.max(200/(w*.62),300/(H*.44)))));
   const a=o.a,c=$('rcap');c.innerHTML=a?`<span><strong>${esc(a.title)}</strong><span class="a">${esc(a.artist)}</span>${a.rating?stars(a.rating):''}</span><button class="btn" data-open="${esc(a.id)}">자세히</button>`:`<span><strong>${esc(o.m.title||'포스터')}</strong><span class="a">영화 포스터</span></span><button class="btn line" style="background:#2b2724" data-off="${esc(o.m.id)}">떼어내기</button>`;c.hidden=false};
 // 벽마다 따로 카메라를 걸어 서로 자르지 않게 한다. 카메라 옆을 지나는 큰 면은 브라우저가 통째로 지워 버려서, 벽과 바닥을 조각내 붙인다
 const slab=(w,h,q,nx,ny,bg)=>{w/=q;h/=q;const a=w/nx,b=h/ny;let o='';for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)o+=`<div class="bg" style="width:${a+.3}px;height:${b+.3}px;left:${i*a-w/2}px;top:${j*b-h/2}px;transform-origin:${w/2-i*a}px ${h/2-j*b}px;transform:scale(${q});background:${bg};background-size:${w}px ${h}px;background-position:${-i*a}px ${-j*b}px"></div>`;return o};
 const hang=()=>{
-  const vw=innerWidth,vh=innerHeight,tall=vh>vw,p=tall?vw*.98:Math.max(vh*1.15,vw*.55),l=[...list].sort(byDate),T=130,G=24,U=T+G,GG=74,n=l.length;
+  const vw=innerWidth,vh=innerHeight,tall=vh>vw,p=tall?vw*.78:Math.max(vh*.98,vw*.46),l=[...list].sort(byDate),n=l.length,T=n<=8?210:n<=20?165:130,G=Math.round(T*.25),U=T+G,GG=n<=8?90:120;
   let how=by;if(by==='color'&&l.some(a=>!hues.has(ckey(a)))){how='genre';Promise.all(l.map(async a=>{if(!hues.has(ckey(a)))hues.set(ckey(a),hue(a,await tone(a)))})).then(()=>{if(tab==='room')draw.room()})}
-  const rows=tall?clampN(Math.round(Math.sqrt(n*1.3)),2,6):clampN(Math.round(Math.sqrt(n*.5)),2,4),gs=kin(l,how),ps=store.posters,pr=ps.length>5?2:1,pc=Math.ceil((ps.length+1)/pr),pw=pc*260-60,ch=Math.max(rows*U,pr*360-60),H=ch+290;
+  const rows=tall?clampN(Math.round(Math.sqrt(n*1.3)),2,6):clampN(Math.round(Math.sqrt(n*.5)),2,4),gs=kin(l,how),ps=store.posters,pr=ps.length>5?2:1,pc=Math.ceil((ps.length+1)/pr),pw=pc*260-60,ch=Math.max(rows*U,pr*360-60),H=ch+(tall?620:460);
   let F=0,D=0,W=null,see;
   const tot=gs.reduce((a,g)=>a+Math.ceil(g.l.length/rows)*U-G+GG,0);
-  const far=w=>Math.max(w*p/(vw-28),(ch+60)*p/(vh-(tall?300:165)));
-  for(let k=0,b=clampN(tot+90,620,tall?1150:1700);k<14&&!W;k++,b*=1.16){F=b;D=Math.max(far(F-60)+90,pw+200,900);
-    const lim=[F-100,D-160,F-100],ws=[[],[],[]];let w=0,x=0,ok=true;
+  const far=w=>Math.max(w*p/(vw*(tall?.86:.8)),(ch+60)*p/(vh-(tall?300:165)));
+  for(let k=0,b=clampN(tot+300,1300,tall?1500:2300);k<14&&!W;k++,b*=1.16){F=b;D=Math.max(far(F-200)+620,pw+700,1900);
+    const lim=[F-240,D-420,F-240],ws=[[],[],[]];let w=0,x=0,ok=true;
     out:for(const g of gs){let q=g.l,first=true;while(q.length){const c=Math.ceil(q.length/rows),room=Math.floor((lim[w]-x+G)/U);
         // 한 벽에 통째로 들어가면 옮기고, 너무 큰 무리만 나눠 건다
         if(c>room&&(room<2||c<=Math.floor((lim[Math.min(w+1,2)]+G)/U))){if(++w>2){ok=false;break out}x=0;continue}
         const t=Math.min(c,room),cut=q.slice(0,t*rows);q=q.slice(t*rows);ws[w].push({g,l:cut,c:t,x,first});first=false;x+=t*U-G+GG}}
     if(ok)W=ws}
-  W||=[[],[],[]];hung=new Map;see=[];
+  W||=[[],[],[]];const wid1=b=>b.length?b.at(-1).x+b.at(-1).c*U-G:0;if(tall)F=Math.max(1080,Math.max(wid1(W[0]),wid1(W[2]))+290);const whole=Math.max(far(F-290),F*1.07*p/vw);D=Math.max(D,whole+620);hung=new Map;see=[];
   const html=[0,1,2,3].map(w=>{const wd=w%2?D:F;let h='',lights=[];
-    if(w<3){const bl=W[w],tw=bl.length?bl.at(-1).x+bl.at(-1).c*U-G:0;see[w]={u:0,d:tw?Math.min(far(Math.max(tw,360)),(w%2?F:D)-80):0};
+    if(w<3){const bl=W[w],tw=bl.length?bl.at(-1).x+bl.at(-1).c*U-G:0;see[w]={u:0,d:tw?Math.min(w===0&&tall?whole:far(Math.max(tw,360)),(w%2?F:D)-80):0};
       for(const b of bl){const r=Math.ceil(b.l.length/b.c),bw=b.c*U-G,bh=r*U-G,x0=b.x-tw/2,y0=-bh/2-24;lights.push([x0+bw/2,bw]);
         h+=`<div class="gp" style="left:${x0}px;top:${y0}px;width:${bw}px;height:${bh}px;transform:translateZ(12px)"><span class="gt"${b.g.c?` style="--g:${b.g.c}"`:''}>${b.g.c?'<i></i>':''}${esc(b.g.n)}<small>${b.g.l.length}</small></span>${b.l.map((a,i)=>{const x=i%b.c*U,y=Math.floor(i/b.c)*U;hung.set('a'+a.id,{w,u:x0+x+T/2,v:y0+y+T/2,a});return`<div class="ga" data-h="a${esc(a.id)}" style="left:${x}px;top:${y}px">${cover(a)}</div>`}).join('')}</div>`}}
     else{const all=[...ps,null],bh=pr*360-60,x0=-pw/2,y0=-bh/2-24;see[3]={u:0,d:Math.min(far(Math.min(pw+40,900)),F-80)};lights.push([0,pw]);
@@ -643,7 +643,7 @@ const hang=()=>{
     const q=4,lg=lights.map(([x,bw])=>`radial-gradient(${(bw*.62+120)/q}px ${H*.62/q}px at calc(50% + ${x/q}px) 34%,#ffe6c84a,#ffe6c81a 58%,#0000)`);
     return`<div class="wl" data-m="rotateY(${-w*90}deg) translateZ(${-(w%2?F:D)/2}px)">${slab(wd,H,q,6,1,[`linear-gradient(#0000 calc(100% - ${26/q}px),#0a0908 0)`,'linear-gradient(90deg,#0009,#0000 12% 88%,#0009)','linear-gradient(#0008,#0000 22% 78%,#0006)',...lg].join(',')+',#2a2521')}${h}</div>`}).join('');
   const q=2;$('world').innerHTML=html+`<div class="wl" data-m="translateY(${H/2}px) rotateX(90deg)">${slab(F,D,q,4,6,`linear-gradient(#0008,#0000 5% 95%,#0008),linear-gradient(90deg,#0008,#0000 5% 95%,#0008),radial-gradient(75% 65% at 50% 50%,#0005,#ffdcb014),repeating-linear-gradient(90deg,#0006 0 1px,#0000 1px ${46/q}px),repeating-linear-gradient(90deg,#3b2d23 0 ${46/q}px,#33261d 0 ${92/q}px,#403126 0 ${138/q}px)`)}</div><div class="wl" data-m="translateY(${-H/2}px) rotateX(-90deg)">${slab(F,D,q,4,6,`linear-gradient(90deg,#0000 calc(50% - 5px),#cdbfae 0 calc(50% - 4px),#0000 0 calc(50% + 4px),#cdbfae 0 calc(50% + 5px),#0000 0),radial-gradient(60% 60% at 50% 50%,#231f1c,#131110)`)}</div>`;
-  Object.assign(ROOM,{F,D,H,p,see,ov:far(F-60)});const oy=tall?'43%':'46%';$('world').style.top=oy;
+  $('world').style.setProperty('--T',T+'px');Object.assign(ROOM,{T,F,D,H,p,see,ov:far(F-200)});const oy=tall?'43%':'46%';$('world').style.top=oy;
   if(near&&hung.has(near))$('world').querySelector(`[data-h="${CSS.escape(near)}"]`)?.classList.add('pick2');else if(near)forget();look()};
 const rpts=new Map;let rd=null;
 rm.onpointerdown=e=>{if(e.button)return;try{rm.setPointerCapture(e.pointerId)}catch{}rpts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -662,7 +662,7 @@ rm.onpointerup=e=>{rpts.delete(e.pointerId);const d=rd;if(!d)return;if(d.pin){if
   const c=[y>0?[(H/2-cam.y)/y,'f']:0,x>0?[(F/2-cam.x)/x,1]:0,x<0?[(-F/2-cam.x)/x,3]:0,z<0?[(-D/2-cam.z)/z,0]:0,z>0?[(D/2-cam.z)/z,2]:0].filter(Boolean).sort((m,n)=>m[0]-n[0])[0];if(!c)return;
   const q=c[0],px=cam.x+x*q,pz=cam.z+z*q;forget();$('rhint').hidden=true;
   if(c[1]==='f')walk({x:clampN(px,-F/2+70,F/2-70),y:-24,z:clampN(pz,-D/2+70,D/2-70),a:cam.a,t:0});
-  else{const u=[px,pz,-px,-pz][c[1]];walk(spot(c[1],u,-24,Math.min(620,(c[1]%2?F:D)*.6)))}};
+  else{const u=[px,pz,-px,-pz][c[1]];walk(spot(c[1],u,-24,Math.min(760,(c[1]%2?F:D)*.6)))}};
 rm.onpointercancel=e=>{rpts.delete(e.pointerId);if(!rpts.size)rd=null};
 rm.onkeydown=e=>{const k=e.key,f=k==='ArrowUp'?1:k==='ArrowDown'?-1:0;if(f){const a=aim.a*RAD;walk({...aim,x:clampN(aim.x+Math.sin(a)*140*f,-ROOM.F/2+70,ROOM.F/2-70),z:clampN(aim.z-Math.cos(a)*140*f,-ROOM.D/2+70,ROOM.D/2-70)})}else if(k==='ArrowLeft'||k==='ArrowRight'){aim.a+=k==='ArrowLeft'?-30:30;rlast=0;rraf||=requestAnimationFrame(tread)}else return;e.preventDefault()};
 rm.addEventListener('wheel',e=>{e.preventDefault();rm.onkeydown({key:e.deltaY<0?'ArrowUp':'ArrowDown',preventDefault(){}})},{passive:false});

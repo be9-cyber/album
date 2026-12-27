@@ -256,7 +256,7 @@ body.roomon{overflow:hidden;padding-bottom:0}body.roomon header{background:none}
 #rhint{font-size:14px;color:#cfc6ba;text-shadow:0 1px 8px #000,0 0 3px #000;text-align:center;pointer-events:none!important}
 #rbtn{display:flex;gap:6px}#rbtn button{min-width:46px;min-height:44px;border-radius:22px;background:#211e1bf2;color:var(--ink);padding:0 16px;font-size:15px;font-weight:600;white-space:nowrap}
 @media(orientation:landscape) and (max-height:540px){body.roomon header{position:absolute;inset:0 0 auto}body.roomon header h1{visibility:hidden}#v-room .seg{position:absolute;top:2px;left:14px}#v-room::before{height:64px}#rui{bottom:58px;display:flex;justify-content:space-between;align-items:flex-end}#rcap{max-width:380px;order:2;padding:8px 10px 8px 14px}#rcap .stars{display:none}#rhint{order:2}body.roomon nav{padding:0 14px 6px;background:none}body.roomon nav a{line-height:36px}}
-#pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#pgrid button{text-align:left;font-size:13px;line-height:1.35;color:var(--sub)}#pgrid img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#221f1c;margin-bottom:6px}#pgrid p{grid-column:1/-1;text-align:center;color:var(--sub);padding:22px 0}
+#pgrid{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#pgrid button{text-align:left;font-size:13px;line-height:1.35;color:var(--sub)}#pgrid img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#221f1c;margin-bottom:6px}#pgrid p{grid-column:1/-1;text-align:center;color:var(--sub);padding:22px 0}
 </style>
 <section id="v-room" hidden><div id="room" tabindex="0" role="application" aria-label="앨범이 벽에 걸린 방. 좌우 화살표로 돌아보고 위아래 화살표로 걸어요. 같은 앨범을 목록으로 보려면 앨범 탭을 여세요"><div id="world" aria-hidden="true"></div></div><div class="seg"><a href="#covers">앨범</a><a href="#artists">가수</a><a href="#room" aria-current=page>방</a></div>
 <div id="rui"><p id="rhint" hidden>밀어서 둘러보고, 바닥을 누르면 걸어가요</p><div id="rcap" role="status" hidden></div><div id="rbtn"><button id="rl" aria-label="왼쪽 벽 보기">‹</button><button id="rall">전체 보기</button><button id="rp">포스터 걸기</button><button id="rr" aria-label="오른쪽 벽 보기">›</button></div></div></section>
@@ -633,7 +633,8 @@ const films=async q=>{const ok=x=>x.thumbnail&&x.thumbnail.height>x.thumbnail.wi
     const en=m.size?await wq('en',{titles:[...m.keys()].join('|'),prop:'pageimages',...PI}):[],by=new Map(en.map(x=>[x.title,x]));
     for(const x of k){const e=by.get(x.langlinks?.[0]?.['*']);if(e&&ok(e))add(x.title,e);else if(ok(x))add(x.title,x)}}
   else for(const x of await wq('en',{...S,gsrsearch:q+' film',prop:'pageimages',...PI}))if(ok(x))add(x.title,x);
-  return out};
+  // 배우 사진은 공용 저장소에, 포스터는 대개 영어판에 따로 올라가 있다
+  const po=out.filter(o=>!o.art.includes('/commons/'));return po.length?po:out};
 let pn=0,pt=0,PH=[];
 const openP=()=>{if(!canWrite)return;$('pq').value='';$('pgrid').innerHTML='';$('pform').showModal()};
 const findP=async()=>{const q=$('pq').value.trim(),n=++pn;if(!q){$('pgrid').innerHTML='';return}$('pgrid').innerHTML='<p>포스터를 찾고 있어요</p>';let l=null;try{l=await films(q)}catch{}if(n!==pn)return;

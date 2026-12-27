@@ -92,6 +92,15 @@ main{padding-top:12px}
 input:not([type=range]):not([type=file]),select{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--card);padding:8px 14px}
 input::placeholder{color:var(--sub);opacity:1}
 .tools select{width:auto}
+#v-covers .tools{margin-bottom:12px}
+.gby{display:flex;gap:4px;margin:0 -6px 22px;overflow-x:auto;scrollbar-width:none}.gby button{flex:1 0 auto;min-height:44px;padding:0 12px;border-radius:22px;color:var(--sub);font-size:15px;font-weight:600;white-space:nowrap}.gby button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:34px 16px}
+.cl{display:block;text-align:center;border-radius:12px;max-width:100%}.cl .hp{position:relative;display:block;margin:auto}
+.mc{position:absolute;display:block;padding:1.5px;transform-origin:0 0}.mc .cv{border-radius:3px;box-shadow:0 3px 9px #0009}.mc .t,.mc .fr{display:none}
+.cl:active .hp{transform:scale(.97)}.cl .hp{transition:transform .15s}
+.gl{display:inline-flex;align-items:center;gap:7px;margin-top:11px;font-size:15px;font-weight:600;line-height:1.3;max-width:180px}.gl i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--g)}.gl small{font-size:14px;font-weight:500;color:var(--sub)}
+.op{flex:0 0 100%;min-width:0;background:#151210;border-radius:20px;padding:6px 14px 20px;margin-inline:-14px;flex-basis:calc(100% + 28px)}
+.op>button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;text-align:left}.op .gl{margin:0;font-size:18px;max-width:none}.op .sub{font-size:14px}.op .grid{margin-top:8px}.op .cv{transform-origin:0 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px}}
 .item{text-align:left;display:block}
@@ -188,7 +197,7 @@ input::placeholder{color:var(--sub);opacity:1}
 </style>
 <main class="wrap">
 <section id="v-dig" hidden><div id="dig"></div></section>
-<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"><select id="sort" aria-label="정렬"><option value="date">최근순</option><option value="rate">별점순</option><option value="title">제목순</option></select></div><div id="covers"></div></section>
+<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"></div><div class="gby" id="gby" role="group" aria-label="무엇끼리 모을지"><button data-by="genre">장르끼리</button><button data-by="color">색끼리</button><button data-by="rate">별점끼리</button><button data-by="artist">가수끼리</button></div><div id="covers"></div></section>
 <section id="v-calendar" hidden><div class="seg"><a href="#calendar" aria-current=page>내 기록</a><a href="#picks">명반 추천</a></div><div class="bar"><button class="arrow" id="mprev" aria-label="이전 달">‹</button><h2 id="mname"></h2><button class="arrow" id="mnext" aria-label="다음 달">›</button></div><div id="gday" hidden></div><div class="cal" id="cal"></div><div id="gsum" role="group" aria-label="장르별로 보기"></div><div class="rows" id="daylist"></div></section>
 <style>
 #mapbox{position:relative;margin:0 -20px;border-block:1px solid var(--line);background:#100e0c}
@@ -399,9 +408,10 @@ const cover=(a,url)=>{
   const[[p,q,r,t],art]=pal(a);
   return`<span class="cv" style="background:${p};color:${t}"><svg viewBox="0 0 100 100" aria-hidden="true"><svg width="100" height="75" viewBox="0 0 100 75">${art(q,r)}</svg></svg><span class="t"><b>${esc(a.title||'앨범 제목')}</b><span>${esc(a.artist||'가수')}</span></span>${f}</span>`};
 const tints={},rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join();
+const dots=new Map,blind=new Set; // 색을 못 읽은 커버
 const tone=async a=>{const k=a.cover||a.art||a.id,src=urls[a.cover]||okArt(a.art);
   return tints[k]||=(async()=>{const t=a.blank?rgb(PLAN[a.w][2]).split(',').map(x=>x*.34|0).join():rgb(pal(a)[0][0]);
-    if(src)try{const im=new Image;im.crossOrigin='anonymous';im.src=src;await im.decode();const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);return[...x.getImageData(0,0,1,1).data].slice(0,3).join()}catch{}
+    if(src)try{const im=new Image;im.crossOrigin='anonymous';im.src=src;await im.decode();const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);const e=document.createElement('canvas');e.width=e.height=16;const y=e.getContext('2d');y.drawImage(im,0,0,16,16);dots.set(k,y.getImageData(0,0,16,16).data);return[...x.getImageData(0,0,1,1).data].slice(0,3).join()}catch{blind.add(k)}
     return t})()};
 const glow=async a=>{const t=a?await tone(a):'60,50,44';if(nowA===a||!a)document.documentElement.style.setProperty('--glow',t)};
 // 책등 색: 커버 평균색을 눌러서 쓴다
@@ -485,6 +495,37 @@ st.onkeydown=e=>{if(e.key==='ArrowRight')to(Math.round(goal)+1);else if(e.key===
 let wh=0;st.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();return zoom(gz-e.deltaY/120*.34)}if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();wh+=e.deltaX;if(Math.abs(wh)>40){to(Math.round(goal)+Math.sign(wh));wh=0}},{passive:false});
 const ro=new ResizeObserver(size);ro.observe(st);
 
+/* 모음: 비슷한 앨범끼리 옹기종기 */
+let by='genre',gopen=null;try{const x=localStorage.by;if(['genre','color','rate','artist'].includes(x))by=x}catch{}
+const hues=new Map,ckey=a=>a.cover||a.art||a.id;
+const HUE={red:['붉은 커버','#a8564b'],brown:['갈색, 노란 커버','#a88349'],green:['초록 커버','#75885f'],blue:['푸른 커버','#5f84a0'],purple:['보라, 분홍 커버','#927a9f'],dark:['검은 커버','#3d3935'],gray:['회색 커버','#8a8279'],light:['밝은 커버','#d8d1c6'],none:['색을 못 읽은 커버','']};
+// 점 256개로 줄인 커버에서 가장 많은 색 계열을 고른다. 색이 있는 쪽을 조금 더 쳐준다
+const hue=(a,t)=>{const k=ckey(a),p=dots.get(k);if(blind.has(k))return'none';if(!p)return shade(...t.split(',').map(Number));
+  const v={};for(let i=0;i<p.length;i+=4){const h=shade(p[i],p[i+1],p[i+2]);v[h]=(v[h]||0)+(/dark|gray|light/.test(h)?1:1.7)}dots.delete(k);return Object.entries(v).sort((x,y)=>y[1]-x[1])[0][0]};
+const shade=(r,g,b)=>{const M=Math.max(r,g,b),d=M-Math.min(r,g,b),s=M?d/M:0;
+  if(M<46)return'dark';if(s<.12||d<14)return M<78?'dark':M>176?'light':'gray';
+  const h=((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360;return h<18||h>=345?'red':h<66?'brown':h<165?'green':h<255?'blue':'purple'};
+const kin=l=>{const m=new Map,add=(k,n,c,a)=>{k=String(k);m.has(k)||m.set(k,{k,n,c,l:[]});m.get(k).l.push(a)};
+  if(by==='artist'){const c={};l.forEach(a=>c[key(a.artist)]=(c[key(a.artist)]||0)+1);l.forEach(a=>{const k=key(a.artist);c[k]>1?add('a'+k,a.artist,'',a):add('one','한 장씩 들은 가수','',a)})}
+  else for(const a of l){if(by==='rate'){const r=Math.floor(a.rating||0);add('r'+r,r?r===5?'5점':r+'점대':'별점 없음','',a)}
+    else if(by==='color'){const h=hues.get(ckey(a));add(h,HUE[h][0],HUE[h][1],a)}
+    else{const f=fam(a.genre),g=a.genre?.trim();add(f<0?'g'+key(g||''):f,f<0?g||'장르 없음':PLAN[f][0],gc(f),a)}}
+  const g=[...m.values()];return by==='rate'?g.sort((a,b)=>b.k.localeCompare(a.k)):g.sort((a,b)=>(a.k==='one')-(b.k==='one')||b.l.length-a.l.length)};
+// 별점이 높은 앨범일수록 크게, 가운데부터 빈틈없이 붙인다
+const huddle=(l,wd)=>{const U=wd>600?26:list.length<15?28:20,n=l.length,z=a=>((a.rating||0)>=4.5?3:2)+(n<3),o=[...l].sort((a,b)=>z(b)-z(a)||key(a.artist).localeCompare(key(b.artist))),area=o.reduce((s,a)=>s+z(a)**2,0),
+  mw=Math.min(Math.floor((wd-6)/U),Math.max(4,Math.ceil(Math.sqrt(area)*1.2)+1)),used=new Set,t=[];let x0=0,x1=0,y0=0,y1=0;
+  for(const a of o){const s=z(a),R=Math.ceil(Math.sqrt(area))+4;let b=null;
+    if(!t.length)b=[0,0,0];else for(let y=y0-s;y<=y1;y++)for(let x=Math.max(x0-s,x1-mw);x<=Math.min(x1,x0+mw-s);x++){
+      let ok=true;for(let i=0;ok&&i<s;i++)for(let j=0;j<s;j++)if(used.has((x+i)+','+(y+j))){ok=false;break}if(!ok)continue;
+      const e=Math.hypot((x+s/2-1.3)*.86,y+s/2-1.3);if(!b||e<b[2]-1e-6)b=[x,y,e]}
+    b||=[x0,y1];const[x,y]=b;for(let i=0;i<s;i++)for(let j=0;j<s;j++)used.add((x+i)+','+(y+j));
+    x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+s);y1=Math.max(y1,y+s);t.push([a,x,y,s])}
+  return{w:(x1-x0)*U,h:(y1-y0)*U,t:t.map(([a,x,y,s])=>{let h=0;for(const c of String(a.id))h=(h*31+c.charCodeAt(0))>>>0;return[a,(x-x0)*U,(y-y0)*U,s*U,(h%7-3)*.7]})}};
+// 바뀌기 전 자리에서 새 자리로 커버가 옮겨 간다
+const spots=()=>new Map([...$('covers').querySelectorAll('[data-c],.item')].map(e=>{const x=e.dataset.c?e:e.querySelector('.cv');return[e.dataset.c||e.dataset.open,[x,x.getBoundingClientRect()]]}));
+const flip=f=>{if(calm)return f();const a=spots();f();for(const[id,[e,r]]of spots()){const o=a.get(id)?.[1];if(!o||!r.width||(r.top>innerHeight||r.bottom<0)&&(o.top>innerHeight||o.bottom<0))continue;
+  e.animate([{transform:`translate(${o.left-r.left}px,${o.top-r.top}px) scale(${o.width/r.width})`,zIndex:2},{transform:'none',zIndex:2}],{duration:430,easing:'cubic-bezier(.2,.8,.25,1)'})}
+  $('covers').querySelectorAll('.gl,.item strong,.item small').forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],430))};
 const draw={
 rack(){
   const keep=nowA?.id,was=nowA?.blank,b=[],d=new Date;
@@ -495,11 +536,14 @@ rack(){
   else{if(i<0&&was&&al.length){const n=[...al].sort((x,y)=>(y.made||0)-(x.made||0))[0];i=recs.indexOf(n)}
     if(i>=0)pos=goal=i;else if(!loop())pos=goal=Math.max(0,Math.min(recs.length-1,Math.round(pos)));nowA=undefined;size();place()}},
 covers(){
-  const q=key($('find').value),s=$('sort').value;
-  let l=list.filter(a=>!q||key([a.title,a.artist,a.review,a.genre].join(' ')).includes(q)).sort(byDate);
-  if(s==='rate')l.sort((a,b)=>(b.rating||0)-(a.rating||0));
-  if(s==='title')l.sort((a,b)=>a.title.localeCompare(b.title,'ko'));
-  $('covers').innerHTML=l.length?`<div class="grid">${l.map(item).join('')}</div>`:`<p class="none">${!loaded?'불러오는 중이에요':list.length?'검색 결과가 없어요':'기록한 앨범의 커버가 여기에 모여요'}</p>`},
+  const q=key($('find').value),l=list.filter(a=>!q||key([a.title,a.artist,a.review,a.genre].join(' ')).includes(q)).sort(byDate),box=$('covers');
+  $('gby').hidden=!!q||!list.length;$('gby').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===by));
+  if(!l.length||q){box.innerHTML=l.length?`<div class="grid">${l.map(item).join('')}</div>`:`<p class="none">${!loaded?'불러오는 중이에요':list.length?'검색 결과가 없어요':'기록한 앨범이 비슷한 것끼리 여기에 모여요'}</p>`;return}
+  if(by==='color'){const w=l.filter(a=>!hues.has(ckey(a)));if(w.length){Promise.all(w.map(async a=>hues.set(ckey(a),hue(a,await tone(a))))).then(()=>{if(tab==='covers'&&by==='color')flip(()=>draw.covers())});if(!box.firstElementChild)box.innerHTML='<p class="none">커버 색을 읽고 있어요</p>';return}}
+  const gs=kin(l),wd=box.clientWidth||350;if(!gs.some(g=>g.k===gopen))gopen=null;
+  box.innerHTML=`<div class="hud">${gs.map(g=>{const nm=`<span class="gl">${g.c?`<i style="--g:${g.c}"></i>`:''}<span>${esc(g.n)}</span> <small>${g.l.length}</small></span>`;
+    if(g.k===gopen)return`<div class="op"><button data-huddle="${esc(g.k)}" aria-expanded="true">${nm}<span class="sub">접기</span></button><div class="grid">${g.l.map(item).join('')}</div></div>`;
+    const h=huddle(g.l,wd);return`<button class="cl" data-huddle="${esc(g.k)}" aria-expanded="false" aria-label="${esc(g.n)} 앨범 ${g.l.length}장 펼치기"><span class="hp" style="width:${h.w}px;height:${h.h}px">${h.t.map(([a,x,y,z,t])=>`<span class="mc" data-c="${esc(a.id)}" style="left:${x}px;top:${y}px;width:${z}px"><span style="display:block;transform:rotate(${t}deg)">${cover(a)}</span></span>`).join('')}</span>${nm}</button>`}).join('')}</div>`},
 calendar(){
   const y=cur.getFullYear(),m=cur.getMonth(),pre=`${y}-${pad(m+1)}`,t=today(),by={};
   [...list].sort(byDate).forEach(a=>(by[a.date]??=[]).push(a));
@@ -704,7 +748,10 @@ document.addEventListener('click',e=>{
   else openForm(null,sel)});
 document.querySelectorAll('.seg a[href="#artists"]').forEach(a=>a.addEventListener('click',()=>{who=null;if(tab==='artists')draw.artists()}));
 document.querySelector('nav a[href="#dig"]').addEventListener('click',e=>{if(tab==='dig'){e.preventDefault();if(now().t!=='home')history.pushState(null,'','#dig');route()}});
-$('find').oninput=$('sort').onchange=()=>draw.covers();
+$('find').oninput=()=>draw.covers();
+$('gby').onclick=e=>{const b=e.target.closest('[data-by]');if(!b||b.dataset.by===by)return;by=b.dataset.by;gopen=null;try{localStorage.by=by}catch{}flip(()=>draw.covers())};
+$('covers').addEventListener('click',e=>{const b=e.target.closest('[data-huddle]');if(!b)return;const k=b.dataset.huddle,y=b.getBoundingClientRect().top;
+  flip(()=>{gopen=gopen===k?null:k;draw.covers();const n=[...$('covers').querySelectorAll('[data-huddle]')].find(x=>x.dataset.huddle===k);if(!n)return;const t=n.getBoundingClientRect().top;scrollBy(0,t-(gopen?Math.min(Math.max(y,16),innerHeight*.22):y));n.focus({preventScroll:true})})});
 const mon=n=>{cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);sel=null;draw.calendar()};
 $('mprev').onclick=()=>mon(-1);$('mnext').onclick=()=>mon(1);
 $('pprev').onclick=()=>{poff--;draw.picks()};$('pnext').onclick=()=>{poff++;draw.picks()};

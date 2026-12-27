@@ -197,7 +197,7 @@ input::placeholder{color:var(--sub);opacity:1}
 </style>
 <main class="wrap">
 <section id="v-dig" hidden><div id="dig"></div></section>
-<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"></div><div class="gby" id="gby" role="group" aria-label="무엇끼리 모을지"><button data-by="genre">장르끼리</button><button data-by="color">색끼리</button><button data-by="rate">별점끼리</button><button data-by="artist">가수끼리</button></div><div id="covers"></div></section>
+<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a><a href="#room">방</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"></div><div class="gby" id="gby" role="group" aria-label="무엇끼리 모을지"><button data-by="genre">장르끼리</button><button data-by="color">색끼리</button><button data-by="rate">별점끼리</button><button data-by="artist">가수끼리</button></div><div id="covers"></div></section>
 <section id="v-calendar" hidden><div class="seg"><a href="#calendar" aria-current=page>내 기록</a><a href="#picks">명반 추천</a></div><div class="bar"><button class="arrow" id="mprev" aria-label="이전 달">‹</button><h2 id="mname"></h2><button class="arrow" id="mnext" aria-label="다음 달">›</button></div><div id="gday" hidden></div><div class="cal" id="cal"></div><div id="gsum" role="group" aria-label="장르별로 보기"></div><div class="rows" id="daylist"></div></section>
 <style>
 #mapbox{position:relative;margin:0 -20px;border-block:1px solid var(--line);background:#100e0c}
@@ -237,7 +237,30 @@ body.playing{padding-bottom:210px}body.playing #resume{bottom:calc(192px + env(s
 #gday .gp b{font-size:17px}#gday .gp .cv{border-radius:3px}
 </style>
 <section id="v-picks" hidden><div class="seg"><a href="#calendar">내 기록</a><a href="#picks" aria-current=page>명반 추천</a></div><div id="pmode" role="group" aria-label="추천 기간"><button data-pm="w" aria-pressed="true">주별</button><button data-pm="m" aria-pressed="false">월별</button></div><div class="bar"><button class="arrow" id="pprev" aria-label="이전">‹</button><h2 id="pname"></h2><button class="arrow" id="pnext" aria-label="다음">›</button></div><div id="picks"></div><p class="sub" style="margin-top:26px">롤링 스톤 500대 명반, 애플 뮤직 100대 명반, 멜론 한국 대중음악 명반 100을 참고하고, 그 목록에 거의 없는 재즈, 클래식, 전자음악은 장르의 대표작으로 채웠어요. 장르마다 26장이라 반년 동안 겹치지 않아요.</p></section>
-<section id="v-artists" hidden><div class="seg"><a href="#covers">앨범</a><a href="#artists" aria-current=page>가수</a></div><div id="artists"></div></section>
+<section id="v-artists" hidden><div class="seg"><a href="#covers">앨범</a><a href="#artists" aria-current=page>가수</a><a href="#room">방</a></div><div id="artists"></div></section>
+<style>
+body.roomon{overflow:hidden;padding-bottom:0}body.roomon header{background:none}
+#v-room::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(#080706e6,#080706b8 60%,#0000);pointer-events:none}
+#v-room .seg{position:relative;z-index:2;width:max-content}#v-room .seg a{text-shadow:0 1px 8px #000}
+#room{position:fixed;inset:0;overflow:hidden;background:#080706;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-3px}#room:active{cursor:grabbing}
+#world{position:absolute;left:50%;width:0;height:0}#world .wl{position:absolute;left:0;top:0;transform-style:preserve-3d;width:0;height:0;will-change:transform}
+#world .bg{position:absolute}
+#world .gp{position:absolute}
+.ga{position:absolute;width:130px;height:130px;cursor:pointer;box-shadow:0 1px 0 #fff2 inset,0 14px 20px -4px #000c,0 3px 5px #000a}.ga .cv{border-radius:1px}.ga .fr{display:none}
+.gt{position:absolute;left:0;top:-38px;white-space:nowrap;font-size:17px;font-weight:650;color:#cfc6ba;display:flex;gap:8px;align-items:center}.gt i{width:8px;height:8px;border-radius:50%;background:var(--g,#8a8279)}.gt small{font-size:15px;font-weight:500;color:#8f867b}
+.gm{position:absolute;width:200px;height:300px;cursor:pointer;background:#1d1916;border:6px solid #0b0a09;outline:1px solid #3a332d;box-shadow:0 22px 30px -6px #000d,0 4px 8px #000a}.gm img{width:100%;height:100%;object-fit:cover;display:block}
+.gm.nw{display:grid;place-items:center;align-content:center;gap:6px;background:#0000;border:2px dashed #5a5048;outline:0;box-shadow:none;color:#a89e92;font-size:17px;font-weight:600;text-align:center}.gm.nw b{font-size:36px;font-weight:300;line-height:1}
+.pick2{outline:2px solid #e9e1d5!important;outline-offset:4px}
+#rui{position:fixed;z-index:3;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:0 14px;display:grid;gap:10px;justify-items:center;pointer-events:none}#rui>*{pointer-events:auto}
+#rcap{width:min(440px,100%);background:#1b1816f2;border-radius:18px;padding:13px 14px 13px 17px;display:flex;align-items:center;gap:12px}#rcap>span{flex:1;min-width:0}#rcap strong,#rcap .a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rcap strong{font-size:17px}#rcap .a{color:var(--sub);font-size:14px}#rcap .stars{font-size:14px;margin-top:4px}#rcap .btn{min-height:44px;padding:0 16px;flex:none;font-size:15px}
+#rhint{font-size:14px;color:#cfc6ba;text-shadow:0 1px 8px #000,0 0 3px #000;text-align:center;pointer-events:none!important}
+#rbtn{display:flex;gap:6px}#rbtn button{min-width:46px;min-height:44px;border-radius:22px;background:#211e1bf2;color:var(--ink);padding:0 16px;font-size:15px;font-weight:600;white-space:nowrap}
+@media(orientation:landscape) and (max-height:540px){body.roomon header{position:absolute;inset:0 0 auto}body.roomon header h1{visibility:hidden}#v-room .seg{position:absolute;top:2px;left:14px}#v-room::before{height:64px}#rui{bottom:58px;display:flex;justify-content:space-between;align-items:flex-end}#rcap{max-width:380px;order:2;padding:8px 10px 8px 14px}#rcap .stars{display:none}#rhint{order:2}body.roomon nav{padding:0 14px 6px;background:none}body.roomon nav a{line-height:36px}}
+#pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#pgrid button{text-align:left;font-size:13px;line-height:1.35;color:var(--sub)}#pgrid img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#221f1c;margin-bottom:6px}#pgrid p{grid-column:1/-1;text-align:center;color:var(--sub);padding:22px 0}
+</style>
+<section id="v-room" hidden><div id="room" tabindex="0" role="application" aria-label="앨범이 벽에 걸린 방. 좌우 화살표로 돌아보고 위아래 화살표로 걸어요. 같은 앨범을 목록으로 보려면 앨범 탭을 여세요"><div id="world" aria-hidden="true"></div></div><div class="seg"><a href="#covers">앨범</a><a href="#artists">가수</a><a href="#room" aria-current=page>방</a></div>
+<div id="rui"><p id="rhint" hidden>밀어서 둘러보고, 바닥을 누르면 걸어가요</p><div id="rcap" role="status" hidden></div><div id="rbtn"><button id="rl" aria-label="왼쪽 벽 보기">‹</button><button id="rall">전체 보기</button><button id="rp">포스터 걸기</button><button id="rr" aria-label="오른쪽 벽 보기">›</button></div></div></section>
+<dialog id="pform" aria-labelledby="pfh"><div class="in"><div class="bar"><h2 id="pfh" style="font-size:20px">영화 포스터 걸기</h2><button class="arrow" id="pfx" aria-label="닫기">×</button></div><input id="pq" type="search" placeholder="영화 제목" aria-label="영화 제목" enterkeyhint="search"><div id="pgrid" aria-live="polite"></div><label class="btn" style="justify-content:center">내 사진에서 고르기<input type="file" id="pfile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></div></dialog>
 <section id="v-stats" hidden><div class="bar"><button class="arrow" id="yprev" aria-label="이전 해">‹</button><h2 id="yname"></h2><button class="arrow" id="ynext" aria-label="다음 해">›</button></div><div id="stats"></div><div id="backup"><h3>백업</h3><p class="sub">기록은 이 폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라지니 가끔 내보내 두세요.</p><div class="foot"><button class="btn line grow" id="out">내보내기</button><button class="btn line grow" id="in">불러오기</button></div><input type="file" id="infile" accept=".json,application/json" hidden><p class="sub" id="bmsg" role="status"></p></div></section>
 </main>
 
@@ -386,7 +409,7 @@ const arts=async(l,again)=>{const ids=l.filter(p=>!p.art).map(p=>p.cid).filter(c
   asking='';meta('pick',store.pick);if(ids.some(c=>store.pick[c]))again()};
 let pm='w',poff=0,PV=[];
 const pv=p=>{PV.push(vPick(p));return`data-pv="${PV.length-1}"`};
-const TABS=['rack','dig','covers','calendar','picks','artists','stats'],NAMES=['판꽂이','디깅','모음','캘린더','캘린더','모음','통계'];
+const TABS=['rack','dig','covers','calendar','picks','artists','stats','room'],NAMES=['판꽂이','디깅','모음','캘린더','캘린더','모음','통계','모음'];
 let idb,db,assets,canWrite=false,list=[],loaded=false,tab='rack',who=null,sel=null,openId=null,year=new Date().getFullYear(),cur=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let form={id:null,cover:null,art:null,cid:null,aid:null,an:'',ra:'',raw:'',n:0,blob:null,url:null},busy=false;
 
@@ -505,7 +528,7 @@ const hue=(a,t)=>{const k=ckey(a),p=dots.get(k);if(blind.has(k))return'none';if(
 const shade=(r,g,b)=>{const M=Math.max(r,g,b),d=M-Math.min(r,g,b),s=M?d/M:0;
   if(M<46)return'dark';if(s<.12||d<14)return M<78?'dark':M>176?'light':'gray';
   const h=((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360;return h<18||h>=345?'red':h<66?'brown':h<165?'green':h<255?'blue':'purple'};
-const kin=l=>{const m=new Map,add=(k,n,c,a)=>{k=String(k);m.has(k)||m.set(k,{k,n,c,l:[]});m.get(k).l.push(a)};
+const kin=(l,by)=>{const m=new Map,add=(k,n,c,a)=>{k=String(k);m.has(k)||m.set(k,{k,n,c,l:[]});m.get(k).l.push(a)};
   if(by==='artist'){const c={};l.forEach(a=>c[key(a.artist)]=(c[key(a.artist)]||0)+1);l.forEach(a=>{const k=key(a.artist);c[k]>1?add('a'+k,a.artist,'',a):add('one','한 장씩 들은 가수','',a)})}
   else for(const a of l){if(by==='rate'){const r=Math.floor(a.rating||0);add('r'+r,r?r===5?'5점':r+'점대':'별점 없음','',a)}
     else if(by==='color'){const h=hues.get(ckey(a));add(h,HUE[h][0],HUE[h][1],a)}
@@ -526,7 +549,107 @@ const spots=()=>new Map([...$('covers').querySelectorAll('[data-c],.item')].map(
 const flip=f=>{if(calm)return f();const a=spots();f();for(const[id,[e,r]]of spots()){const o=a.get(id)?.[1];if(!o||!r.width||(r.top>innerHeight||r.bottom<0)&&(o.top>innerHeight||o.bottom<0))continue;
   e.animate([{transform:`translate(${o.left-r.left}px,${o.top-r.top}px) scale(${o.width/r.width})`,zIndex:2},{transform:'none',zIndex:2}],{duration:430,easing:'cubic-bezier(.2,.8,.25,1)'})}
   $('covers').querySelectorAll('.gl,.item strong,.item small').forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],430))};
+/* 방: 1인칭으로 서서 벽에 걸린 앨범과 포스터를 본다 */
+const rm=$('room'),okPo=u=>/^https:\/\/upload\.wikimedia\.org\/[^\s"'<>]+$/.test(u||'')?u:'';
+const cleanP=x=>{const o=x&&{id:String(x.id||uid()).slice(0,40),title:String(x.title??'').slice(0,200),art:okPo(x.art),cover:okId(x.cover)?x.cover:null};return o&&(o.art||o.cover)?o:null};
+const ROOM={F:1000,D:1200,H:900,p:380,ov:900},cam={x:0,y:0,z:0,a:0,t:0},aim={x:0,y:0,z:0,a:0,t:0},RAD=Math.PI/180,clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+let hung=new Map,near=null,rraf=0,rlast=0,rv=0,rph=0,rsig='',rset=false;
+// 벽 0 앞, 1 오른쪽, 2 뒤, 3 왼쪽. 벽 위의 점에서 d만큼 떨어져 선 자리
+const spot=(w,u,v,d)=>{const{F,D}=ROOM,M=70,mx=F/2-M,mz=D/2-M,[x,z]=[[u,-D/2+d],[F/2-d,u],[-u,D/2-d],[-F/2+d,-u]][w];return{x:clampN(x,-mx,mx),y:v,z:clampN(z,-mz,mz),a:w*90,t:0}};
+const walk=o=>{const k=((o.a-cam.a)%360+540)%360-180;Object.assign(aim,o,{a:cam.a+k});rlast=0;rraf||=requestAnimationFrame(tread)};
+const look=bob=>{const{p}=ROOM;const c=`perspective(${p}px) translateZ(${p}px) rotateX(${cam.t}deg) rotateY(${cam.a}deg) translate3d(${-cam.x}px,${-cam.y-(bob||0)}px,${-cam.z}px) `;for(const e of $('world').children)e.style.transform=c+e.dataset.m};
+const tread=now=>{rraf=0;if(tab!=='room')return;const k=rlast?Math.min(3,(now-rlast)/16.7):1;rlast=now;if(calm){Object.assign(cam,aim);return look()}
+  const dx=aim.x-cam.x,dy=aim.y-cam.y,dz=aim.z-cam.z,L=Math.hypot(dx,dy,dz),da=aim.a-cam.a,dt=aim.t-cam.t;
+  rv=Math.min(L*.085,rv+1.3*k,24);const m=L>.4?Math.min(1,rv*k/L):1;cam.x+=dx*m;cam.y+=dy*m;cam.z+=dz*m;const e=1-Math.pow(.9,k);
+  cam.a+=clampN(da*e,-3.4*k,3.4*k);cam.t+=dt*e;rph+=rv*k*.016;look(Math.sin(rph)*Math.min(4,rv*.28));
+  if(L>.4||Math.abs(da)>.05||Math.abs(dt)>.05)rraf=requestAnimationFrame(tread);else{Object.assign(cam,aim);rv=0;look()}};
+const wall=i=>{i=((i%4)+4)%4;forget();const g=ROOM.see[i];walk(spot(i,g?.u||0,-24,Math.min(g?.d||ROOM.ov,1e4)))};
+const forget=()=>{near=null;$('rcap').hidden=true;$('world').querySelectorAll('.pick2').forEach(e=>e.classList.remove('pick2'))};
+const reach=h=>{const o=hung.get(h);if(!o)return;if(o.nw)return openP();$('rhint').hidden=true;
+  if(near===h&&o.a)return detail(o.a.id);forget();near=h;$('world').querySelector(`[data-h="${CSS.escape(h)}"]`)?.classList.add('pick2');
+  const w=innerWidth,H=innerHeight,{p}=ROOM;walk(spot(o.w,o.u,o.v,p*(o.a?130/Math.min(w*.56,H*.4):Math.max(200/(w*.62),300/(H*.44)))));
+  const a=o.a,c=$('rcap');c.innerHTML=a?`<span><strong>${esc(a.title)}</strong><span class="a">${esc(a.artist)}</span>${a.rating?stars(a.rating):''}</span><button class="btn" data-open="${esc(a.id)}">자세히</button>`:`<span><strong>${esc(o.m.title||'포스터')}</strong><span class="a">영화 포스터</span></span><button class="btn line" style="background:#2b2724" data-off="${esc(o.m.id)}">떼어내기</button>`;c.hidden=false};
+// 벽마다 따로 카메라를 걸어 서로 자르지 않게 한다. 카메라 옆을 지나는 큰 면은 브라우저가 통째로 지워 버려서, 벽과 바닥을 조각내 붙인다
+const slab=(w,h,q,nx,ny,bg)=>{w/=q;h/=q;const a=w/nx,b=h/ny;let o='';for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)o+=`<div class="bg" style="width:${a+.3}px;height:${b+.3}px;left:${i*a-w/2}px;top:${j*b-h/2}px;transform-origin:${w/2-i*a}px ${h/2-j*b}px;transform:scale(${q});background:${bg};background-size:${w}px ${h}px;background-position:${-i*a}px ${-j*b}px"></div>`;return o};
+const hang=()=>{
+  const vw=innerWidth,vh=innerHeight,tall=vh>vw,p=tall?vw*.98:Math.max(vh*1.15,vw*.55),l=[...list].sort(byDate),T=130,G=24,U=T+G,GG=74,n=l.length;
+  let how=by;if(by==='color'&&l.some(a=>!hues.has(ckey(a)))){how='genre';Promise.all(l.map(async a=>{if(!hues.has(ckey(a)))hues.set(ckey(a),hue(a,await tone(a)))})).then(()=>{if(tab==='room')draw.room()})}
+  const rows=tall?clampN(Math.round(Math.sqrt(n*1.3)),2,6):clampN(Math.round(Math.sqrt(n*.5)),2,4),gs=kin(l,how),ps=store.posters,pr=ps.length>5?2:1,pc=Math.ceil((ps.length+1)/pr),pw=pc*260-60,ch=Math.max(rows*U,pr*360-60),H=ch+290;
+  let F=0,D=0,W=null,see;
+  const tot=gs.reduce((a,g)=>a+Math.ceil(g.l.length/rows)*U-G+GG,0);
+  const far=w=>Math.max(w*p/(vw-28),(ch+60)*p/(vh-(tall?300:165)));
+  for(let k=0,b=clampN(tot+90,620,tall?1150:1700);k<14&&!W;k++,b*=1.16){F=b;D=Math.max(far(F-60)+90,pw+200,900);
+    const lim=[F-100,D-160,F-100],ws=[[],[],[]];let w=0,x=0,ok=true;
+    out:for(const g of gs){let q=g.l,first=true;while(q.length){const c=Math.ceil(q.length/rows),room=Math.floor((lim[w]-x+G)/U);
+        // 한 벽에 통째로 들어가면 옮기고, 너무 큰 무리만 나눠 건다
+        if(c>room&&(room<2||c<=Math.floor((lim[Math.min(w+1,2)]+G)/U))){if(++w>2){ok=false;break out}x=0;continue}
+        const t=Math.min(c,room),cut=q.slice(0,t*rows);q=q.slice(t*rows);ws[w].push({g,l:cut,c:t,x,first});first=false;x+=t*U-G+GG}}
+    if(ok)W=ws}
+  W||=[[],[],[]];hung=new Map;see=[];
+  const html=[0,1,2,3].map(w=>{const wd=w%2?D:F;let h='',lights=[];
+    if(w<3){const bl=W[w],tw=bl.length?bl.at(-1).x+bl.at(-1).c*U-G:0;see[w]={u:0,d:tw?Math.min(far(Math.max(tw,360)),(w%2?F:D)-80):0};
+      for(const b of bl){const r=Math.ceil(b.l.length/b.c),bw=b.c*U-G,bh=r*U-G,x0=b.x-tw/2,y0=-bh/2-24;lights.push([x0+bw/2,bw]);
+        h+=`<div class="gp" style="left:${x0}px;top:${y0}px;width:${bw}px;height:${bh}px;transform:translateZ(12px)"><span class="gt"${b.g.c?` style="--g:${b.g.c}"`:''}>${b.g.c?'<i></i>':''}${esc(b.g.n)}<small>${b.g.l.length}</small></span>${b.l.map((a,i)=>{const x=i%b.c*U,y=Math.floor(i/b.c)*U;hung.set('a'+a.id,{w,u:x0+x+T/2,v:y0+y+T/2,a});return`<div class="ga" data-h="a${esc(a.id)}" style="left:${x}px;top:${y}px">${cover(a)}</div>`}).join('')}</div>`}}
+    else{const all=[...ps,null],bh=pr*360-60,x0=-pw/2,y0=-bh/2-24;see[3]={u:0,d:Math.min(far(Math.min(pw+40,900)),F-80)};lights.push([0,pw]);
+      h=`<div class="gp" style="left:${x0}px;top:${y0}px;width:${pw}px;height:${bh}px;transform:translateZ(14px)">${all.map((m,i)=>{const x=i%pc*260,y=Math.floor(i/pc)*360,k=m?'m'+m.id:'new';hung.set(k,{w,u:x0+x+100,v:y0+y+150,m,nw:!m});return m?`<div class="gm" data-h="${esc(k)}" style="left:${x}px;top:${y}px"><img src="${esc(urls[m.cover]||m.art)}" alt="" draggable="false" onerror="this.remove()"></div>`:`<div class="gm nw" data-h="new" style="left:${x}px;top:${y}px"><b>+</b>포스터 걸기</div>`}).join('')}</div>`}
+    const q=4,lg=lights.map(([x,bw])=>`radial-gradient(${(bw*.62+120)/q}px ${H*.62/q}px at calc(50% + ${x/q}px) 34%,#ffe6c84a,#ffe6c81a 58%,#0000)`);
+    return`<div class="wl" data-m="rotateY(${-w*90}deg) translateZ(${-(w%2?F:D)/2}px)">${slab(wd,H,q,6,1,[`linear-gradient(#0000 calc(100% - ${26/q}px),#0a0908 0)`,'linear-gradient(90deg,#0009,#0000 12% 88%,#0009)','linear-gradient(#0008,#0000 22% 78%,#0006)',...lg].join(',')+',#2a2521')}${h}</div>`}).join('');
+  const q=2;$('world').innerHTML=html+`<div class="wl" data-m="translateY(${H/2}px) rotateX(90deg)">${slab(F,D,q,4,6,`linear-gradient(#0008,#0000 5% 95%,#0008),linear-gradient(90deg,#0008,#0000 5% 95%,#0008),radial-gradient(75% 65% at 50% 50%,#0005,#ffdcb014),repeating-linear-gradient(90deg,#0006 0 1px,#0000 1px ${46/q}px),repeating-linear-gradient(90deg,#3b2d23 0 ${46/q}px,#33261d 0 ${92/q}px,#403126 0 ${138/q}px)`)}</div><div class="wl" data-m="translateY(${-H/2}px) rotateX(-90deg)">${slab(F,D,q,4,6,`linear-gradient(90deg,#0000 calc(50% - 5px),#cdbfae 0 calc(50% - 4px),#0000 0 calc(50% + 4px),#cdbfae 0 calc(50% + 5px),#0000 0),radial-gradient(60% 60% at 50% 50%,#231f1c,#131110)`)}</div>`;
+  Object.assign(ROOM,{F,D,H,p,see,ov:far(F-60)});const oy=tall?'43%':'46%';$('world').style.top=oy;
+  if(near&&hung.has(near))$('world').querySelector(`[data-h="${CSS.escape(near)}"]`)?.classList.add('pick2');else if(near)forget();look()};
+const rpts=new Map;let rd=null;
+rm.onpointerdown=e=>{if(e.button)return;try{rm.setPointerCapture(e.pointerId)}catch{}rpts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(rpts.size===2){const[a,b]=[...rpts.values()];rd={pin:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:aim.x,z:aim.z};return}
+  if(rpts.size===1)rd={x0:e.clientX,y0:e.clientY,lx:e.clientX,ly:e.clientY,go:false,v:0,t:e.timeStamp}};
+rm.onpointermove=e=>{if(!rpts.has(e.pointerId)||!rd)return;rpts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(rd.pin){if(rpts.size<2)return;const[a,b]=[...rpts.values()],d=Math.log(Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))/rd.pin)*700,mx=ROOM.F/2-70,mz=ROOM.D/2-70;aim.x=clampN(rd.x+Math.sin(cam.a*RAD)*d,-mx,mx);aim.z=clampN(rd.z-Math.cos(cam.a*RAD)*d,-mz,mz);rraf||=requestAnimationFrame(tread);return}
+  if(!rd.go&&Math.hypot(e.clientX-rd.x0,e.clientY-rd.y0)<8)return;if(!rd.go){rd.go=true;rd.lx=e.clientX;rd.ly=e.clientY;$('rhint').hidden=true}
+  const dx=e.clientX-rd.lx,dy=e.clientY-rd.ly,k=1/ROOM.p/RAD;rd.v=.6*rd.v+.4*dx/Math.max(1,e.timeStamp-rd.t);rd.t=e.timeStamp;rd.lx=e.clientX;rd.ly=e.clientY;
+  cam.a-=dx*k;cam.t=clampN(cam.t+dy*k,-32,32);aim.a=cam.a;aim.t=cam.t;if(!rraf)look()};
+rm.onpointerup=e=>{rpts.delete(e.pointerId);const d=rd;if(!d)return;if(d.pin){if(rpts.size)return;rd=null;return}rd=null;
+  if(d.go){if(e.timeStamp-d.t<70){aim.a=cam.a-clampN(d.v*150/ROOM.p/RAD,-50,50);rraf||=requestAnimationFrame(tread)}return}
+  const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest('#world')),h=el?.closest('[data-h]');if(h)return reach(h.dataset.h);
+  // 누른 방향으로 선을 그어 바닥이나 벽의 자리를 찾는다
+  const b=rm.getBoundingClientRect(),{F,D,H,p}=ROOM,X=(e.clientX-b.left-b.width/2)/p,Y=(e.clientY-b.top-b.height*(b.height>b.width?.43:.46))/p,t=cam.t*RAD,a=cam.a*RAD,y=Y*Math.cos(t)-Math.sin(t),z1=-Y*Math.sin(t)-Math.cos(t),x=X*Math.cos(a)-z1*Math.sin(a),z=X*Math.sin(a)+z1*Math.cos(a);
+  const c=[y>0?[(H/2-cam.y)/y,'f']:0,x>0?[(F/2-cam.x)/x,1]:0,x<0?[(-F/2-cam.x)/x,3]:0,z<0?[(-D/2-cam.z)/z,0]:0,z>0?[(D/2-cam.z)/z,2]:0].filter(Boolean).sort((m,n)=>m[0]-n[0])[0];if(!c)return;
+  const q=c[0],px=cam.x+x*q,pz=cam.z+z*q;forget();$('rhint').hidden=true;
+  if(c[1]==='f')walk({x:clampN(px,-F/2+70,F/2-70),y:-24,z:clampN(pz,-D/2+70,D/2-70),a:cam.a,t:0});
+  else{const u=[px,pz,-px,-pz][c[1]];walk(spot(c[1],u,-24,Math.min(620,(c[1]%2?F:D)*.6)))}};
+rm.onpointercancel=e=>{rpts.delete(e.pointerId);if(!rpts.size)rd=null};
+rm.onkeydown=e=>{const k=e.key,f=k==='ArrowUp'?1:k==='ArrowDown'?-1:0;if(f){const a=aim.a*RAD;walk({...aim,x:clampN(aim.x+Math.sin(a)*140*f,-ROOM.F/2+70,ROOM.F/2-70),z:clampN(aim.z-Math.cos(a)*140*f,-ROOM.D/2+70,ROOM.D/2-70)})}else if(k==='ArrowLeft'||k==='ArrowRight'){aim.a+=k==='ArrowLeft'?-30:30;rlast=0;rraf||=requestAnimationFrame(tread)}else return;e.preventDefault()};
+rm.addEventListener('wheel',e=>{e.preventDefault();rm.onkeydown({key:e.deltaY<0?'ArrowUp':'ArrowDown',preventDefault(){}})},{passive:false});
+const side=()=>Math.round(aim.a/90);
+$('rl').onclick=()=>wall(side()-1);$('rr').onclick=()=>wall(side()+1);$('rall').onclick=()=>wall(0);
+$('rcap').addEventListener('click',async e=>{const b=e.target.closest('[data-off]');if(!b)return;if(b.textContent!=='정말 뗄까요?'){b.textContent='정말 뗄까요?';return}
+  const m=store.posters.find(x=>x.id===b.dataset.off);store.posters=store.posters.filter(x=>x!==m);await meta('posters',store.posters);if(m?.cover)assets?.delete(m.cover).catch(()=>{});forget();rsig='';draw.room();wall(3)});
+addEventListener('resize',()=>{if(tab==='room'){rsig='';draw.room();near?reach2():wall(side())}});
+const reach2=()=>{const h=near;near=null;reach(h)};
+/* 포스터: 위키백과에서 찾거나 내 사진에서 고른다 */
+const wq=async(lang,p)=>{const c=new AbortController,h=setTimeout(()=>c.abort(),9000);try{return Object.values((await(await fetch(`https://${lang}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',origin:'*',...p}),{signal:c.signal})).json()).query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0))}finally{clearTimeout(h)}};
+const PI={piprop:'thumbnail',pithumbsize:500,pilicense:'any',pilimit:20},plain=t=>t.replace(/\s*\((?:[^)]*(?:영화|film)[^)]*)\)$/i,'');
+const films=async q=>{const ok=x=>x.thumbnail&&x.thumbnail.height>x.thumbnail.width*1.2&&okPo(x.thumbnail.source),out=[],add=(t,x)=>{const u=okPo(x.thumbnail.source);if(!out.some(o=>o.art===u))out.push({title:plain(t),art:u})};
+  const S={generator:'search',gsrlimit:10,gsrnamespace:0};
+  if(/[가-힣]/.test(q)){const k=await wq('ko',{...S,gsrsearch:q+' 영화',prop:'langlinks|pageimages',lllang:'en',lllimit:20,...PI}),m=new Map(k.filter(x=>x.langlinks).map(x=>[x.langlinks[0]['*'],x.title]));
+    const en=m.size?await wq('en',{titles:[...m.keys()].join('|'),prop:'pageimages',...PI}):[],by=new Map(en.map(x=>[x.title,x]));
+    for(const x of k){const e=by.get(x.langlinks?.[0]?.['*']);if(e&&ok(e))add(x.title,e);else if(ok(x))add(x.title,x)}}
+  else for(const x of await wq('en',{...S,gsrsearch:q+' film',prop:'pageimages',...PI}))if(ok(x))add(x.title,x);
+  return out};
+let pn=0,pt=0,PH=[];
+const openP=()=>{if(!canWrite)return;$('pq').value='';$('pgrid').innerHTML='';$('pform').showModal()};
+const findP=async()=>{const q=$('pq').value.trim(),n=++pn;if(!q){$('pgrid').innerHTML='';return}$('pgrid').innerHTML='<p>포스터를 찾고 있어요</p>';let l=null;try{l=await films(q)}catch{}if(n!==pn)return;
+  PH=l||[];$('pgrid').innerHTML=PH.length?PH.map((x,i)=>`<button data-ph="${i}"><img src="${esc(x.art)}" alt="" onerror="this.parentNode.remove()">${esc(x.title)}</button>`).join(''):`<p>${l?'포스터를 못 찾았어요. 영어 제목으로 찾거나 내 사진에서 골라 주세요.':'지금은 찾을 수 없어요. 잠시 뒤 다시 해 주세요.'}</p>`};
+const addP=async m=>{store.posters=[...store.posters,m];await meta('posters',store.posters);$('pform').close();rsig='';draw.room();near=null;reach('m'+m.id)};
+$('pq').oninput=()=>{clearTimeout(pt);pt=setTimeout(findP,500)};$('pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(pt);findP()}};
+$('pgrid').onclick=e=>{const b=e.target.closest('[data-ph]');if(b)addP({id:uid(),...PH[+b.dataset.ph],cover:null})};
+$('pfx').onclick=()=>$('pform').close();$('rp').onclick=()=>openP();$('pform').addEventListener('click',e=>{if(e.target===$('pform'))$('pform').close()});
+$('pfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!assets)return;const u=URL.createObjectURL(f);
+  try{const im=new Image;im.src=u;await im.decode();const k=Math.min(1,800/im.naturalWidth,1200/im.naturalHeight),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(!b)throw 0;const id=(await assets.upload(b)).id;await addP({id:uid(),title:$('pq').value.trim(),art:'',cover:id})}
+  catch{$('pgrid').innerHTML='<p>이 이미지는 걸 수 없어요. JPG나 PNG로 골라 주세요.</p>'}finally{URL.revokeObjectURL(u)}};
 const draw={
+room(){
+  const sig=JSON.stringify([list,store.posters,by,hues.size,innerWidth,innerHeight]);if(sig!==rsig){rsig=sig;hang()}
+  if(!loaded)return;if(!rset){rset=true;$('rhint').hidden=false;const s=spot(0,0,-24,ROOM.see[0].d||ROOM.ov);Object.assign(cam,s,calm?{}:{z:ROOM.D/2-70,a:-34});walk(s)}else look()},
 rack(){
   const keep=nowA?.id,was=nowA?.blank,b=[],d=new Date;
   if(loaded&&canWrite)for(let i=6;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),k=iso(x.getFullYear(),x.getMonth(),x.getDate()),w=x.getDay();if(!list.some(a=>a.date===k&&fam(a.genre)===w))b.push({blank:1,id:'b'+k,date:k,w,title:'',artist:''})}
@@ -540,7 +663,7 @@ covers(){
   $('gby').hidden=!!q||!list.length;$('gby').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===by));
   if(!l.length||q){box.innerHTML=l.length?`<div class="grid">${l.map(item).join('')}</div>`:`<p class="none">${!loaded?'불러오는 중이에요':list.length?'검색 결과가 없어요':'기록한 앨범이 비슷한 것끼리 여기에 모여요'}</p>`;return}
   if(by==='color'){const w=l.filter(a=>!hues.has(ckey(a)));if(w.length){Promise.all(w.map(async a=>hues.set(ckey(a),hue(a,await tone(a))))).then(()=>{if(tab==='covers'&&by==='color')flip(()=>draw.covers())});if(!box.firstElementChild)box.innerHTML='<p class="none">커버 색을 읽고 있어요</p>';return}}
-  const gs=kin(l),wd=box.clientWidth||350;if(!gs.some(g=>g.k===gopen))gopen=null;
+  const gs=kin(l,by),wd=box.clientWidth||350;if(!gs.some(g=>g.k===gopen))gopen=null;
   box.innerHTML=`<div class="hud">${gs.map(g=>{const nm=`<span class="gl">${g.c?`<i style="--g:${g.c}"></i>`:''}<span>${esc(g.n)}</span> <small>${g.l.length}</small></span>`;
     if(g.k===gopen)return`<div class="op"><button data-huddle="${esc(g.k)}" aria-expanded="true">${nm}<span class="sub">접기</span></button><div class="grid">${g.l.map(item).join('')}</div></div>`;
     const h=huddle(g.l,wd);return`<button class="cl" data-huddle="${esc(g.k)}" aria-expanded="false" aria-label="${esc(g.n)} 앨범 ${g.l.length}장 펼치기"><span class="hp" style="width:${h.w}px;height:${h.h}px">${h.t.map(([a,x,y,z,t])=>`<span class="mc" data-c="${esc(a.id)}" style="left:${x}px;top:${y}px;width:${z}px"><span style="display:block;transform:rotate(${t}deg)">${cover(a)}</span></span>`).join('')}</span>${nm}</button>`}).join('')}</div>`},
@@ -589,9 +712,9 @@ stats(){
 };
 const render=()=>{draw[tab]();$('add').hidden=loaded&&!canWrite;
   $('alist').innerHTML=groups(list).map(g=>`<option value="${esc(g.name)}">`).join('')};
-const route=()=>{const h=location.hash.slice(1);tab=TABS.includes(h)?h:'rack';document.body.classList.toggle('rackon',tab==='rack');
+const route=()=>{const h=location.hash.slice(1);tab=TABS.includes(h)?h:'rack';document.body.classList.toggle('rackon',tab==='rack');document.body.classList.toggle('roomon',tab==='room');
   TABS.forEach(t=>{$('v-'+t).hidden=t!==tab});$('head').textContent=NAMES[TABS.indexOf(tab)];
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(tab==='artists'?'covers':tab==='picks'?'calendar':tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tab!=='dig')hush();scrollTo(0,0);draw[tab]()};
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(tab==='artists'||tab==='room'?'covers':tab==='picks'?'calendar':tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tab!=='dig')hush();scrollTo(0,0);draw[tab]()};
 const go=t=>{if(location.hash==='#'+t)route();else location.hash=t};
 
 /* 기록 창 */
@@ -761,7 +884,7 @@ try{history.scrollRestoration='manual'}catch{}
 addEventListener('hashchange',()=>scrollTo(0,history.state?.y||0));
 
 /* 디깅 */
-const store={notes:new Map,trails:[],alias:{},pick:{},han:{}},R=new Map;
+const store={notes:new Map,trails:[],alias:{},pick:{},han:{},posters:[]},R=new Map;
 const gn=id=>{const n=store.notes.get(id),t=!n&&R.get(id);if(n||!t)return n;const k=nz(t.title)+nz(t.artist);for(const x of store.notes.values())if(nz(x.title)+nz(x.artist)===k)return x};
 const okPv=u=>/^https:\/\/[\w-]+(\.[\w-]+)*\.(apple\.com|mzstatic\.com|dzcdn\.net)\/[^\s"'<>]+$/.test(u||'')?u:'';
 const strip=s=>String(s||'').replace(/ - (EP|Single)$/i,'');
@@ -1095,7 +1218,7 @@ const ref=id=>({id,set:async v=>{await put('albums','readwrite',s=>s.put({...v,i
 const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 $('out').onclick=async()=>{try{
   const cv=[];for(const c of await wait(idb.transaction('covers').objectStore('covers').getAll()))cv.push({id:c.id,data:await b64(c.blob)});
-  const u=URL.createObjectURL(new Blob([JSON.stringify({app:'pankkoji',v:2,albums:list,covers:cv,tracks:[...store.notes.values()],alias:store.alias})],{type:'application/json'})),a=document.createElement('a');
+  const u=URL.createObjectURL(new Blob([JSON.stringify({app:'pankkoji',v:2,albums:list,covers:cv,tracks:[...store.notes.values()],alias:store.alias,posters:store.posters})],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download=`pankkoji-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);$('bmsg').textContent=`앨범 ${list.length}장과 곡평 ${[...store.notes.values()].filter(rated).length}개를 파일로 내보냈어요.`}catch{$('bmsg').textContent='내보내지 못했어요. 다시 눌러 주세요.'}};
 $('in').onclick=()=>$('infile').click();
 $('infile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{
@@ -1104,7 +1227,7 @@ $('infile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
   const al=d.albums.map(clean).filter(a=>a.title);
   await put('covers','readwrite',s=>cv.forEach(c=>s.put(c)));await put('albums','readwrite',s=>al.forEach(a=>s.put(a)));
   const tn=(Array.isArray(d.tracks)?d.tracks:[]).filter(x=>x&&x.id).map(cleanNote);await put('tracks','readwrite',s=>tn.forEach(x=>s.put(x)));
-  for(const[k,v]of Object.entries(d.alias||{}))if(dig0(k))store.alias[k]=String(v).slice(0,200);await meta('alias',store.alias);await loadNotes();
+  for(const[k,v]of Object.entries(d.alias||{}))if(dig0(k))store.alias[k]=String(v).slice(0,200);await meta('alias',store.alias);if(Array.isArray(d.posters)){const m=new Map(store.posters.map(x=>[x.id,x]));d.posters.map(cleanP).filter(Boolean).forEach(x=>m.set(x.id,x));store.posters=[...m.values()];await meta('posters',store.posters)}await loadNotes();
   await load();$('bmsg').textContent=`앨범 ${al.length}장과 곡평 ${tn.filter(rated).length}개를 불러왔어요.`}catch{$('bmsg').textContent='판꽂이 백업 파일이 아니에요.'}};
 
 route();render();

@@ -53,21 +53,25 @@ header h1{font-size:22px}
 <style>
 #v-rack{position:relative}
 #v-rack::before{content:"";position:absolute;inset:-70px 0 0;background:radial-gradient(60% 46% at 50% 42%,rgba(var(--glow),.42),transparent);pointer-events:none}
-#stage{position:relative;height:clamp(290px,47svh,500px);perspective:1000px;perspective-origin:50% 46%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:clamp(290px,47svh,500px);perspective:720px;perspective-origin:50% 30%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #stage:active{cursor:grabbing}
 #stage:focus-visible{outline-offset:-3px}
-#rail{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.sl{position:absolute;transform-style:preserve-3d;will-change:transform}
+#rail{position:absolute;left:50%;top:45%;transform-style:preserve-3d;transform:rotateX(-9deg)}
+#stage{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
+#stage::before{content:"";position:absolute;inset:58% -10% 0;background:radial-gradient(60% 70% at 50% 40%,rgba(var(--glow),.5),transparent 75%);pointer-events:none}
+.sl{position:absolute;transform-style:preserve-3d;will-change:transform;--t:11px}
+.sl.nr .cv{-webkit-box-reflect:below 1px linear-gradient(transparent 62%,#ffffff40)}
+.sl s{position:absolute;left:0;right:0;top:0;height:var(--t);transform-origin:50% 0;transform:rotateX(-90deg);background:color-mix(in srgb,var(--g,#d8d0c4) 78%,#fff);text-decoration:none}
 .sl .cv{border-radius:1px;pointer-events:none}
-.sl::before,.sl::after{content:"";position:absolute;top:0;bottom:0;width:5px;background:var(--g,#cfc7bb)}
+.sl::before,.sl::after{content:"";position:absolute;top:0;bottom:0;width:var(--t);background:linear-gradient(90deg,#0006,#0000 25% 70%,#0005),var(--g,#cfc7bb)}
 .fr{position:absolute;inset:0;box-shadow:inset 0 0 0 max(2px,2.2cqw) var(--g);border-radius:inherit;pointer-events:none}
 .cv.bl{background:#141210;color:var(--g);display:grid;align-content:center;justify-items:center;text-align:center;gap:1cqw;box-shadow:inset 0 0 0 max(2px,1.2cqw) var(--g)}
 .cv.bl i{font:300 26cqw/1 sans-serif;font-style:normal}.cv.bl b{font-size:9.5cqw;letter-spacing:-.03em}.cv.bl span{font-size:7cqw;color:var(--sub)}
 .wd{color:var(--sub);font-size:13px}
 .sl::before{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
 .sl::after{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
-.sl u{position:absolute;inset:0;background:#0b0a09;pointer-events:none}
-.sl.gh::before,.sl.gh::after{background:#6a6057}
+.sl u{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0a09 var(--a,0%),#0b0a0900)}.sl.lf u{background:linear-gradient(270deg,#0b0a09,#0b0a0926)}.sl.rt u{background:linear-gradient(90deg,#0b0a09,#0b0a0926)}.sl.md u{background:linear-gradient(115deg,#ffffff24,#fff0 38%)}
+.sl.gh{--g:#6a6057}.sl.gh s{background:#8a7f74}
 .sl.gh .cv{background:linear-gradient(#3a342f,#26221f);box-shadow:inset 0 0 0 1px #4d453e}
 #now{position:relative;display:block;width:100%;max-width:520px;margin:4px auto 0;padding:0 20px;text-align:center}
 #now h2{font-size:26px}#now .a{color:var(--sub);margin-top:3px}#now .stars{font-size:19px;margin:12px 0 8px}
@@ -380,17 +384,22 @@ let PVB=null;
 let recs=[],els=new Map,pos=0,goal=0,raf=0,S=240,nowA,first=true,drag=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,REACH=13;
 const loop=()=>recs.length>=2*REACH+2,mod=(x,n)=>((x%n)+n)%n;
+let tilt=0,lp=0;
 const place=()=>{
+  const dv=pos-lp;lp=pos;tilt=calm||Math.abs(dv)>3?0:Math.max(-26,Math.min(26,tilt*.78+dv*46));if(Math.abs(tilt)<.05)tilt=0;
   const n=recs.length,seen=new Set,c=Math.round(pos);
   for(let i=c-REACH;i<=c+REACH;i++){
     const a=loop()?recs[mod(i,n)]:recs[i],id=a?a.id:'g'+i,d=i-pos,m=Math.abs(d),s=Math.sign(d),e1=Math.min(m,1);
     seen.add(id);let el=els.get(id);
     const sig=!a?'g':a.blank?a.id:a.title+a.artist+a.cover+a.art+a.genre;
     if(!el){el=document.createElement('div');els.set(id,el);$('rail').append(el)}
-    if(el.sig!==sig){el.sig=sig;el.className='sl'+(a?'':' gh');const f=a?a.blank?a.w:fam(a.genre):-1;f<0?el.style.removeProperty('--g'):el.style.setProperty('--g',gc(f));el.innerHTML=(a?.blank?`<span class="cv bl"><i>+</i><b>${esc(PLAN[a.w][0])}</b><span>${esc(when(a.date))}</span></span>`:a?cover(a):'<span class="cv"></span>')+'<u></u>'}
+    if(el.sig!==sig){el.sig=sig;el.className='sl'+(a?'':' gh');const f=a?a.blank?a.w:fam(a.genre):-1;f<0?el.style.removeProperty('--g'):el.style.setProperty('--g',gc(f));el.innerHTML=(a?.blank?`<span class="cv bl"><i>+</i><b>${esc(PLAN[a.w][0])}</b><span>${esc(when(a.date))}</span></span>`:a?cover(a):'<span class="cv"></span>')+'<s></s><u></u>'}
     el.i=i;el.style.width=S+'px';el.style.left=el.style.top=-S/2+'px';
-    el.style.transform=`translate3d(${s*(e1*S*.64+Math.max(m-1,0)*S*.125)}px,0,${(1-e1)*40-e1*S*.42}px) rotateY(${-s*e1*77}deg)`;
-    el.lastChild.style.opacity=Math.min(.8,Math.max(0,m-.4)*.07)}
+    // 옆으로 갈수록 더 돌아서고 멀어진다. 넘기는 동안에는 움직이는 쪽으로 기운다
+    const f=Math.max(m-1,0),ang=-s*(e1*58+Math.min(f,7)*3.5)-tilt*(1-e1*.55),x=s*(e1*S*.6+S*.62*(1-Math.exp(-f*.27))),z=(1-e1)*S*.24-e1*S*.3-f*S*.105;
+    el.style.transform=`translate3d(${x}px,${-(1-e1)*S*.02}px,${z}px) rotateY(${ang}deg) rotateZ(${tilt*.05*(1-e1)}deg)`;
+    el.classList.toggle('lf',d<=-.5);el.classList.toggle('rt',d>=.5);el.classList.toggle('md',m<.5);el.classList.toggle('nr',m<5.5);
+    el.lastChild.style.opacity=m<.5?1-m*2:Math.min(.9,.34+f*.075)*Math.min(1,(m-.5)*2)}
   for(const[id,el]of els)if(!seen.has(id)){el.remove();els.delete(id)}
   const a=n?recs[loop()?mod(c,n):Math.max(0,Math.min(n-1,c))]:null;
   if(a!==nowA||!n){nowA=a;info();glow(a)}};
@@ -400,10 +409,10 @@ const info=()=>{const a=nowA;
   if(a?.blank){const p=pick(a.date);PVB=vPick(p);$('now').innerHTML=`<h2>${esc(when(a.date))} 자리가 비어 있어요</h2><p class="a">${'일월화수목금토'[a.w]}요일, ${esc(PLAN[a.w][0])} 듣는 날</p><button class="btn" data-fill="${esc(a.date)}" style="background:${PLAN[a.w][2]}">여기에 앨범 꽂기</button><br><button class="link" data-rackpick style="margin-top:8px">추천: ${esc(p.title)}, ${esc(p.artist)}</button>`;return}
   $('now').innerHTML=a?`<button data-open="${esc(a.id)}"><h2>${esc(a.title)}</h2><p class="a">${esc(a.artist)}</p><div class="rv2">${stars(a.rating)}${a.review?`<p>“${esc(a.review)}”</p>`:''}</div><p class="sub">${esc(nice(a.date))}${a.review&&wrote(a)?', 평은 '+esc(wrote(a))+'에 씀':''}</p></button>`
   :loaded?`<h2>아직 꽂힌 음반이 없어요</h2><p class="a">오늘 들은 앨범부터 한 장 꽂아보세요</p>${canWrite?'<button class="btn" data-add>앨범 기록하기</button>':''}`:'<p class="sub">불러오는 중이에요</p>'};
-const step=()=>{raf=0;const d=goal-pos;if(Math.abs(d)<.002||calm)pos=goal;else pos+=d*.14;place();if(pos!==goal)raf=requestAnimationFrame(step)};
+const step=()=>{raf=0;const d=goal-pos;if(Math.abs(d)<.002||calm)pos=goal;else pos+=d*.14;place();if(pos!==goal||tilt)raf=requestAnimationFrame(step)};
 const to=g=>{goal=loop()?g:Math.max(0,Math.min(Math.max(0,recs.length-1),g));raf||=requestAnimationFrame(step)};
 const st=$('stage');
-const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(w){S=Math.min(w*.52,h*.74,340);place()}};
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(w){S=Math.min(w*.48,h*.66,330);place()}};
 st.onpointerdown=e=>{if(e.button)return;drag={x:e.clientX,p:pos,t:e.timeStamp,lx:e.clientX,v:0,go:false};cancelAnimationFrame(raf);raf=0};
 addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.go&&Math.abs(dx)<7)return;
   if(!drag.go){drag.go=true;try{st.setPointerCapture(e.pointerId)}catch{}}
@@ -656,8 +665,8 @@ const nz=s=>key(s).replace(/[^\p{L}\p{N} ]/gu,'').trim(),JUNK=/karaoke|tribute|l
 // 두 결과를 합쳐, 찾는 말에 가까운 순서로 세우고 같은 것은 하나로
 const blend=(q,A1,B1)=>{const w=nz(q).split(' ').filter(Boolean),nq=nz(q),m=new Map;
   for(const l of[A1,B1])l.forEach((x,i)=>{const t=nz(x.title),a=nz(x.artist),h=t+' '+a+' '+nz(x.album||''),s=w.filter(y=>h.includes(y)).length/Math.max(1,w.length)*10+(t&&nq.includes(t)?3:0)+(nq===t?2:0)-(JUNK.test(x.title+x.artist)&&!JUNK.test(q)?9:0)-(x.n===1?1.5:0)-Math.min(i,30)*.12,k=t.replace(/ /g,'')+'|'+a,o=m.get(k);
-    if(o){if(s>o.s)o.s=s;if((!o.x.genre||o.x.genre==='K-POP')&&x.genre)o.x={...o.x,genre:x.genre}}else m.set(k,{s,x})});
-  return[...m.values()].sort((a,b)=>b.s-a.s).map(o=>o.x)};
+    const hr=w.filter(y=>h.includes(y)).length/Math.max(1,w.length);if(o){if(s>o.s)o.s=s;o.h=Math.max(o.h,hr);if((!o.x.genre||o.x.genre==='K-POP')&&x.genre)o.x={...o.x,genre:x.genre}}else m.set(k,{s,x,h:hr})});
+  const z=[...m.values()].sort((a,b)=>b.s-a.s),full=z.some(o=>o.h===1);return z.filter(o=>!full||o.h>=.34).map(o=>o.x)};
 const val=r=>r.status==='fulfilled'?r.value:null;
 const two=async(q,f,a,b)=>{const[x,y]=(await Promise.allSettled([a,b])).map(val);if(!x&&!y)throw 0;return blend(q,f(x||[]),f(y||[]))};
 const findAlbums=q=>two(q,l=>l.map(A),(async()=>{let l=await ask(q,'KR');if(!l.length)l=await ask(q,'US');return local(l)})(),dz('search/album',{q,limit:40}).then(d=>d.data.map(x=>dA(x))));

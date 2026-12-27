@@ -197,7 +197,7 @@ input::placeholder{color:var(--sub);opacity:1}
 </style>
 <main class="wrap">
 <section id="v-dig" hidden><div id="dig"></div></section>
-<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a><a href="#room">방</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"></div><div class="gby" id="gby" role="group" aria-label="무엇끼리 모을지"><button data-by="genre">장르끼리</button><button data-by="color">색끼리</button><button data-by="rate">별점끼리</button><button data-by="artist">가수끼리</button></div><div id="covers"></div></section>
+<section id="v-covers" hidden><div class="seg"><a href="#covers" aria-current=page>앨범</a><a href="#artists">가수</a><a href="#room">전시</a></div><div class="tools"><input id="find" type="search" placeholder="앨범, 가수, 한줄평 검색" aria-label="검색"></div><div class="gby" id="gby" role="group" aria-label="무엇끼리 모을지"><button data-by="genre">장르끼리</button><button data-by="color">색끼리</button><button data-by="rate">별점끼리</button><button data-by="artist">가수끼리</button></div><div id="covers"></div></section>
 <section id="v-calendar" hidden><div class="seg"><a href="#calendar" aria-current=page>내 기록</a><a href="#picks">명반 추천</a></div><div class="bar"><button class="arrow" id="mprev" aria-label="이전 달">‹</button><h2 id="mname"></h2><button class="arrow" id="mnext" aria-label="다음 달">›</button></div><div id="gday" hidden></div><div class="cal" id="cal"></div><div id="gsum" role="group" aria-label="장르별로 보기"></div><div class="rows" id="daylist"></div></section>
 <style>
 #mapbox{position:relative;margin:0 -20px;border-block:1px solid var(--line);background:#100e0c}
@@ -244,7 +244,7 @@ body.playing{padding-bottom:210px}body.playing #resume{bottom:calc(192px + env(s
 #gday .gp b{font-size:17px}#gday .gp .cv{border-radius:3px}
 </style>
 <section id="v-picks" hidden><div class="seg"><a href="#calendar">내 기록</a><a href="#picks" aria-current=page>명반 추천</a></div><div id="pmode" role="group" aria-label="추천 기간"><button data-pm="w" aria-pressed="true">주별</button><button data-pm="m" aria-pressed="false">월별</button></div><div class="bar"><button class="arrow" id="pprev" aria-label="이전">‹</button><h2 id="pname"></h2><button class="arrow" id="pnext" aria-label="다음">›</button></div><div id="picks"></div><p class="sub" style="margin-top:26px">롤링 스톤 500대 명반, 애플 뮤직 100대 명반, 멜론 한국 대중음악 명반 100을 참고하고, 그 목록에 거의 없는 재즈, 클래식, 전자음악은 장르의 대표작으로 채웠어요. 장르마다 26장이라 반년 동안 겹치지 않아요.</p></section>
-<section id="v-artists" hidden><div class="seg"><a href="#covers">앨범</a><a href="#artists" aria-current=page>가수</a><a href="#room">방</a></div><div id="artists"></div></section>
+<section id="v-artists" hidden><div class="seg"><a href="#covers">앨범</a><a href="#artists" aria-current=page>가수</a><a href="#room">전시</a></div><div id="artists"></div></section>
 <style>
 body.roomon{overflow:hidden;padding-bottom:0}body.roomon header{background:none}
 #v-room::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(#080706e6,#080706b8 60%,#0000);pointer-events:none}
@@ -261,14 +261,25 @@ body.roomon{overflow:hidden;padding-bottom:0}body.roomon header{background:none}
 #rui{position:fixed;z-index:3;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:0 14px;display:grid;gap:10px;justify-items:center;pointer-events:none}#rui>*{pointer-events:auto}
 #rcap{width:min(440px,100%);background:#1b1816f2;border-radius:18px;padding:13px 14px 13px 17px;display:flex;align-items:center;gap:12px}#rcap>span{flex:1;min-width:0}#rcap strong,#rcap .a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rcap strong{font-size:17px}#rcap .a{color:var(--sub);font-size:14px}#rcap .stars{font-size:14px;margin-top:4px}#rcap .btn{min-height:44px;padding:0 16px;flex:none;font-size:15px}
 #rhint{font-size:14px;color:#cfc6ba;text-shadow:0 1px 8px #000,0 0 3px #000;text-align:center;pointer-events:none!important}
+.gz{zoom:.5;position:relative;width:0;height:0}
+.ga .lb{position:absolute;left:0;right:0;top:calc(100% + 9px);font-size:15px;line-height:1.3;color:#a89e92;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none}.ga .lb b{display:block;color:#e6ddd0;font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.ga.hero{outline:9px solid #100e0c;box-shadow:0 0 0 10px #4a4138,0 30px 44px -6px #000e,0 6px 12px #000b}.ga.hero .lb{top:calc(100% + 20px);font-size:19px}
+.ga.sg{border-radius:50%;background:repeating-radial-gradient(circle,#24201d 0 2px,#141110 3px 5px);display:grid;place-items:center}.ga.sg::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 25deg,#fff0 0 8%,#ffffff1f 13%,#fff0 19% 56%,#ffffff18 63%,#fff0 70%)}.ga.sg>.cv{width:58%;border-radius:50%;box-shadow:0 0 0 5px #0c0a09}.ga.sg>.cv .t{display:none}.ga.sg.pick2{outline-offset:6px}
+.ga.em{border:3px dashed #6a6056;background:#0002;box-shadow:none;display:grid;align-content:center;gap:6px;padding:16px;text-align:center;font-size:24px;line-height:1.3;color:#bdb2a5;word-break:keep-all}.ga.em b{font-size:32px;color:#efe7db}
+.wt{position:absolute;white-space:nowrap;line-height:1;color:#efe7db}.wt b{display:block;font-size:132px;font-weight:800;letter-spacing:-.05em}.wt span{display:block;margin-top:18px;font-size:27px;font-weight:500;color:#b5aa9c}.wt.r{text-align:right}
+.qt{position:absolute;width:1100px;font-size:62px;font-weight:700;line-height:1.35;letter-spacing:-.03em;color:#d9cfc1;word-break:keep-all}.qt small{display:block;margin-top:16px;font-size:26px;font-weight:500;letter-spacing:0;color:#978c7f}
+.fog{position:absolute;left:-5px;top:-5px;width:10px;height:10px;background:#080706;opacity:0;pointer-events:none}.fd{position:absolute;pointer-events:none}
+#rmap{position:fixed;z-index:3;right:76px;top:15px;width:132px;background:#141110d9;border-radius:12px;padding:7px;cursor:pointer}
+#rttl{position:fixed;z-index:2;left:0;right:0;top:57%;text-align:center;pointer-events:none;transition:opacity .8s;text-shadow:0 2px 24px #000,0 0 6px #000}#rttl strong{display:block;font-size:38px;font-weight:800;letter-spacing:-.045em;line-height:1.2}#rttl span{display:block;margin-top:9px;font-size:15px;color:#cfc6ba}#rttl.go{opacity:0}
+#rgen{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:calc(100% + 28px);margin:0 -14px;padding:0 14px}#rgen button{flex:none;min-height:42px;padding:0 14px;border-radius:21px;background:#211e1bf2;color:#cfc7bc;font-size:15px;font-weight:600;white-space:nowrap}#rgen button i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:7px}#rgen button small{font-size:13px;color:var(--sub);margin-left:5px;font-weight:500}#rgen button[aria-pressed=true]{background:var(--ink);color:#0b0a09}#rgen button[aria-pressed=true] small{color:#5a5249}
 #rbtn{display:flex;gap:6px}#rbtn button{min-width:46px;min-height:44px;border-radius:22px;background:#211e1bf2;color:var(--ink);padding:0 16px;font-size:15px;font-weight:600;white-space:nowrap}
-@media(orientation:landscape) and (max-height:540px){body.roomon header{position:absolute;inset:0 0 auto}body.roomon header h1{visibility:hidden}#v-room .seg{position:absolute;top:2px;left:14px}#v-room::before{height:64px}#rui{bottom:58px;display:flex;justify-content:space-between;align-items:flex-end}#rcap{max-width:380px;order:2;padding:8px 10px 8px 14px}#rcap .stars{display:none}#rhint{order:2}body.roomon nav{padding:0 14px 6px;background:none}body.roomon nav a{line-height:36px}}
+@media(orientation:landscape) and (max-height:540px){body.roomon header{position:absolute;inset:0 0 auto}body.roomon header h1{visibility:hidden}#v-room .seg{position:absolute;top:2px;left:14px}#v-room::before{height:64px}#rui{bottom:58px;display:flex;justify-content:space-between;align-items:flex-end}#rcap{max-width:380px;order:2;padding:8px 10px 8px 14px}#rcap .stars{display:none}#rhint{order:2}#rgen{display:none}#rttl{top:22%}#rmap{top:4px;right:80px;width:110px}body.roomon nav{padding:0 14px 6px;background:none}body.roomon nav a{line-height:36px}}
 #pgrid{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#pgrid button{text-align:left;font-size:13px;line-height:1.35;color:var(--sub)}#pgrid img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#221f1c;margin-bottom:6px}#pgrid p{grid-column:1/-1;text-align:center;color:var(--sub);padding:22px 0}
 </style>
-<section id="v-room" hidden><div id="room" tabindex="0" role="application" aria-label="앨범이 벽에 걸린 방. 좌우 화살표로 돌아보고 위아래 화살표로 걸어요. 같은 앨범을 목록으로 보려면 앨범 탭을 여세요"><div id="world" aria-hidden="true"></div></div><div class="seg"><a href="#covers">앨범</a><a href="#artists">가수</a><a href="#room" aria-current=page>방</a></div>
-<div id="rui"><p id="rhint" hidden>밀어서 둘러보고, 바닥을 누르면 걸어가요</p><div id="rcap" role="status" hidden></div><div id="rbtn"><button id="rl" aria-label="왼쪽 벽 보기">‹</button><button id="rall">전체 보기</button><button id="rp">포스터 걸기</button><button id="rr" aria-label="오른쪽 벽 보기">›</button></div></div></section>
+<section id="v-room" hidden><div id="room" tabindex="0" role="application" aria-label="장르마다 벽이 있는 음악 전시장. 좌우 화살표로 돌아보고 위아래 화살표로 걸어요. 같은 앨범을 목록으로 보려면 앨범 탭을 여세요"><div id="world" aria-hidden="true"></div></div><div class="seg"><a href="#covers">앨범</a><a href="#artists">가수</a><a href="#room" aria-current=page>전시</a></div>
+<div id="rttl" aria-live="polite"></div><svg id="rmap" aria-hidden="true"></svg><div id="rui"><p id="rhint" hidden>밀어서 둘러보고, 바닥을 누르면 걸어가요</p><div id="rcap" role="status" hidden></div><div id="rgen" role="group" aria-label="장르 벽으로 가기"></div><div id="rbtn"><button id="rl" aria-label="앞 벽으로">‹</button><button id="rtour">따라 걷기</button><button id="rp">포스터 걸기</button><button id="rr" aria-label="다음 벽으로">›</button></div></div></section>
 <style>
-.two2{margin:18px 0 4px}#dig .seg button{padding:0 13px}
+.two2{margin:18px 0 4px}#dig .seg button{padding:0 11px}
 .fx{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin:18px 0 6px}.fx>div,.fx>button{background:#161311;padding:13px 4px 12px;text-align:center;min-width:0}.fx b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}.fx .sub{font-size:13px}
 .wvb{position:relative;margin:16px -20px 0;height:112px;touch-action:none;cursor:pointer}.wvb canvas{width:100%;height:100%;display:block}
 .sgs{display:flex;margin:0 -20px;height:44px}.sgs button{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:650;color:#12100e;border-right:1px solid #0b0a09}.sgs button[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--ink)}
@@ -608,78 +619,119 @@ const flip=f=>{if(calm)return f();const a=spots();f();for(const[id,[e,r]]of spot
 /* 방: 1인칭으로 서서 벽에 걸린 앨범과 포스터를 본다 */
 const rm=$('room'),okPo=u=>/^https:\/\/upload\.wikimedia\.org\/[^\s"'<>]+$/.test(u||'')?u:'';
 const cleanP=x=>{const o=x&&{id:String(x.id||uid()).slice(0,40),title:String(x.title??'').slice(0,200),art:okPo(x.art),cover:okId(x.cover)?x.cover:null};return o&&(o.art||o.cover)?o:null};
-const ROOM={F:1000,D:1200,H:900,p:380,ov:900},cam={x:0,y:0,z:0,a:0,t:0},aim={x:0,y:0,z:0,a:0,t:0},RAD=Math.PI/180,clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
-let hung=new Map,near=null,rraf=0,rlast=0,rv=0,rph=0,rsig='',rset=false;
-// 벽 0 앞, 1 오른쪽, 2 뒤, 3 왼쪽. 벽 위의 점에서 d만큼 떨어져 선 자리
-const spot=(w,u,v,d)=>{const{F,D}=ROOM,M=70,mx=F/2-M,mz=D/2-M,[x,z]=[[u,-D/2+d],[F/2-d,u],[-u,D/2-d],[-F/2+d,-u]][w];return{x:clampN(x,-mx,mx),y:v,z:clampN(z,-mz,mz),a:w*90,t:0}};
-const walk=o=>{const k=((o.a-cam.a)%360+540)%360-180;Object.assign(aim,o,{a:cam.a+k});rlast=0;rraf||=requestAnimationFrame(tread)};
-const look=bob=>{const{p}=ROOM;const c=`perspective(${p}px) translateZ(${p}px) rotateX(${cam.t}deg) rotateY(${cam.a}deg) translate3d(${-cam.x}px,${-cam.y-(bob||0)}px,${-cam.z}px) `;for(const e of $('world').children)e.style.transform=c+e.dataset.m};
-const tread=now=>{rraf=0;if(tab!=='room')return;const k=rlast?Math.min(3,(now-rlast)/16.7):1;rlast=now;if(calm){Object.assign(cam,aim);return look()}
-  const dx=aim.x-cam.x,dy=aim.y-cam.y,dz=aim.z-cam.z,L=Math.hypot(dx,dy,dz),da=aim.a-cam.a,dt=aim.t-cam.t;
-  rv=Math.min(L*.085,rv+1.8*k,36);const m=L>.4?Math.min(1,rv*k/L):1;cam.x+=dx*m;cam.y+=dy*m;cam.z+=dz*m;const e=1-Math.pow(.9,k);
-  cam.a+=clampN(da*e,-3.4*k,3.4*k);cam.t+=dt*e;rph+=rv*k*.016;look(Math.sin(rph)*Math.min(4,rv*.28));
-  if(L>.4||Math.abs(da)>.05||Math.abs(dt)>.05)rraf=requestAnimationFrame(tread);else{Object.assign(cam,aim);rv=0;look()}};
-const wall=i=>{i=((i%4)+4)%4;forget();const g=ROOM.see[i];walk(spot(i,g?.u||0,-24,Math.min(g?.d||ROOM.ov,1e4)))};
-const forget=()=>{near=null;$('rcap').hidden=true;$('world').querySelectorAll('.pick2').forEach(e=>e.classList.remove('pick2'))};
-const reach=h=>{const o=hung.get(h);if(!o)return;if(o.nw)return openP();$('rhint').hidden=true;
-  if(near===h&&o.a)return detail(o.a.id);forget();near=h;$('world').querySelector(`[data-h="${CSS.escape(h)}"]`)?.classList.add('pick2');
-  const w=innerWidth,H=innerHeight,{p}=ROOM;walk(spot(o.w,o.u,o.v,p*(o.a?ROOM.T/Math.min(w*.56,H*.4):Math.max(200/(w*.62),300/(H*.44)))));
-  const a=o.a,c=$('rcap');c.innerHTML=a?`<span><strong>${esc(a.title)}</strong><span class="a">${esc(a.artist)}</span>${a.rating?stars(a.rating):''}</span><button class="btn" data-open="${esc(a.id)}">자세히</button>`:`<span><strong>${esc(o.m.title||'포스터')}</strong><span class="a">영화 포스터</span></span><button class="btn line" style="background:#2b2724" data-off="${esc(o.m.id)}">떼어내기</button>`;c.hidden=false};
-// 벽마다 따로 카메라를 걸어 서로 자르지 않게 한다. 카메라 옆을 지나는 큰 면은 브라우저가 통째로 지워 버려서, 벽과 바닥을 조각내 붙인다
+/* 전시장: 폭 15m, 깊이 34m, 약 150평(1m = 217). 장르마다 벽 하나를 좌우로 번갈아 세워 입구에서 안쪽으로 겹쳐 보인다 */
+const MTR=217,EYE=40,TK=26,ROOM={F:3200,D:7320,H:1000,p:380,w:[],stops:[],els:[]},cam={x:0,y:EYE,z:0,a:0,t:0},aim={...cam},RAD=Math.PI/180,clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+let hung=new Map,near=null,rraf=0,rlast=0,rv=0,rph=0,rsig='',rset=false,way=[],atS=0,tourT=0;
+// 벽을 가로지르는지
+const blocked=(a,b)=>ROOM.w.some(w=>{for(const z of[w.z,w.z-TK]){if((a.z-z)*(b.z-z)>=0)continue;const x=a.x+(b.x-a.x)*(z-a.z)/(b.z-a.z);if(x>w.x0-70&&x<w.x1+70)return true}return false});
+const inside=o=>({...o,x:clampN(o.x,-ROOM.F/2+90,ROOM.F/2-90),z:clampN(o.z,-ROOM.D/2+90,ROOM.D/2-90)});
+const turn=a=>aim.a=cam.a+(((a-cam.a)%360+540)%360-180);
+const next1=()=>{const o=way[0];Object.assign(aim,{x:o.x,y:o.y,z:o.z,t:o.t||0});if(o.a!=null)turn(o.a);rlast=0;rraf||=requestAnimationFrame(tread)};
+// 벽을 뚫지 않고 가운데 통로로 돌아간다
+const trek=o=>{o=inside(o);way=[];if(blocked(cam,o)){const far=Math.abs(o.z-cam.z),f=far>1500?(o.z<cam.z?0:180):null;if(Math.abs(cam.x)>120)way.push({x:0,y:EYE,z:cam.z,a:f,mid:1});way.push({x:0,y:EYE,z:o.z,a:f,mid:1})}way.push(o);next1()};
+const walk=o=>trek(o);
+const look=bob=>{const{p}=ROOM,c=`perspective(${p}px) translateZ(${p}px) rotateX(${cam.t}deg) rotateY(${cam.a}deg) translate3d(${-cam.x}px,${-cam.y-(bob||0)}px,${-cam.z}px) `;
+  // 카메라 뒤로 완전히 넘어간 벽은 감춘다. 남겨 두면 앞쪽 누르기를 가로챈다
+  const fx=Math.sin(cam.a*RAD),fz=-Math.cos(cam.a*RAD),bh=o=>(o.xa-cam.x)*fx+(o.z-cam.z)*fz<0&&(o.xb-cam.x)*fx+(o.z-cam.z)*fz<0;
+  for(const o of ROOM.els){if(o.k){const v=!bh(o)&&(o.k==='f'?cam.z>o.z:o.k==='b'?cam.z<o.z:o.s<0?cam.x>o.x:cam.x<o.x);if(v!==o.v){o.v=v;o.e.style.visibility=v?'':'hidden'}if(!v)continue;const d=Math.abs(o.z-cam.z),q=1000-(d/8|0)+(o.top||0);if(q!==o.q)o.e.style.zIndex=o.q=q}
+    if(o.fog){const d=Math.abs(o.z-cam.z),v=Math.round(clampN((d-1500)/9000,0,.5)*50)/50;if(v!==o.fv)o.fog.style.opacity=o.fv=v}
+    o.e.style.transform=c+o.m}
+  const me=$('rme');if(me)me.setAttribute('transform',`translate(${cam.x} ${cam.z}) rotate(${cam.a})`)};
+const tread=now=>{rraf=0;if(tab!=='room')return;const k=rlast?Math.min(3,(now-rlast)/16.7):1;rlast=now;if(calm){way=way.slice(-1);if(way[0]){const o=way[0];Object.assign(aim,{x:o.x,y:o.y,z:o.z,t:o.t||0});if(o.a!=null)turn(o.a);way=[]}Object.assign(cam,aim);look();return arrive()}
+  const dx=aim.x-cam.x,dy=aim.y-cam.y,dz=aim.z-cam.z,L=Math.hypot(dx,dy,dz),da=aim.a-cam.a,dt=aim.t-cam.t,mid=way.length>1;
+  rv=Math.min(mid?1e3:L*.075,rv+1.7*k,54);const m=L>.4?Math.min(1,rv*k/L):1;cam.x+=dx*m;cam.y+=dy*m;cam.z+=dz*m;const e=1-Math.pow(.915,k);
+  cam.a+=clampN(da*e,-2.9*k,2.9*k);cam.t+=dt*e;rph+=rv*k*.011;look(Math.sin(rph)*Math.min(5,rv*.2));
+  if(mid&&L<Math.max(150,rv*4)&&!(Math.abs(way[1].x)>1&&way[0].z!==way[1].z)){way.shift();next1();return}
+  if(L>.4||Math.abs(da)>.05||Math.abs(dt)>.05)rraf=requestAnimationFrame(tread);else{Object.assign(cam,aim);rv=0;look();if(way.length>1){way.shift();next1()}else{way=[];arrive()}}};
+const arrive=()=>{let b=0,bd=1e9;ROOM.stops.forEach((s,i)=>{const d=Math.hypot(s.x-cam.x,(s.z-cam.z)*1.2);if(d<bd){bd=d;b=i}});if(!near&&bd<900)mark5(b);if(tourT===1){tourT=setTimeout(()=>{if(tab!=='room')return tourOff();if(atS>=ROOM.stops.length-1)return tourOff(),visit(0);tourT=1;visit(atS+1,1)},4200)}};
+const mark5=i=>{atS=i;$('rgen').querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);if(j===i)$('rgen').scrollTo({left:b.offsetLeft-$('rgen').clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'})})};
+const visit=(i,keep)=>{if(!keep)tourOff();i=clampN(i,0,ROOM.stops.length-1);forget();mark5(i);if(i)$('rttl').classList.add('go');trek(ROOM.stops[i])};
+const tourOff=()=>{if(tourT>1)clearTimeout(tourT);tourT=0;$('rtour').textContent='따라 걷기'};
+const forget=()=>{near=null;$('rcap').hidden=true;$('rgen').hidden=false;$('world').querySelectorAll('.pick2').forEach(e=>e.classList.remove('pick2'));ROOM.els=ROOM.els.filter(o=>!o.hi||(o.e.remove(),false))};
+const reach=h=>{const o=hung.get(h);if(!o)return;if(o.nw)return openP();$('rhint').hidden=true;$('rttl').classList.add('go');const a=o.a;
+  if(near===h&&a){if(a.kind==='a')return detail(a.id);if(a.kind!=='e')return openV(a.v)}forget();near=h;$('rgen').hidden=true;
+  // 가까이 볼 때만 선명한 것을 한 장 덧댄다
+  const src=$('world').querySelector(`[data-h="${CSS.escape(h)}"]`);if(src){const e=document.createElement('div'),c=src.cloneNode(true);c.classList.add('pick2');c.style.left=-o.w/2+'px';c.style.top=-o.h/2+'px';e.className='wl';e.innerHTML='<div class="gp"></div>';const g=e.firstChild;g.style.setProperty('--T',o.w+'px');g.style.transform=`translate3d(${o.u}px,${o.y}px,13px)`+(o.k2?` scale(${o.k2})`:'');g.append(c);$('world').append(e);ROOM.els.push({e,m:`translate3d(0,0,${o.z}px) `,k:o.end?'':'f',z:o.z,xa:o.u,xb:o.u,top:1,hi:1});if(o.end)e.style.zIndex=3;c.querySelector('.lb')?.remove()}
+  const vw=innerWidth,vh=innerHeight,{p}=ROOM,k2=o.k2||1;trek({x:o.u,y:o.y,z:o.z+p*Math.max(o.w*k2/(vw*.58),o.h*k2/(vh*.42)),a:0,t:0});
+  const c=$('rcap');c.innerHTML=a?`<span><strong>${esc(a.title)}</strong><span class="a">${esc(a.artist)}${a.kind==='s'?', 노래':a.kind==='d'?', 디깅한 앨범':''}</span>${a.rating?stars(a.rating):''}</span>${a.kind==='a'?`<button class="btn" data-open="${esc(a.id)}">자세히</button>`:a.kind==='e'?'<a class="btn" href="#picks" style="display:grid;place-items:center;text-decoration:none">추천 보기</a>':'<button class="btn" data-rv>열어 보기</button>'}`:`<span><strong>${esc(o.m.title||'포스터')}</strong><span class="a">영화 포스터</span></span><button class="btn line" style="background:#2b2724" data-off="${esc(o.m.id)}">떼어내기</button>`;c.hidden=false};
 const slab=(w,h,q,nx,ny,bg)=>{w/=q;h/=q;const a=w/nx,b=h/ny;let o='';for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)o+=`<div class="bg" style="width:${a+.3}px;height:${b+.3}px;left:${i*a-w/2}px;top:${j*b-h/2}px;transform-origin:${w/2-i*a}px ${h/2-j*b}px;transform:scale(${q});background:${bg};background-size:${w}px ${h}px;background-position:${-i*a}px ${-j*b}px"></div>`;return o};
-const hang=()=>{
-  const vw=innerWidth,vh=innerHeight,tall=vh>vw,p=tall?vw*.78:Math.max(vh*.98,vw*.46),l=[...list].sort(byDate),n=l.length,T=n<=8?210:n<=20?165:130,G=Math.round(T*.25),U=T+G,GG=n<=8?90:120;
-  let how=by;if(by==='color'&&l.some(a=>!hues.has(ckey(a)))){how='genre';Promise.all(l.map(async a=>{if(!hues.has(ckey(a)))hues.set(ckey(a),hue(a,await tone(a)))})).then(()=>{if(tab==='room')draw.room()})}
-  const rows=tall?clampN(Math.round(Math.sqrt(n*1.3)),2,6):clampN(Math.round(Math.sqrt(n*.5)),2,4),gs=kin(l,how),ps=store.posters,pr=ps.length>5?2:1,pc=Math.ceil((ps.length+1)/pr),pw=pc*260-60,ch=Math.max(rows*U,pr*360-60),H=ch+(tall?620:460);
-  let F=0,D=0,W=null,see;
-  const tot=gs.reduce((a,g)=>a+Math.ceil(g.l.length/rows)*U-G+GG,0);
-  const far=w=>Math.max(w*p/(vw*(tall?.86:.8)),(ch+60)*p/(vh-(tall?300:165)));
-  for(let k=0,b=clampN(tot+300,1300,tall?1500:2300);k<14&&!W;k++,b*=1.16){F=b;D=Math.max(far(F-200)+620,pw+700,1900);
-    const lim=[F-240,D-420,F-240],ws=[[],[],[]];let w=0,x=0,ok=true;
-    out:for(const g of gs){let q=g.l,first=true;while(q.length){const c=Math.ceil(q.length/rows),room=Math.floor((lim[w]-x+G)/U);
-        // 한 벽에 통째로 들어가면 옮기고, 너무 큰 무리만 나눠 건다
-        if(c>room&&(room<2||c<=Math.floor((lim[Math.min(w+1,2)]+G)/U))){if(++w>2){ok=false;break out}x=0;continue}
-        const t=Math.min(c,room),cut=q.slice(0,t*rows);q=q.slice(t*rows);ws[w].push({g,l:cut,c:t,x,first});first=false;x+=t*U-G+GG}}
-    if(ok)W=ws}
-  W||=[[],[],[]];const wid1=b=>b.length?b.at(-1).x+b.at(-1).c*U-G:0;if(tall)F=Math.max(1080,Math.max(wid1(W[0]),wid1(W[2]))+290);const whole=Math.max(far(F-290),F*1.07*p/vw);D=Math.max(D,whole+620);hung=new Map;see=[];
-  const html=[0,1,2,3].map(w=>{const wd=w%2?D:F;let h='',lights=[];
-    if(w<3){const bl=W[w],tw=bl.length?bl.at(-1).x+bl.at(-1).c*U-G:0;see[w]={u:0,d:tw?Math.min(w===0&&tall?whole:far(Math.max(tw,360)),(w%2?F:D)-80):0};
-      for(const b of bl){const r=Math.ceil(b.l.length/b.c),bw=b.c*U-G,bh=r*U-G,x0=b.x-tw/2,y0=-bh/2-24;lights.push([x0+bw/2,bw]);
-        h+=`<div class="gp" style="left:${x0}px;top:${y0}px;width:${bw}px;height:${bh}px;transform:translateZ(12px)"><span class="gt"${b.g.c?` style="--g:${b.g.c}"`:''}>${b.g.c?'<i></i>':''}${esc(b.g.n)}<small>${b.g.l.length}</small></span>${b.l.map((a,i)=>{const x=i%b.c*U,y=Math.floor(i/b.c)*U;hung.set('a'+a.id,{w,u:x0+x+T/2,v:y0+y+T/2,a});return`<div class="ga" data-h="a${esc(a.id)}" style="left:${x}px;top:${y}px">${cover(a)}</div>`}).join('')}</div>`}}
-    else{const all=[...ps,null],bh=pr*360-60,x0=-pw/2,y0=-bh/2-24;see[3]={u:0,d:Math.min(far(Math.min(pw+40,900)),F-80)};lights.push([0,pw]);
-      h=`<div class="gp" style="left:${x0}px;top:${y0}px;width:${pw}px;height:${bh}px;transform:translateZ(14px)">${all.map((m,i)=>{const x=i%pc*260,y=Math.floor(i/pc)*360,k=m?'m'+m.id:'new';hung.set(k,{w,u:x0+x+100,v:y0+y+150,m,nw:!m});return m?`<div class="gm" data-h="${esc(k)}" style="left:${x}px;top:${y}px"><img src="${esc(urls[m.cover]||m.art)}" alt="" draggable="false" onerror="this.remove()"></div>`:`<div class="gm nw" data-h="new" style="left:${x}px;top:${y}px"><b>+</b>포스터 걸기</div>`}).join('')}</div>`}
-    const q=4,lg=lights.map(([x,bw])=>`radial-gradient(${(bw*.62+120)/q}px ${H*.62/q}px at calc(50% + ${x/q}px) 34%,#ffe6c84a,#ffe6c81a 58%,#0000)`);
-    return`<div class="wl" data-m="rotateY(${-w*90}deg) translateZ(${-(w%2?F:D)/2}px)">${slab(wd,H,q,6,1,[`linear-gradient(#0000 calc(100% - ${26/q}px),#0a0908 0)`,'linear-gradient(90deg,#0009,#0000 12% 88%,#0009)','linear-gradient(#0008,#0000 22% 78%,#0006)',...lg].join(',')+',#2a2521')}${h}</div>`}).join('');
-  const q=2;$('world').innerHTML=html+`<div class="wl" data-m="translateY(${H/2}px) rotateX(90deg)">${slab(F,D,q,4,6,`linear-gradient(#0008,#0000 5% 95%,#0008),linear-gradient(90deg,#0008,#0000 5% 95%,#0008),radial-gradient(75% 65% at 50% 50%,#0005,#ffdcb014),repeating-linear-gradient(90deg,#0006 0 1px,#0000 1px ${46/q}px),repeating-linear-gradient(90deg,#3b2d23 0 ${46/q}px,#33261d 0 ${92/q}px,#403126 0 ${138/q}px)`)}</div><div class="wl" data-m="translateY(${-H/2}px) rotateX(-90deg)">${slab(F,D,q,4,6,`linear-gradient(90deg,#0000 calc(50% - 5px),#cdbfae 0 calc(50% - 4px),#0000 0 calc(50% + 4px),#cdbfae 0 calc(50% + 5px),#0000 0),radial-gradient(60% 60% at 50% 50%,#231f1c,#131110)`)}</div>`;
-  $('world').style.setProperty('--T',T+'px');Object.assign(ROOM,{T,F,D,H,p,see,ov:far(F-200)});const oy=tall?'43%':'46%';$('world').style.top=oy;
-  if(near&&hung.has(near))$('world').querySelector(`[data-h="${CSS.escape(near)}"]`)?.classList.add('pick2');else if(near)forget();look()};
+/* 걸 것 모으기: 기록한 앨범, 디깅한 곡과 앨범 */
+const works=()=>{const o=[],seen=new Set,kk=(t,a)=>nz(bare(t||''))+'|'+nz(a||''),byA=new Map,bC=new Map;
+  for(const a of[...list].sort((x,y)=>(y.rating||0)-(x.rating||0)||byDate(x,y))){o.push({kind:'a',id:a.id,title:a.title,artist:a.artist,rating:a.rating,review:a.review,g:fam(a.genre),raw:a});seen.add('d'+kk(a.title,a.artist));if(fam(a.genre)>=0){byA.has(key(a.artist))||byA.set(key(a.artist),fam(a.genre));if(a.cid)bC.set(a.cid,fam(a.genre))}}
+  const S=[];for(const x of allSteps())if(x.s.t==='song')S.push([x.s.tr,x.s.g]);else if(x.s.t==='album'&&!seen.has('d'+kk(x.s.title,x.s.artist))){seen.add('d'+kk(x.s.title,x.s.artist));o.push({kind:'d',id:'d'+x.s.cid,title:x.s.title,artist:x.s.artist,rating:0,g:fam(x.s.g),aid:x.s.aid,raw:{id:'d'+x.s.cid,title:x.s.title,artist:x.s.artist,art:x.s.art},v:{...x.s}})}
+  for(const n of store.notes.values())if(rated(n)&&!n.id.startsWith('q:'))S.push([n,'']);for(const q in store)if(q.startsWith('an:')&&store[q]?.t)S.push([store[q].t,'']);
+  const m=new Map;for(const[t,g]of S){const k=kk(t.title,t.artist),x=m.get(k);if(x){if(x.g<0)x.g=fam(g);continue}const n=gn(t.id),an=AN(t.id);let gi=fam(g);if(gi<0&&an)gi=fam([...tagsOf(an)][0]);if(gi<0&&t.cid)gi=bC.get(t.cid)??-1;m.set(k,{kind:'s',id:'s'+t.id,title:t.title,artist:t.artist,rating:n?.rating||0,review:n?.review||'',g:gi,aid:t.aid,raw:{id:'s'+t.id,title:t.title,artist:t.artist,art:t.art},v:vSong(t)})}
+  o.push(...[...m.values()].sort((x,y)=>y.rating-x.rating));for(const x of o){if(x.g<0)x.g=byA.get(key(x.artist))??-1;if(x.g<0&&x.aid)x.g=fam(store.ag[x.aid]);if(x.g>=0&&!byA.has(key(x.artist)))byA.set(key(x.artist),x.g)}
+  // 장르를 모르는 가수는 한 번에 물어본다
+  const ask=[...new Set(o.filter(x=>x.g<0&&/^\d+$/.test(x.aid||'')&&!(x.aid in store.ag)).map(x=>x.aid))].slice(0,60);if(ask.length){ask.forEach(i=>store.ag[i]='');both('lookup',{id:ask.join(',')}).then(l=>{for(const x of l||[])if(x.artistId&&x.primaryGenreName)store.ag[x.artistId]=cut(x.primaryGenreName,40);meta('ag',store.ag);if(tab==='room')draw.room()}).catch(()=>ask.forEach(i=>delete store.ag[i]))}
+  return o};
+const hang=W0=>{
+  const vw=innerWidth,vh=innerHeight,tall=vh>vw,p=tall?vw*.78:Math.max(vh*.98,vw*.46),F=3200,H=1000,ps=store.posters;hung=new Map;
+  const G7=[...PLAN.map((_,i)=>i),-1].map(i=>({i,l:W0.filter(x=>x.g===i)})).filter(g=>g.i>=0||g.l.length).sort((a,b)=>(a.i<0)-(b.i<0)||b.l.length-a.l.length),walls=[];
+  const edge=i=>Math.max(205,430-i*32),Y0=-225,YH=560;
+  // 벽 하나에 들어가는 가장 큰 크기를 찾고, 넘치면 같은 장르 벽을 하나 더 세운다
+  for(const g of G7){let q=g.l,part=0;do{const uw=F/2-edge(walls.length)-190,hero=q.length>=4,need=q.length+(hero?3:0);let f=null;for(let T=q.length<3?270:240;T>=104;T-=8){const Gp=Math.round(T*.2)+6,lab=T>=130?44:0,U=T+Gp,V=T+Gp+lab,R=Math.max(1,Math.floor((YH+Gp)/V)),C=Math.floor((uw+Gp)/U);if(R*C>=need&&(!hero||R>1)||T-8<104){f={T,Gp,lab,U,V,R,C};break}}
+      const cap=f.R*f.C-(hero&&f.R>1?3:0),l=q.slice(0,cap);q=q.slice(cap);walls.push({g:g.i,l,n:g.l.length,all:g.l,part:part++,f,hero:hero&&f.R>1})}while(q.length)}
+  const N=walls.length,D=Math.max(7320,3000+(N-1)*615),S=(D-3000)/Math.max(1,N-1),far=(w,h)=>Math.max(w*p/(vw*(tall?.88:.62)),h*p/(vh-(tall?360:150)));let html='',plan='';const fd=[];ROOM.w=[];
+  const stops=[{n:'입구',x:0,y:EYE,z:D/2-190,a:0,t:0}];
+  walls.forEach((w,i)=>{const s=i%2?1:-1,e=edge(i),wd=F/2-e,xc=s*(e+wd/2),z=D/2-1750-i*S,c=gc(w.g),nm=w.g<0?'그 외':PLAN[w.g][0],{T,Gp,U,V,R}=w.f,in0=wd/2-95; // 안쪽 모서리에서 바깥으로 채운다
+    ROOM.w.push({z,x0:xc-wd/2,x1:xc+wd/2,s,i});const cells=[],occ=new Set;let k=0,cc=0;const put3=(it,h2)=>{for(;;){const col=Math.floor(k/R),row=k%R;if(occ.has(col+','+row)){k++;continue}if(h2){for(const q of[[0,0],[0,1],[1,0],[1,1]])occ.add((col+q[0])+','+(row+q[1]));cells.push([it,col,row,2]);cc=Math.max(cc,col+2)}else{occ.add(col+','+row);cells.push([it,col,row,1]);cc=Math.max(cc,col+1);k++}return}};
+    const emp=!w.l.length,src=emp?[0,1,2].map(j=>{const P=PICKS[w.g]||[],x=P[(j*7+3)%P.length]||['','',''];return{kind:'e',id:`e${w.g}_${j}`,title:x[0],artist:x[1]}}):w.l;src.forEach((it,j)=>put3(it,w.hero&&!j));
+    const used=Math.min(R,emp?1:cells.reduce((m,q)=>Math.max(m,q[2]+q[3]),0)),oy=Y0+Math.max(0,(YH-(used*V-Gp))/2)*.5;let h='';
+    for(const[it,col,row,sz]of cells){const t=sz*T+(sz-1)*Gp+(sz-1)*w.f.lab,tw=sz*U-Gp,sx=sz===2?Math.min(t,tw):t,far1=in0-col*U,x=s<0?far1-tw:-far1,y=oy+row*V,id=(it.kind==='a'?'a':'')+it.id,wx=xc+x+sx/2+(s<0?tw-sx:0),X=x+(s<0?tw-sx:0);hung.set(id,{u:wx,y:y+sx/2,z,w:sx,h:sx,a:it});
+      h+=it.kind==='e'?`<div class="ga em" data-h="${id}" style="left:${X}px;top:${y}px;--T:${sx}px"><b>${esc(it.title)}</b>${esc(it.artist)}</div>`:`<div class="ga${it.kind==='s'?' sg':''}${sz===2?' hero':''}" data-h="${esc(id)}" style="left:${X}px;top:${y}px;--T:${sx}px">${cover(it.kind==='a'?it.raw:{...it.raw,id:''})}${w.f.lab?`<span class="lb"><b>${esc(it.title)}</b>${esc(it.artist)}${it.rating?` ★${it.rating}`:''}</span>`:''}</div>`}
+    const cw=cc*U-Gp,uc=s<0?in0-cw/2:-in0+cw/2,av=w.all.filter(x=>x.rating),na=w.all.filter(x=>x.kind!=='s').length,ns=w.all.length-na,sub=emp?'아직 빈 벽이에요. 이런 앨범부터 걸어 보세요':[na?`앨범 ${na}`:'',ns?`노래 ${ns}`:'',av.length?`평균 ★${(av.reduce((q,x)=>q+x.rating,0)/av.length).toFixed(1)}`:''].filter(Boolean).join(', ');
+    h+=`<div class="wt${s<0?' r':''}" style="${s<0?`right:${-in0}px`:`left:${-in0}px`};top:-405px"><b>${esc(nm)}</b><span>${esc(sub)}</span></div>`;
+    const Q=4,lg=[];for(let x=in0-190;x>in0-Math.max(cw,520);x-=430)lg.push(`radial-gradient(${330/Q}px ${560/Q}px at calc(50% + ${-s*x/Q}px) 47%,#ffe4c26b,#ffe4c226 55%,#0000)`);
+    const wash=`linear-gradient(#0009,#0000 26% 74%,#0007),linear-gradient(${s<0?90:270}deg,#0009,#0000 45%)`,base=`color-mix(in srgb,#2d2824 ${emp?90:72}%,${c})`,box=h2=>`<div class="fog" style="transform:translateZ(16px) scale(${wd/10+.2},${H/10+.2})"></div>`;
+    html+=`<div class="wl" data-k="f" data-xa="${xc-wd/2}" data-xb="${xc+wd/2}" data-z="${z}" data-m="translate3d(${xc}px,0,${z}px)">${slab(wd,H,Q,5,1,`linear-gradient(${s<0?270:90}deg,#fff2 0 ${5/Q}px,#0000 0),linear-gradient(#0000 calc(100% - ${22/Q}px),#0b0a09 0),${wash},${lg.join(',')||'linear-gradient(#0000,#0000)'},${base}`)}<div class="gp" style="transform:translateZ(12px) scale(2)"><div class="gz">${h}</div></div>${box()}</div>`;
+    const qs=w.all.filter(x=>x.review&&x.review.length>1).slice(w.part*2,w.part*2+2);
+    html+=`<div class="wl" data-k="b" data-xa="${xc-wd/2}" data-xb="${xc+wd/2}" data-z="${z-TK}" data-m="translate3d(${xc}px,0,${z-TK}px) rotateY(180deg)">${slab(wd,H,Q,5,1,`linear-gradient(#0000 calc(100% - ${22/Q}px),#0b0a09 0),linear-gradient(#0009,#0000 26% 74%,#0007),radial-gradient(60% 60% at 50% 45%,#ffe4c230,#0000),${base}`)}${qs.length?`<div class="gp" style="transform:translateZ(12px) scale(2)"><div class="gz">${qs.map((x,j)=>`<p class="qt" style="left:-550px;top:${-250+j*300}px">“${esc([...x.review].slice(0,58).join(''))}”<small>${esc(x.title)}, ${esc(x.artist)}</small></p>`).join('')}</div></div>`:''}${box()}</div>
+    <div class="wl" data-k="c" data-s="${s}" data-x="${s*e}" data-z="${z-TK/2}" data-m="translate3d(${s*e}px,0,${z-TK/2}px) rotateY(${s<0?90:-90}deg)"><div class="bg" style="width:${TK}px;height:${H}px;left:${-TK/2}px;top:${-H/2}px;background:linear-gradient(#0008,#0000 25% 75%,#0008),color-mix(in srgb,#6b5f53 78%,${c})"></div></div>`;
+    fd.push([xc,z+230,wd*.9,520,'radial-gradient(closest-side,#ffdcae33,#0000)'],[xc,z-TK/2,wd,130,'linear-gradient(#0000,#000b 45% 55%,#0000)']);
+    plan+=`<rect data-pl="${i+1}" x="${s<0?-F/2:e}" y="${z-60}" width="${wd}" height="120" rx="20" fill="${emp?'#4a433d':c}"/>`;
+    const d=Math.min(far(Math.max(cw+60,420),790),2*S-170,1500);stops.push({n:nm+(w.part?' '+(w.part+1):''),c,cnt:w.l.length,x:xc+uc,y:EYE+20,z:z+d,a:0,t:0})});
+  // 맨 안쪽 벽은 영화 포스터, 입구 쪽 벽은 전시 제목
+  const end=(z,rot,inner,lights)=>`<div class="wl" style="z-index:2" data-z="${z}" data-m="translate3d(0,0,${z}px)${rot?' rotateY(180deg)':''}">${slab(F,H,4,6,1,`linear-gradient(#0000 calc(100% - 6px),#0b0a09 0),linear-gradient(90deg,#000a,#0000 20% 80%,#000a),linear-gradient(#0008,#0000 26% 74%,#0007),${lights},#2b2622`)}${inner}<div class="fog" style="transform:translateZ(20px) scale(${F/10+.2},${H/10+.2})"></div></div>`;
+  const all=[...ps,null],pr=ps.length>7?2:1,pc=Math.ceil(all.length/pr),K2=pr===1?1.45:1,pw=(pc*260-60)*K2,ph=(pr*360-60)*K2,ez=-D/2,py=50-ph/2;
+  html=`<div class="wl" data-z="0" data-m="translate3d(${-F/2}px,0,0) rotateY(90deg)">${slab(D,H,8,10,1,'linear-gradient(#0000 calc(100% - 3px),#0b0a09 0),linear-gradient(#000a,#0000 40% 70%,#0008),#1f1b18')}</div><div class="wl" data-z="0" data-m="translate3d(${F/2}px,0,0) rotateY(-90deg)">${slab(D,H,8,10,1,'linear-gradient(#0000 calc(100% - 3px),#0b0a09 0),linear-gradient(#000a,#0000 40% 70%,#0008),#1f1b18')}</div>
+  <div class="wl" data-m="translateY(${H/2}px) rotateX(90deg)">${slab(F,D,8,5,10,`repeating-linear-gradient(#0005 0 .5px,#0000 .5px ${434/8}px),repeating-linear-gradient(90deg,#0005 0 .5px,#0000 .5px ${434/8}px),#2b2825`)}${fd.map(([x,z,w,h,b])=>`<div class="fd" style="width:${w/8}px;height:${h/8}px;left:${-w/16}px;top:${-h/16}px;transform:translate3d(${x}px,${z}px,1px) scale(8);background:${b}"></div>`).join('')}</div>
+  <div class="wl" data-m="translateY(${-H/2}px) rotateX(-90deg)">${slab(F,D,8,5,10,'#100e0d')}${walls.map((w,i)=>`<div class="fd" style="width:${(F/2-edge(i))*.86/4}px;height:1.6px;left:${-(F/2-edge(i))*.86/8}px;top:-.8px;transform:translate3d(${ROOM.w[i].s*(edge(i)+(F/2-edge(i))/2)}px,${-(ROOM.w[i].z+190)}px,1px) scale(4);background:#ffe9cd;box-shadow:0 0 5px 1px #ffdca877"></div>`).join('')}</div>`
+  +end(ez,0,`<div class="gp" style="transform:translate3d(${-pw/2}px,${py}px,12px) scale(${2*K2})"><div class="gz">${all.map((m,i)=>{const x=i%pc*260,y=Math.floor(i/pc)*360,k=m?'m'+m.id:'new';hung.set(k,{u:-pw/2+(x+100)*K2,y:py+(y+150)*K2,z:ez,w:200,h:300,k2:K2,m,nw:!m,end:1});return m?`<div class="gm" data-h="${esc(k)}" style="left:${x}px;top:${y}px"><img src="${esc(urls[m.cover]||m.art)}" alt="" draggable="false" onerror="this.remove()"></div>`:`<div class="gm nw" data-h="new" style="left:${x}px;top:${y}px"><b>+</b>포스터 걸기</div>`}).join('')}</div></div>`,`radial-gradient(${Math.max(260,pw*.45)/4}px 120px at 50% 52%,#ffe4c25a,#0000)`)
+  +end(D/2,1,`<div class="gp" style="transform:translateZ(12px) scale(2)"><div class="gz"><div class="wt" style="left:-700px;top:-170px"><b>내 음악 전시</b><span>${esc(G7.filter(g=>g.l.length).map(g=>`${g.i<0?'그 외':PLAN[g.i][0]} ${g.l.length}`).join(', ')||'첫 앨범을 기다리고 있어요')}</span></div></div></div>`,'radial-gradient(260px 120px at 42% 48%,#ffe4c250,#0000)')+html;
+  stops.push({n:'영화',c:'',cnt:ps.length,x:0,y:50,z:ez+Math.min(far(Math.max(pw+40,640),ph+120),1050),a:0,t:0});
+  $('world').innerHTML=html;Object.assign(ROOM,{F,D,H,p,stops,els:[...$('world').children].map(e=>({e,m:e.dataset.m,k:e.dataset.k||'',z:+e.dataset.z||0,x:+e.dataset.x||0,s:+e.dataset.s||0,xa:+(e.dataset.xa||e.dataset.x||0),xb:+(e.dataset.xb||e.dataset.x||0),fog:e.querySelector('.fog')}))});$('world').style.top=tall?'43%':'46%';
+  $('rgen').innerHTML=stops.map((q,i)=>`<button data-st="${i}" aria-pressed="false"${q.c?` style="--g:${q.c}"`:''}>${q.c?'<i></i>':''}${esc(q.n)}${q.cnt?`<small>${q.cnt}</small>`:''}</button>`).join('');
+  const mp=$('rmap');mp.setAttribute('viewBox',`${-D/2} ${-F/2} ${D} ${F}`);mp.innerHTML=`<g transform="rotate(90)"><rect x="${-F/2+20}" y="${-D/2+20}" width="${F-40}" height="${D-40}" rx="60" fill="none" stroke="#5a5048" stroke-width="40"/>${plan}<g id="rme"><path d="M0 0L-520 -900A1040 1040 0 0 1 520 -900Z" fill="#f5f1ea33"/><circle r="170" fill="#f5f1ea"/></g></g>`;
+  const na=W0.filter(x=>x.kind!=='s').length,ns=W0.length-na;$('rttl').innerHTML=`<strong>내 음악 전시</strong><span>${[na?`앨범 ${na}장`:'',ns?`노래 ${ns}곡`:'',`장르 벽 ${N}개`,`${Math.round(F*D/MTR/MTR/3.3058)}평`].filter(Boolean).join(', ')}</span>`;
+  const h0=near;near=null;if(h0&&hung.has(h0)){const c={...cam};reach(h0);Object.assign(cam,c)}else{forget();mark5(Math.min(atS,stops.length-1))}look()};
 const rpts=new Map;let rd=null;
-rm.onpointerdown=e=>{if(e.button)return;try{rm.setPointerCapture(e.pointerId)}catch{}rpts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(rpts.size===2){const[a,b]=[...rpts.values()];rd={pin:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:aim.x,z:aim.z};return}
+rm.onpointerdown=e=>{if(e.button)return;tourOff();try{rm.setPointerCapture(e.pointerId)}catch{}rpts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(rpts.size===2){const[a,b]=[...rpts.values()];rd={pin:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:cam.x,z:cam.z};way=[];return}
   if(rpts.size===1)rd={x0:e.clientX,y0:e.clientY,lx:e.clientX,ly:e.clientY,go:false,v:0,t:e.timeStamp}};
+const slide=(x,z)=>{const o=inside({x,z});if(!blocked(cam,o)){way=[];aim.x=o.x;aim.z=o.z;rlast=0;rraf||=requestAnimationFrame(tread)}};
 rm.onpointermove=e=>{if(!rpts.has(e.pointerId)||!rd)return;rpts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(rd.pin){if(rpts.size<2)return;const[a,b]=[...rpts.values()],d=Math.log(Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))/rd.pin)*700,mx=ROOM.F/2-70,mz=ROOM.D/2-70;aim.x=clampN(rd.x+Math.sin(cam.a*RAD)*d,-mx,mx);aim.z=clampN(rd.z-Math.cos(cam.a*RAD)*d,-mz,mz);rraf||=requestAnimationFrame(tread);return}
+  if(rd.pin){if(rpts.size<2)return;const[a,b]=[...rpts.values()],d=Math.log(Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))/rd.pin)*900;slide(rd.x+Math.sin(cam.a*RAD)*d,rd.z-Math.cos(cam.a*RAD)*d);return}
   if(!rd.go&&Math.hypot(e.clientX-rd.x0,e.clientY-rd.y0)<8)return;if(!rd.go){rd.go=true;rd.lx=e.clientX;rd.ly=e.clientY;$('rhint').hidden=true}
   const dx=e.clientX-rd.lx,dy=e.clientY-rd.ly,k=1/ROOM.p/RAD;rd.v=.6*rd.v+.4*dx/Math.max(1,e.timeStamp-rd.t);rd.t=e.timeStamp;rd.lx=e.clientX;rd.ly=e.clientY;
-  cam.a-=dx*k;cam.t=clampN(cam.t+dy*k,-32,32);aim.a=cam.a;aim.t=cam.t;if(!rraf)look()};
+  cam.a-=dx*k;cam.t=clampN(cam.t+dy*k,-32,32);aim.a=cam.a;aim.t=cam.t;way.forEach(o=>{o.a=null;o.t=cam.t});if(!rraf)look()};
 rm.onpointerup=e=>{rpts.delete(e.pointerId);const d=rd;if(!d)return;if(d.pin){if(rpts.size)return;rd=null;return}rd=null;
   if(d.go){if(e.timeStamp-d.t<70){aim.a=cam.a-clampN(d.v*150/ROOM.p/RAD,-50,50);rraf||=requestAnimationFrame(tread)}return}
   const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest('#world')),h=el?.closest('[data-h]');if(h)return reach(h.dataset.h);
-  // 누른 방향으로 선을 그어 바닥이나 벽의 자리를 찾는다
-  const b=rm.getBoundingClientRect(),{F,D,H,p}=ROOM,X=(e.clientX-b.left-b.width/2)/p,Y=(e.clientY-b.top-b.height*(b.height>b.width?.43:.46))/p,t=cam.t*RAD,a=cam.a*RAD,y=Y*Math.cos(t)-Math.sin(t),z1=-Y*Math.sin(t)-Math.cos(t),x=X*Math.cos(a)-z1*Math.sin(a),z=X*Math.sin(a)+z1*Math.cos(a);
-  const c=[y>0?[(H/2-cam.y)/y,'f']:0,x>0?[(F/2-cam.x)/x,1]:0,x<0?[(-F/2-cam.x)/x,3]:0,z<0?[(-D/2-cam.z)/z,0]:0,z>0?[(D/2-cam.z)/z,2]:0].filter(Boolean).sort((m,n)=>m[0]-n[0])[0];if(!c)return;
-  const q=c[0],px=cam.x+x*q,pz=cam.z+z*q;forget();$('rhint').hidden=true;
-  if(c[1]==='f')walk({x:clampN(px,-F/2+70,F/2-70),y:-24,z:clampN(pz,-D/2+70,D/2-70),a:cam.a,t:0});
-  else{const u=[px,pz,-px,-pz][c[1]];walk(spot(c[1],u,-24,Math.min(760,(c[1]%2?F:D)*.6)))}};
+  // 누른 방향으로 선을 그어 가장 먼저 닿는 바닥이나 벽을 찾는다
+  const b=rm.getBoundingClientRect(),{F,D,H,p}=ROOM,X=(e.clientX-b.left-b.width/2)/p,Y=(e.clientY-b.top-b.height*(b.height>b.width?.43:.46))/p,t=cam.t*RAD,a=cam.a*RAD,y=Y*Math.cos(t)-Math.sin(t),z1=-Y*Math.sin(t)-Math.cos(t),x=X*Math.cos(a)-z1*Math.sin(a),z=X*Math.sin(a)+z1*Math.cos(a),hit=[];
+  if(y>0)hit.push([(H/2-cam.y)/y,'f']);if(x)hit.push([((x>0?1:-1)*F/2-cam.x)/x,'s']);if(z)hit.push([((z>0?1:-1)*D/2-cam.z)/z,'e']);if(z)for(const w of ROOM.w){const q=((z<0?w.z:w.z-TK)-cam.z)/z,hx=cam.x+x*q;if(q>0&&hx>w.x0&&hx<w.x1)hit.push([q,'w',w])}
+  const c=hit.filter(q=>q[0]>0).sort((m,n)=>m[0]-n[0])[0];if(!c)return;const q=c[0],px=cam.x+x*q,pz=cam.z+z*q;forget();$('rhint').hidden=true;$('rttl').classList.add('go');
+  if(c[1]==='f')trek({x:px,y:EYE,z:pz,a:cam.a,t:0});else if(c[1]==='w'){if(z<0)visit(c[2].i+1);else trek({x:px,y:EYE,z:c[2].z-TK-800,a:180,t:0})}else if(c[1]==='e')z<0?visit(ROOM.stops.length-1):trek({x:0,y:EYE,z:D/2-1000,a:180,t:0});else trek({x:px-Math.sign(x)*600,y:EYE,z:pz,a:x>0?90:-90,t:0})};
 rm.onpointercancel=e=>{rpts.delete(e.pointerId);if(!rpts.size)rd=null};
-rm.onkeydown=e=>{const k=e.key,f=k==='ArrowUp'?1:k==='ArrowDown'?-1:0;if(f){const a=aim.a*RAD;walk({...aim,x:clampN(aim.x+Math.sin(a)*140*f,-ROOM.F/2+70,ROOM.F/2-70),z:clampN(aim.z-Math.cos(a)*140*f,-ROOM.D/2+70,ROOM.D/2-70)})}else if(k==='ArrowLeft'||k==='ArrowRight'){aim.a+=k==='ArrowLeft'?-30:30;rlast=0;rraf||=requestAnimationFrame(tread)}else return;e.preventDefault()};
+rm.onkeydown=e=>{const k=e.key,f=k==='ArrowUp'?1:k==='ArrowDown'?-1:0;tourOff();if(f){const a=aim.a*RAD;slide(aim.x+Math.sin(a)*220*f,aim.z-Math.cos(a)*220*f)}else if(k==='ArrowLeft'||k==='ArrowRight'){aim.a+=k==='ArrowLeft'?-30:30;rlast=0;rraf||=requestAnimationFrame(tread)}else return;$('rttl').classList.add('go');e.preventDefault()};
 rm.addEventListener('wheel',e=>{e.preventDefault();rm.onkeydown({key:e.deltaY<0?'ArrowUp':'ArrowDown',preventDefault(){}})},{passive:false});
-const side=()=>Math.round(aim.a/90);
-$('rl').onclick=()=>wall(side()-1);$('rr').onclick=()=>wall(side()+1);$('rall').onclick=()=>wall(0);
-$('rcap').addEventListener('click',async e=>{const b=e.target.closest('[data-off]');if(!b)return;if(b.textContent!=='정말 뗄까요?'){b.textContent='정말 뗄까요?';return}
-  const m=store.posters.find(x=>x.id===b.dataset.off);store.posters=store.posters.filter(x=>x!==m);await meta('posters',store.posters);if(m?.cover)assets?.delete(m.cover).catch(()=>{});forget();rsig='';draw.room();wall(3)});
-addEventListener('resize',()=>{if(tab==='room'){rsig='';draw.room();near?reach2():wall(side())}});
-const reach2=()=>{const h=near;near=null;reach(h)};
+$('rl').onclick=()=>visit(atS-1);$('rr').onclick=()=>visit(atS+1);$('rgen').onclick=e=>{const b=e.target.closest('[data-st]');if(b)visit(+b.dataset.st)};
+$('rtour').onclick=()=>{if(tourT)return tourOff();$('rhint').hidden=true;visit(atS>=ROOM.stops.length-1?1:atS+1);tourT=1;$('rtour').textContent='그만 걷기'};
+$('rmap').onclick=e=>{const b=$('rmap').getBoundingClientRect(),z=-((e.clientX-b.left)/b.width-.5)*ROOM.D,x=((e.clientY-b.top)/b.height-.5)*ROOM.F;let k=0,bd=1e9;ROOM.w.forEach((w,i)=>{const d=Math.abs(w.z-z)+(x>w.x0&&x<w.x1?0:500);if(d<bd){bd=d;k=i+1}});if(ROOM.D/2-z<1100)k=0;if(z+ROOM.D/2<700)k=ROOM.stops.length-1;visit(k)};
+$('rcap').addEventListener('click',async e=>{if(e.target.closest('[data-rv]'))return openV(hung.get(near).a.v);const b=e.target.closest('[data-off]');if(!b)return;if(b.textContent!=='정말 뗄까요?'){b.textContent='정말 뗄까요?';return}
+  const m=store.posters.find(x=>x.id===b.dataset.off);store.posters=store.posters.filter(x=>x!==m);await meta('posters',store.posters);if(m?.cover)assets?.delete(m.cover).catch(()=>{});forget();rsig='';draw.room();visit(ROOM.stops.length-1)});
+addEventListener('resize',()=>{if(tab==='room'){rsig='';draw.room();if(!near){const s=ROOM.stops[atS];if(s){way=[];Object.assign(aim,s);Object.assign(cam,s);look()}}}});
 /* 포스터: 위키백과에서 찾거나 내 사진에서 고른다 */
 const wq=async(lang,p)=>{const c=new AbortController,h=setTimeout(()=>c.abort(),9000);try{return Object.values((await(await fetch(`https://${lang}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',origin:'*',...p}),{signal:c.signal})).json()).query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0))}finally{clearTimeout(h)}};
 const PI={piprop:'thumbnail',pithumbsize:500,pilicense:'any',pilimit:20},plain=t=>t.replace(/\s*\((?:[^)]*(?:영화|film)[^)]*)\)$/i,'');
@@ -804,9 +856,8 @@ pl(){const q=curP();
   if(same)scrollTo(0,y);
   if(plT==='mo'&&q.moods.length)colors(q).then(c=>{const e=$('pals');if(e){e.innerHTML=c.map(x=>`<span style="background:${x}"></span>`).join('');e.hidden=!c.length}});
   if(plT==='th'){const put1=c=>{const e=$('thc');if(e)e.innerHTML=[...new Set(['#f5f1ea','#0b0a09',...c])].map(x=>`<button class="sw" style="--c:${x};background-color:${x}" data-k="col" data-val="${x}" aria-pressed="${thOf(q).col===x}" aria-label="색 ${x}"></button>`).join('')};put1([]);colors(q).then(put1)}},
-room(){
-  const sig=JSON.stringify([list,store.posters,by,hues.size,innerWidth,innerHeight]);if(sig!==rsig){rsig=sig;hang()}
-  if(!loaded)return;if(!rset){rset=true;$('rhint').hidden=false;const s=spot(0,0,-24,ROOM.see[0].d||ROOM.ov);Object.assign(cam,s,calm?{}:{z:ROOM.D/2-70,a:-34});walk(s)}else look()},
+room(){if(!loaded)return;const W0=works(),sig=JSON.stringify([W0.map(x=>[x.id,x.title,x.artist,x.g,x.rating,x.review,x.raw.cover||x.raw.art]),store.posters,Object.keys(urls).length,innerWidth,innerHeight]);if(sig!==rsig){rsig=sig;hang(W0)}
+  if(!rset){rset=true;$('rhint').hidden=false;const s=ROOM.stops[0];atS=0;mark5(0);Object.assign(cam,{x:s.x,y:s.y,z:s.z,a:0,t:0});Object.assign(aim,cam);look();if(!calm)trek({...s,z:s.z-260});setTimeout(()=>$('rttl').classList.add('go'),5200)}else look()},
 rack(){
   const keep=nowA?.id,was=nowA?.blank,b=[],d=new Date;
   if(loaded&&canWrite)for(let i=6;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),k=iso(x.getFullYear(),x.getMonth(),x.getDate()),w=x.getDay();if(!list.some(a=>a.date===k&&fam(a.genre)===w))b.push({blank:1,id:'b'+k,date:k,w,title:'',artist:''})}
@@ -1087,7 +1138,7 @@ try{history.scrollRestoration='manual'}catch{}
 addEventListener('hashchange',()=>scrollTo(0,history.state?.y||0));
 
 /* 디깅 */
-const store={notes:new Map,trails:[],alias:{},pick:{},han:{},posters:[],pls:[],marks:{},lyr:{},links:[]},R=new Map;
+const store={notes:new Map,trails:[],alias:{},pick:{},han:{},posters:[],pls:[],marks:{},lyr:{},links:[],ag:{}},R=new Map;
 const gn=id=>{const n=store.notes.get(id),t=!n&&R.get(id);if(n||!t)return n;const k=nz(t.title)+nz(t.artist);for(const x of store.notes.values())if(nz(x.title)+nz(x.artist)===k)return x};
 const okPv=u=>/^https:\/\/[\w-]+(\.[\w-]+)*\.(apple\.com|mzstatic\.com|dzcdn\.net)\/[^\s"'<>]+$/.test(u||'')?u:'';
 const strip=s=>String(s||'').replace(/ - (EP|Single)$/i,'');
@@ -1516,7 +1567,7 @@ VIEW.map=v=>{const tr=store.trails.filter(t=>t.steps.length),l=allSteps().filter
   ${ord.length?`<h3>순서</h3>${ord.map((x,i)=>{const n=nameOf(x.s),p=ord.find(y=>y.k===x.p);return`<button class="way" ${lk({...x.s,tid:x.t.id})}>${pic1(x.s)}<span><strong>${i+1}. ${esc(n)}</strong><span class="sub">${KIND[x.s.t]}${p?', '+esc(nameOf(p.s))+'에서':''}${x.at?', '+esc(dot(x.at)):''}</span></span><span>›</span></button>`}).join('')}`:''}`:'<p class="none">노래 하나를 찾아 파고들면<br>지나온 길이 여기에 지도로 그려져요</p>')};
 // 곡, 앨범, 가수 화면에 붙는 이어 둔 것
 const tied=s=>{const k=sk(s),l=store.links.filter(x=>sk(x.a)===k||sk(x.b)===k);return`<h3>이어 둔 것${l.length?' '+l.length:''}</h3>${l.map(x=>{const o=sk(x.a)===k?x.b:x.a;return`<button class="way" ${lk({...o})}>${pic1(o)}<span><strong>${esc(nameOf(o))}</strong><span class="sub">${esc([x.k,x.n].filter(Boolean).join(', ')||KIND[o.t])}</span></span><span>›</span></button>`}).join('')}<button class="btn line" style="width:100%;margin-top:${l.length?12:0}px" data-tie>지도에서 다른 곡과 잇기</button>`};
-const segd=m=>`<div class="seg" style="margin-inline:-6px;gap:2px">${[['home','디깅'],['map','지도'],['labs','분석실'],['lyrs','가사방']].map(([k,l])=>`<button data-go="${k}" aria-pressed="${(m===0?'home':m===1?'map':m)===k}">${l}</button>`).join('')}</div>`;
+const segd=m=>`<div class="seg" style="margin-inline:-6px;gap:2px">${[['home','디깅'],['map','지도'],['labs','분석실'],['lyrs','가사방'],['hall','전시']].map(([k,l])=>`<button data-go="${k}" aria-pressed="${(m===0?'home':m===1?'map':m)===k}">${l}</button>`).join('')}</div>`;
 
 let cur0=null;
 const outs=q=>{const e=encodeURIComponent(q);return`<div class="out">${[['스포티파이','https://open.spotify.com/search/'],['유튜브','https://www.youtube.com/results?search_query='],['유튜브 뮤직','https://music.youtube.com/search?q='],['멜론','https://www.melon.com/search/total/index.htm?q=']].map(([n,u])=>`<a class="chip" target="_blank" rel="noopener" href="${u+e}">${n}</a>`).join('')}</div>`};
@@ -1602,7 +1653,7 @@ D.addEventListener('click',async e=>{
   if('v'in d){const v=V[+d.v];if(v.t==='maker'&&v.of){const s=R.get(v.of),{of,...w}=v,o=makers(gn(of)?.maker);if(s&&!o.some(m=>key(m)===key(w.name)))await note(s,{maker:[...o,w.name].join(', ')}).catch(()=>{});openV(w)}else openV(v)}
   else if('bk'in d){if(history.length>1&&history.state?.dig)history.back();else route()}
   else if('re'in d)draw.dig();
-  else if('go'in d){history.pushState(d.go!=='home'?{dig:{t:d.go}}:null,'','#dig');route()}
+  else if('go'in d){if(d.go==='hall'){location.hash='room';return}history.pushState(d.go!=='home'?{dig:{t:d.go}}:null,'','#dig');route()}
   else if('ml'in d){MLY[d.ml]=MLY[d.ml]?0:1;try{localStorage.mapl=JSON.stringify(MLY)}catch{}mapRe()}
   else if('lid'in d){const x=store.links.find(y=>y.id===d.lid);if(x)linkBox(x.a,x.b,x)}
   else if('tie'in d){history.pushState({dig:{t:'map',lk:sk(now())}},'','#dig');route()}

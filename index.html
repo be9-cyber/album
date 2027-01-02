@@ -486,7 +486,7 @@ label.btn{display:inline-flex;align-items:center;color:var(--ink);background:#2b
 <dialog id="show" aria-label="앨범 자세히"><div class="in"><span class="grip"></span><button class="arrow" id="sclose" aria-label="닫기">×</button><div id="sbody"><div class="lf2" id="sl2"></div><div class="rt2"><div class="tb" role="tablist" id="stab"><button role="tab" data-tb="0">내 기록</button><button role="tab" data-tb="1">수록곡</button><button role="tab" data-tb="2">크레딧</button></div><div class="pn2" role="tabpanel" id="span"></div><div class="foot" id="sfoot"><button class="btn grow" id="edit">수정</button><button class="btn line" id="del">삭제</button></div></div></div></div></dialog>
 
 <script src="picks.js"></script>
-<script src="genres.js?v=1"></script>
+<script src="genres.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -495,8 +495,8 @@ const today=()=>{const d=new Date;return iso(d.getFullYear(),d.getMonth(),d.getD
 const nice=s=>{const[y,m,d]=(s||'').split('-');return y&&d?`${y}년 ${+m}월 ${+d}일`:'날짜 없음'};
 const key=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 /* 요일마다 듣는 장르: 일요일부터 [이름, 짧은 이름, 색] */
-const PLAN=[['클래식','클래식','#8f9f7c'],['팝','팝','#bd8492'],['록','록','#b8655a'],['힙합','힙합','#bd9a5c'],['R&B','R&B','#9786ae'],['전자음악','전자','#6d9aa0'],['재즈','재즈','#7389b3'],['피아노','피아노','#b8ad9b'],['OST','OST','#a67c62'],['뉴에이지','뉴에이지','#7fa596'],['라틴','라틴','#c2855c'],['포크','포크','#a39468'],['블루스','블루스','#5f7f9c'],['레게','레게','#8c9a5a'],['국악','국악','#a5707a']];
-const FAM=[[3,/힙합|랩|hip.?hop|\brap\b/i],[4,/r\s?&\s?b|알앤비|소울|soul|rnb|funk/i],[5,/전자|일렉|electro|dance|댄스|하우스|house|테크노|techno|edm|앰비언트|ambient/i],[6,/재즈|jazz/i],[2,/록|락|rock|얼터|alternative|메탈|metal|펑크|punk/i],[0,/클래식|classical|오페라|opera/i],[1,/팝|pop|발라드|ballad/i],[9,/뉴에이지|new.?age/i],[8,/\bost\b|사운드트랙|soundtrack|영화 ?음악|뮤지컬|애니메이션/i],[10,/라틴|latin|보사노바|bossa|삼바|살사|탱고|레게톤/i],[13,/레게|reggae/i],[12,/블루스|blues/i],[11,/포크|folk|컨트리|country/i],[14,/국악|판소리|민요|산조/i],[7,/피아노|piano/i]];
+const PLAN=[['클래식','클래식','#8f9f7c'],['팝','팝','#bd8492'],['록','록','#b8655a'],['힙합','힙합','#bd9a5c'],['R&B','R&B','#9786ae'],['전자음악','전자','#6d9aa0'],['재즈','재즈','#7389b3'],['피아노','피아노','#b8ad9b'],['OST','OST','#a67c62'],['뉴에이지','뉴에이지','#7fa596'],['라틴','라틴','#c2855c'],['포크','포크','#a39468'],['블루스','블루스','#5f7f9c'],['레게','레게','#8c9a5a'],['국악','국악','#a5707a'],['로파이','로파이','#9a8a9c'],['나라별 노래','나라별','#6f8f86']];
+const FAM=[[3,/힙합|랩|hip.?hop|\brap\b/i],[4,/r\s?&\s?b|알앤비|소울|soul|rnb|funk/i],[5,/전자|일렉|electro|dance|댄스|하우스|house|테크노|techno|edm|앰비언트|ambient/i],[6,/재즈|jazz/i],[2,/록|락|rock|얼터|alternative|메탈|metal|펑크|punk/i],[0,/클래식|classical|오페라|opera/i],[1,/팝|pop|발라드|ballad/i],[9,/뉴에이지|new.?age/i],[8,/\bost\b|사운드트랙|soundtrack|영화 ?음악|뮤지컬|애니메이션/i],[10,/라틴|latin|보사노바|bossa|삼바|살사|탱고|레게톤/i],[13,/레게|reggae/i],[12,/블루스|blues/i],[11,/포크|folk|컨트리|country/i],[14,/국악|판소리|민요|산조/i],[7,/피아노|piano/i],[15,/로파이|lo-?fi/i],[16,/월드|world|아프리카|afro/i]];
 const SUBG=new Map(STUDY.flatMap((g,i)=>g.l.map((x,j)=>[x[0],{g:i,j,x}])));
 const fam=g=>SUBG.get(g)?.g??FAM.find(([,x])=>x.test(g||''))?.[0]??-1,gc=i=>i<0?'#8a8279':PLAN[i][2];
 let gsel=null;
@@ -1015,7 +1015,7 @@ calendar(){
     h+=`<button class="day${l?' has':''}${hit?' met':''}${k<t?' past':''}${k===t?' today':''}${k===sel?' on':''}${gsel!==null&&!f.includes(gsel)?' off':''}" style="--g:${PLAN[w][2]}" data-day="${k}" aria-label="${m+1}월 ${d}일, ${esc(PLAN[w][0])} 듣는 날, 앨범 ${l?l.length:0}장${hit?', 완료':''}"><span>${l?cover(l.find(a=>fam(a.genre)===(gsel??w))||l[0]):'<span class="dot"></span>'}${l&&new Set(f).size>1?`<span class="gb">${[...new Set(f)].map(i=>`<i style="--g:${gc(i)}"></i>`).join('')}</span>`:''}${l&&l.length>1?`<span class="n">${l.length}</span>`:''}</span><em>${d}</em></button>`}
   $('cal').innerHTML=h;
   const cnt=i=>month.filter(a=>fam(a.genre)===i).length;
-  $('gsum').innerHTML=[1,2,3,4,5,6,0,7,8,9,10,11,12,13,14,-1].filter(i=>i>=0&&i<7||cnt(i)).map(i=>`<button class="chip" style="--g:${gc(i)};display:block" data-gsel="${i}" aria-pressed="${gsel===i}"><span class="gd"></span>${i<0?'그 외':esc(PLAN[i][0])} ${cnt(i)}</button>`).join('');
+  $('gsum').innerHTML=[1,2,3,4,5,6,0,7,8,9,10,11,12,13,14,15,16,-1].filter(i=>i>=0&&i<7||cnt(i)).map(i=>`<button class="chip" style="--g:${gc(i)};display:block" data-gsel="${i}" aria-pressed="${gsel===i}"><span class="gd"></span>${i<0?'그 외':esc(PLAN[i][0])} ${cnt(i)}</button>`).join('');
   const on=sel?.startsWith(pre),l=(on?by[sel]||[]:month).filter(a=>gsel===null||fam(a.genre)===gsel);
   $('daylist').innerHTML=`<div class="bar"><h3>${on?`${m+1}월 ${+sel.slice(8)}일에 들은 앨범`:gsel!==null?`이달의 ${gsel<0?'그 외 장르':esc(PLAN[gsel][0])} ${l.length}장`:`이달에 들은 앨범 ${l.length}장`}</h3>${on&&canWrite?'<button class="btn line" style="min-height:44px" data-addday>기록하기</button>':''}</div>`+(l.length?l.map(row).join(''):'<p class="sub">아직 기록이 없어요</p>')},
 picks(){
@@ -1058,7 +1058,7 @@ const FIELDS=['title','artist','rating','review','date','genre'];
 const ago=n=>{const d=new Date;d.setDate(d.getDate()-n);return iso(d.getFullYear(),d.getMonth(),d.getDate())};
 let own=false;
 const genres=()=>{const c={};list.forEach(a=>a.genre&&(c[a.genre]=(c[a.genre]||0)+1));
-  return[...new Set([...[1,2,3,4,5,6,0].map(i=>PLAN[i][0]),...Object.keys(c).filter(x=>!SUBG.has(x)||x==='K-POP').sort((a,b)=>c[b]-c[a]).slice(0,8),'K-POP','인디','피아노','OST','뉴에이지'])]};
+  return[...new Set([...[1,2,3,4,5,6,0].map(i=>PLAN[i][0]),...Object.keys(c).filter(x=>!SUBG.has(x)||x==='K-POP').sort((a,b)=>c[b]-c[a]).slice(0,8),'K-POP','인디','피아노','OST','뉴에이지','로파이','나라별 노래'])]};
 const chips=()=>{const g=$('genre').value;$('gchips').innerHTML=genres().map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${!own&&(x===g||SUBG.has(g)&&PLAN[fam(g)][0]===x)}" style="--g:${gc(fam(x))};display:block"><span class="gd"></span>${esc(x)}</button>`).join('');
   $('gown').setAttribute('aria-pressed',own);$('genre').hidden=!own;
   const sf=own||!g?-1:fam(g),sb=$('gsubs');sb.hidden=sf<0;if(sf>=0){const k=sf+'|'+g;if(sb.dataset.k!==k){const keep=sb.dataset.k?.split('|')[0]===String(sf)?sb.scrollLeft:0;sb.dataset.k=k;sb.innerHTML=STUDY[sf].l.map(x=>`<button type="button" class="chip gsb" data-g="${esc(x[0])}" data-up="${esc(PLAN[sf][0])}" aria-pressed="${x[0]===g}" style="--g:${gc(sf)}">${esc(x[0])}</button>`).join('');sb.scrollLeft=keep}}else sb.dataset.k=''};
@@ -1840,7 +1840,7 @@ $('infile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 /* 장르 공부: genres.js의 자료에 내 계획, 메모, 퀴즈 기록(store.gst)을 얹는다. '@'는 요일 계획 */
 const cleanGs=v=>{if(!v||typeof v!=='object')return null;const o={at:Number(v.at)||0};if(v.m)o.m=cut(v.m,2000);if(v.ok)o.ok=1;if(Array.isArray(v.q))o.q=[num(v.q[0],0,1e5,0),num(v.q[1],0,1e5,0)];if(v.h&&typeof v.h==='object'){o.h={};for(const k in v.h)if(/^\d$/.test(k)&&v.h[k])o.h[k]=1}
   for(const f of['d','k'])if(v[f]&&typeof v[f]==='object'){o[f]={};for(const w in v[f])if(/^[0-6]$/.test(w))o[f][w]=f==='d'?(Array.isArray(v.d[w])?v.d[w]:[]).map(Number).filter(i=>STUDY[i]).slice(0,4):num(v.k[w],0,1e6,0)}return o};
-const GD0={0:[7],1:[8],6:[9]},gExtra=w=>store.gst['@']?.d?.[w]??GD0[w]??[];
+const GD0={0:[7],1:[8],3:[15],5:[16],6:[9]},gExtra=w=>store.gst['@']?.d?.[w]??GD0[w]??[];
 var dayG=w=>[w,...gExtra(w)];
 const gSave=(k,ch)=>{const o=store.gst[k]={...store.gst[k],...ch,at:Date.now()};meta('gst',store.gst);return o};
 // 그 요일 장르들의 갈래를 번갈아 늘어놓고 한 주에 하나씩 넘어간다
@@ -1863,8 +1863,8 @@ const gbGrid=x=>{const[,,k,s,h,sp,nm=['킥','스네어','하이햇']]=x[6],N=Mat
 const gbBox=(x,on)=>{const sib=STUDY[SUBG.get(x[0]).g].l.filter(y=>y[6]),c=SUBG.get(on||x[0]).x;return`<div class="gb2" style="--g:${gc(SUBG.get(x[0]).g)}"><div class="gbg" role="img" aria-label="${esc(c[0])} 기본 리듬, 한 분에 ${c[6][0]}박">${gbGrid(c)}</div><div class="gbr"><button class="btn line" id="gbp" data-gbp="${esc(c[0])}">리듬 듣기</button><span class="sub">BPM ${c[6][0]}${c[6][1]>.54?', 스윙 있음':''}</span></div>${sib.length>1?`<p class="sub" style="margin-top:14px">번갈아 들어 보면 차이가 바로 들려요</p><div class="set gbs">${sib.map(y=>`<button class="chip" data-gbs="${esc(y[0])}" aria-pressed="${y[0]===c[0]}">${esc(y[0])}</button>`).join('')}</div>`:''}</div>`};
 
 /* 대표곡: 제목과 가수로 찾아 맞는 곡이 있을 때만 바로 연다 */
-const GT=new Map,gtrk=async(t,a)=>{const k=t+'|'+a;if(GT.has(k))return GT.get(k);const z=nz(bare(t)),b=nz(a),l=(await findSongs(bare(t)+' '+a)).filter(x=>!JUNK.test(x.title+x.artist+x.album)),same=x=>{const y=nz(bare(x.title));return y===z||y.startsWith(z+' ')||z.length>5&&y.includes(z)},art=x=>{const y=nz(x.artist);return y.includes(b)||b.includes(y)||b.split(' ').at(-1).length>3&&y.includes(b.split(' ').at(-1))};
-  const h=l.find(x=>same(x)&&art(x)&&x.pv)||l.find(x=>same(x)&&art(x))||(/[가-힣]/.test(t+a)||/[가-힣ぁ-んァ-ヶ一-龥]/.test(l[0]?.artist||'')?l.slice(0,3).find(same):null)||null;if(h){R.set(h.id,h);GT.set(k,h)}return h};
+const GT=new Map,nzA=s=>nz(String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/ı/g,'i').replace(/ø/gi,'o')),gtrk=async(t,a)=>{const k=t+'|'+a;if(GT.has(k))return GT.get(k);const z=nzA(bare(t)),b=nzA(a),l=(await findSongs(bare(t)+' '+a)).filter(x=>!JUNK.test(x.title+x.artist+x.album)),same=x=>{const y=nzA(bare(x.title));return y===z||y.startsWith(z+' ')||z.length>5&&y.includes(z)},art=x=>{const y=nzA(x.artist);return y.includes(b)||b.includes(y)||b.split(' ').at(-1).length>3&&y.includes(b.split(' ').at(-1))};
+  const h=l.find(x=>same(x)&&art(x)&&x.pv)||l.find(x=>same(x)&&art(x))||(/[가-힣]/.test(t+a)||/[가-힣ぁ-んァ-ヶ一-龥]/.test(t+(l[0]?.artist||''))?l.slice(0,3).find(same):null)||null;if(h){R.set(h.id,h);GT.set(k,h)}return h};
 
 /* 귀로 맞히기 */
 const gqA=new Audio;let GQ=null;
@@ -1904,8 +1904,8 @@ gens(v){const td=new Date().getDay(),w=v.w??td,f=focusOf(gDate(w)),ex=gExtra(w),
   <button class="gft" style="--g:${gc(f.g)}" ${gv(f)}><span class="sub">${w===td?'오늘':W[w]+'요일에'} 팔 갈래, ${esc(PLAN[f.g][0])}</span><strong>${esc(f.x[0])}</strong><span>${esc(f.x[3])}</span><em>BPM ${esc(f.x[2])}</em></button>
   <div class="bar" style="margin-top:4px"><p class="sub">매주 다음 갈래로 넘어가요</p><button class="link" data-gsk="${w}">다른 갈래로</button></div>
   <h3>${W[w]}요일에 곁들일 장르</h3><p class="sub" style="margin:-4px 0 10px">${esc(PLAN[w][0])}에 더해 번갈아 들어요</p><div class="gex">${STUDY.map((_,i)=>i===w?'':`<button class="chip" data-gx="${i}" data-w="${w}" aria-pressed="${ex.includes(i)}">${esc(PLAN[i][0])}</button>`).join('')}</div>
-  <h3>장르 공부</h3><button class="btn line" style="width:100%;margin-bottom:14px" data-gq="-1">귀로 장르 맞히기</button><div class="ggr">${[1,2,3,4,5,6,0,7,8,9,10,11,12,13,14].map(i=>{const[a,b]=gCnt(i);return`<button style="--g:${gc(i)}" ${lk({t:'gen',g:i})}><strong>${esc(PLAN[i][0])}</strong><span>갈래 ${b}개${a?`, ${a}개 익힘`:''}</span><i style="--p:${a/b}"></i></button>`}).join('')}</div>`},
-gen(v){const G=STUDY[v.g],[a,b]=gCnt(v.g);return bk(`<div class="hd2"><h2>${esc(PLAN[v.g][0])}</h2><p class="sub" style="line-height:1.6;margin-top:8px">${esc(G.s)}</p></div>`)+`<button class="btn line" style="width:100%;margin-top:18px" data-gq="${v.g}">귀로 갈래 맞히기</button><h3>갈래 ${b}개${a?` 중 ${a}개 익힘`:''}</h3><div class="gls" style="--g:${gc(v.g)}">${G.l.map(x=>{const s=store.gst[x[0]];return`<button ${lk({t:'gsub',n:x[0]})} class="${s?.ok?'ok':''}"><span><strong>${esc(x[0])}</strong><span class="sub">${esc(x[1])}</span><span class="d">${esc(x[3])}</span></span><span>${s?.ok?'익힘':'›'}</span></button>`}).join('')}</div>`},
+  <h3>장르 공부</h3><button class="btn line" style="width:100%;margin-bottom:14px" data-gq="-1">귀로 장르 맞히기</button><div class="ggr">${[1,2,3,4,5,6,0,7,8,9,15,16,10,11,12,13,14].map(i=>{const[a,b]=gCnt(i);return`<button style="--g:${gc(i)}" ${lk({t:'gen',g:i})}><strong>${esc(PLAN[i][0])}</strong><span>갈래 ${b}개${a?`, ${a}개 익힘`:''}</span><i style="--p:${a/b}"></i></button>`}).join('')}</div>`},
+gen(v){const G=STUDY[v.g],[a,b]=gCnt(v.g);return bk(`<div class="hd2"><h2>${esc(PLAN[v.g][0])}</h2><p class="sub" style="line-height:1.6;margin-top:8px">${esc(G.s)}</p></div>`)+`<button class="btn line" style="width:100%;margin-top:18px" data-gq="${v.g}">귀로 갈래 맞히기</button><h3>갈래 ${b}개${a?` 중 ${a}개 익힘`:''}</h3><div class="gls" style="--g:${gc(v.g)}">${G.l.map(x=>{const s=store.gst[x[0]];return`<button ${lk({t:'gsub',n:x[0]})} class="${s?.ok?'ok':''}"><span><strong>${esc(x[0])}</strong><span class="sub">${esc(x[1])}</span><span class="d">${esc(x[3])}</span></span><span>${s?.ok?'익힘':'›'}</span></button>`}).join('')}</div>${G.also?`<h3>이어진 갈래</h3><div class="gex">${G.also.map(n=>`<button class="chip" ${lk({t:'gsub',n})}>${esc(n)}</button>`).join('')}</div>`:''}`},
 gsub(v){const f=SUBG.get(v.n);if(!f)return VIEW.gens({});const{g,j,x}=f,s=store.gst[x[0]]||{},L=STUDY[g].l,al=list.filter(a=>a.genre===x[0]).sort(byDate),nx=L[j+1];
   return bk(`<div class="hd2"><p class="sub" style="color:${gc(g)}">${esc(PLAN[g][0])}</p><h2>${esc(x[0])}</h2><p style="line-height:1.65;margin-top:8px">${esc(x[3])}</p></div>`)+`<dl class="gfa"><div><dt>시기와 장소</dt><dd>${esc(x[1])}</dd></div><div><dt>보통 빠르기</dt><dd>${/\d/.test(x[2])?'BPM ':''}${esc(x[2])}</dd></div></dl>
   <h3>이렇게 들어 보세요</h3><ul class="gli">${x[4].map(y=>`<li>${esc(y)}</li>`).join('')}</ul>

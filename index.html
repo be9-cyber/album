@@ -2097,7 +2097,7 @@ const synUp=async()=>{const m=await import('./sync.js?v=1');if(!m.on)return;$('s
  const how=(h,l,x='')=>{$('ihow').innerHTML=`<b>${h}</b><ol>${l.map(t=>`<li>${t}</li>`).join('')}</ol>${x}`;$('ihow').hidden=false;$('ihow').scrollIntoView({block:'center',behavior:'smooth'})};
  const guide=()=>{if(inapp)return how('여기서는 설치할 수 없어요',['지금은 다른 앱 안에서 열린 화면이에요','평소 기록하던 삼성 인터넷이나 크롬에서 아래 주소를 열어 주세요'],`<button class="btn line" id="icp">주소 복사</button>`);
   if(/iPhone|iPad/.test(ua))return how('이렇게 설치해요',['사파리에서 이 주소를 열어요','공유 버튼을 눌러요','"홈 화면에 추가"를 골라요']);
-  if(/SamsungBrowser/.test(ua))return how('삼성 인터넷에서는 이렇게 해요',['오른쪽 아래 메뉴(≡)를 눌러요','"현재 페이지 추가"를 눌러요. 안 보이면 메뉴를 옆으로 넘겨 보세요','"홈 화면"이나 "앱스 화면"을 골라요']);
+  if(/SamsungBrowser/.test(ua))return how('삼성 인터넷에서는 이렇게 해요',['오른쪽 아래 메뉴(≡)를 눌러요','"현재 페이지 추가"를 눌러요. 안 보이면 메뉴를 옆으로 넘겨 보세요','"홈 화면"이나 "앱스 화면"을 골라요'],'<p class="sub">아래에 메뉴(≡)가 없고 왼쪽 위에 ×가 보이면 다른 앱이 띄운 작은 창이에요. 오른쪽 위 점 세 개(⋮)에서 "삼성 인터넷에서 열기"를 먼저 눌러 주세요.</p>');
   if(/Android/.test(ua))return how('크롬에서는 이렇게 해요',['오른쪽 위 메뉴(⋮)를 눌러요','"홈 화면에 추가"를 눌러요','"설치"를 골라요'],'<p class="sub">이미 설치했다면 메뉴에 "판꽂이 열기"가 보여요.</p>');
   how('컴퓨터에서는 이렇게 해요',['크롬이나 엣지에서 이 주소를 열어요','주소창 오른쪽 끝의 설치 아이콘을 눌러요','안 보이면 브라우저 메뉴에서 "설치"가 들어간 항목을 찾아요'],'<p class="sub">이미 설치했다면 앱 목록에 판꽂이가 있어요.</p>')};
  $('ihow').onclick=async e=>{if(e.target.id!=='icp')return;try{await navigator.clipboard.writeText(U);e.target.textContent='복사했어요'}catch{e.target.textContent=U}};
